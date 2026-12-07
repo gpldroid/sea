@@ -45,7 +45,7 @@ hugo --minify --gc
 
 مصدر Worker موجود في `workers/ais-proxy/`. توثيق الإعداد والنشر والأمان موجود في [دليل بوابة Cloudflare](workers/ais-proxy/README.md).
 
-عنوان بوابة الطقس مضبوط في `params.weatherProxyUrl`. أما اتصال AIS المباشر عبر Worker فيبقى معطلاً افتراضياً حتى إضافة السر `AISSTREAM_API_KEY` إلى Cloudflare والتحقق من نجاح الاتصال. بعد ذلك يمكن تفعيل `params.aisProxyUrl` وفق التعليمات في دليل Worker.
+عنوان بوابة الطقس مضبوط في `params.weatherProxyUrl`، وبيانات السفن عبر `params.digitrafficProxyUrl`. لا يحتاج Digitraffic إلى مفتاح API. يغطي المصدر أساساً فنلندا وبحر البلطيق، ولا يوفر تتبعاً عالمياً. يحدّث الموقع المواقع كل 60 ثانية ويطلب بيانات تعريف السفينة عند اختيارها.
 
 ### تطبيق PWA
 
