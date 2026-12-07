@@ -253,7 +253,7 @@
   function upsert(vessel) {
     const previous = vessels.get(vessel.mmsi);
     if (previous?.timestamp && vessel.timestamp && vessel.timestamp < previous.timestamp) return;
-    vessels.set(vessel.mmsi, { ...previous, ...vessel, lastUpdate: Date.now() });
+    vessels.set(vessel.mmsi, { ...previous, ...vessel, lastUpdate: vessel.timestamp ?? Date.now() });
     const history = tracks.get(vessel.mmsi) || [];
     const last = history[history.length - 1];
     if (!last || last[0] !== vessel.longitude || last[1] !== vessel.latitude) {
