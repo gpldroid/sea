@@ -1,33 +1,42 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-line"></span>{{ if eq site.Language.Lang "ar" }}منصة الملاحة والبيانات البحرية{{ else }}MARITIME INTELLIGENCE PLATFORM{{ end }}</p>
-    <h1>{{ if eq site.Language.Lang "ar" }}البحر كما لم<br><em>تره من قبل.</em>{{ else }}The ocean,<br><em>in clear view.</em>{{ end }}</h1>
-    <p class="hero-description">{{ if eq site.Language.Lang "ar" }}رؤية موحدة لحالة البحر والرياح والأمواج. بيانات بحرية تساعدك على فهم ما يحدث فوق سطح الماء وتحته.{{ else }}A unified view of sea conditions, wind and waves. Maritime data to help you understand what's happening across the water.{{ end }}</p>
-    <a class="button button--primary" href="#marine-map">{{ if eq site.Language.Lang "ar" }}استكشف الخريطة <span aria-hidden="true">↗</span>{{ else }}Explore the map <span aria-hidden="true">↗</span>{{ end }}</a>
-  </div>
-  <div class="hero-meta"><span>31° 38′ N</span><span class="meta-divider"></span><span>07° 59′ W</span><span class="meta-label">{{ if eq site.Language.Lang "ar" }}الأطلسي · المتوسط · العالم{{ else }}ATLANTIC · MEDITERRANEAN · WORLD{{ end }}</span></div>
-  <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">SEA<span>°</span></div></div>
-</section>
-<section id="marine-map" class="dashboard-section">
-  <div class="section-heading"><div><p class="eyebrow">{{ if eq site.Language.Lang "ar" }}استكشاف جغرافي{{ else }}GEOSPATIAL EXPLORATION{{ end }}</p><h2>{{ if eq site.Language.Lang "ar" }}الخريطة البحرية{{ else }}Marine map{{ end }}</h2></div><span class="section-index">01 / MAP</span></div>
-  <div class="map-frame">
-    <div id="map" class="map-canvas" role="region" aria-label="{{ if eq site.Language.Lang "ar" }}خريطة بحرية تفاعلية{{ else }}Interactive marine map{{ end }}"></div>
-    <div class="map-overlay map-overlay-top"><span class="map-tag"><i></i>{{ if eq site.Language.Lang "ar" }}عرض عالمي{{ else }}GLOBAL VIEW{{ end }}</span><span id="map-coordinates" class="map-coordinates">30.00° N / 10.00° W</span></div>
-    <div class="map-legend"><span><i class="legend-dot legend-sea"></i>{{ if eq site.Language.Lang "ar" }}المحيطات{{ else }}OCEAN{{ end }}</span><span><i class="legend-dot legend-land"></i>{{ if eq site.Language.Lang "ar" }}اليابسة{{ else }}LAND{{ end }}</span></div>
-    <div id="map-status" class="map-status" role="status">{{ if eq site.Language.Lang "ar" }}جارٍ تحميل الخريطة…{{ else }}Loading map…{{ end }}</div>
-  </div>
-</section>
-<section id="marine-weather" class="dashboard-section weather-section">
-  <div class="section-heading"><div><p class="eyebrow">{{ if eq site.Language.Lang "ar" }}الظروف الحالية{{ else }}CURRENT CONDITIONS{{ end }}</p><h2>{{ if eq site.Language.Lang "ar" }}الطقس البحري{{ else }}Marine weather{{ end }}</h2></div><span class="section-index">02 / WEATHER</span></div>
-  <div class="weather-toolbar"><p>{{ if eq site.Language.Lang "ar" }}قراءة أولية للظروف البحرية عند مركز الخريطة.{{ else }}Live conditions for the map's reference location.{{ end }}</p><span id="weather-updated">—</span></div>
-  <div class="weather-grid">
-    <article class="weather-card"><span class="weather-label">{{ if eq site.Language.Lang "ar" }}الرياح{{ else }}WIND{{ end }}</span><strong id="wind-speed">—</strong><span class="weather-unit">km/h</span><span id="wind-direction" class="weather-detail">—</span></article>
-    <article class="weather-card"><span class="weather-label">{{ if eq site.Language.Lang "ar" }}ارتفاع الأمواج{{ else }}WAVE HEIGHT{{ end }}</span><strong id="wave-height">—</strong><span class="weather-unit">m</span><span class="weather-detail">{{ if eq site.Language.Lang "ar" }}ارتفاع الموج السائد{{ else }}Significant wave height{{ end }}</span></article>
-    <article class="weather-card"><span class="weather-label">{{ if eq site.Language.Lang "ar" }}حرارة سطح البحر{{ else }}SEA SURFACE TEMP.{{ end }}</span><strong id="sea-temperature">—</strong><span class="weather-unit">°C</span><span class="weather-detail">{{ if eq site.Language.Lang "ar" }}درجة حرارة سطح البحر{{ else }}Sea surface temperature{{ end }}</span></article>
-    <article class="weather-card"><span class="weather-label">{{ if eq site.Language.Lang "ar" }}اتجاه الموج{{ else }}WAVE DIRECTION{{ end }}</span><strong id="wave-direction">—</strong><span class="weather-unit">°</span><span class="weather-detail">{{ if eq site.Language.Lang "ar" }}اتجاه انتشار الموج{{ else }}Mean wave direction{{ end }}</span></article>
-  </div>
-  <p id="weather-status" class="data-note" role="status">{{ if eq site.Language.Lang "ar" }}يتم جلب بيانات الطقس من Open-Meteo.{{ else }}Fetching marine conditions from Open-Meteo.{{ end }}</p>
-</section>
-<section class="data-disclaimer"><span class="disclaimer-mark">i</span><p>{{ if eq site.Language.Lang "ar" }}البيانات المعروضة تعتمد على خدمات خارجية وقد تتأخر أو لا تتوفر لبعض المناطق. لا تستخدمها وحدها لاتخاذ قرارات الملاحة أو السلامة البحرية.{{ else }}Data is provided by external services and may be delayed or unavailable in some areas. Do not rely on this display alone for navigation or maritime safety decisions.{{ end }}</p></section>
+<div class="sea-app" id="sea-app">
+  <header class="sea-navbar">
+    <a class="sea-brand" href="{{ site.Home.RelPermalink }}" aria-label="SEA — الصفحة الرئيسية"><span class="brand-symbol">S</span><span>SEA<span class="brand-period">.</span></span></a>
+    <form class="sea-search" id="sea-search-form" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="sea-search" type="search" autocomplete="off" placeholder="{{ if eq site.Language.Lang "ar" }}ابحث عن ميناء أو أدخل الإحداثيات…{{ else }}Search a port or enter coordinates…{{ end }}" aria-label="{{ if eq site.Language.Lang "ar" }}البحث عن ميناء أو إحداثيات{{ else }}Search ports or coordinates{{ end }}">
+      <kbd>↵</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </form>
+    <div class="sea-toolbar" aria-label="{{ if eq site.Language.Lang "ar" }}طبقات الخريطة{{ else }}Map layers{{ end }}">
+      <button class="tool-button is-active" type="button" data-layer="weather" aria-pressed="true" title="{{ if eq site.Language.Lang "ar" }}الرياح والأمواج{{ else }}Wind and waves{{ end }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h7a3 3 0 1 1-3 3"/></svg><span>{{ if eq site.Language.Lang "ar" }}الطقس{{ else }}Weather{{ end }}</span></button>
+      <button class="tool-button" type="button" data-layer="vessels" aria-pressed="false" title="{{ if eq site.Language.Lang "ar" }}السفن{{ else }}Vessels{{ end }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 2 4h14l2-4-9 3-9-3ZM5 13l2-5h10l2 5M12 8V3m0 0 4 3h-4"/></svg><span>{{ if eq site.Language.Lang "ar" }}السفن{{ else }}Vessels{{ end }}</span></button>
+      <button class="tool-button theme-toggle" type="button" data-layer="night" aria-pressed="true" title="{{ if eq site.Language.Lang "ar" }}تبديل نمط الخريطة{{ else }}Toggle map theme{{ end }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg><span>{{ if eq site.Language.Lang "ar" }}ليلي{{ else }}Night{{ end }}</span></button>
+    </div>
+    <button class="mobile-tools-toggle" id="mobile-tools-toggle" type="button" aria-label="{{ if eq site.Language.Lang "ar" }}إظهار أدوات الخريطة{{ else }}Show map tools{{ end }}" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <main class="sea-map-stage">
+    <div id="sea-map" class="sea-map" role="application" aria-label="{{ if eq site.Language.Lang "ar" }}الخريطة البحرية التفاعلية{{ else }}Interactive marine map{{ end }}"></div>
+    <div class="map-topline"><span class="map-live"><i></i>{{ if eq site.Language.Lang "ar" }}نظام الرصد البحري{{ else }}MARINE MONITOR{{ end }}</span><span class="map-coords" id="map-coordinates">30.0000° N&nbsp; 10.0000° W</span></div>
+    <div class="map-side-controls">
+      <button id="locate-me" class="map-control" type="button" aria-label="{{ if eq site.Language.Lang "ar" }}تحديد موقعي{{ else }}Locate me{{ end }}" title="{{ if eq site.Language.Lang "ar" }}موقعي{{ else }}My location{{ end }}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+      <div class="map-control-divider"></div>
+      <button id="zoom-in" class="map-control" type="button" aria-label="{{ if eq site.Language.Lang "ar" }}تكبير{{ else }}Zoom in{{ end }}">+</button>
+      <button id="zoom-out" class="map-control" type="button" aria-label="{{ if eq site.Language.Lang "ar" }}تصغير{{ else }}Zoom out{{ end }}">−</button>
+    </div>
+    <div class="map-scale-note">{{ if eq site.Language.Lang "ar" }}بيانات الخرائط بواسطة MapLibre{{ else }}MAP DATA · MAPLIBRE{{ end }}</div>
+    <div id="map-loading" class="map-loading" role="status"><span class="loading-mark"></span><span>{{ if eq site.Language.Lang "ar" }}جارٍ تجهيز الخريطة البحرية…{{ else }}Preparing marine map…{{ end }}</span></div>
+
+    <aside class="detail-drawer" id="detail-drawer" aria-labelledby="drawer-title" aria-hidden="true">
+      <div class="drawer-grip" aria-hidden="true"><span></span></div>
+      <div class="drawer-header"><div><p class="drawer-eyebrow" id="drawer-eyebrow">{{ if eq site.Language.Lang "ar" }}نقطة بحرية محددة{{ else }}SELECTED SEA POINT{{ end }}</p><h2 id="drawer-title">{{ if eq site.Language.Lang "ar" }}تفاصيل الموقع{{ else }}Location details{{ end }}</h2></div><button id="drawer-close" class="drawer-close" type="button" aria-label="{{ if eq site.Language.Lang "ar" }}إغلاق اللوحة{{ else }}Close panel{{ end }}">×</button></div>
+      <div class="drawer-position"><span class="position-pin">⌖</span><span id="drawer-coordinates">—</span><span class="position-tag" id="drawer-kind">{{ if eq site.Language.Lang "ar" }}بحر{{ else }}SEA{{ end }}</span></div>
+      <section class="drawer-section" id="weather-details"><div class="drawer-section-heading"><h3>{{ if eq site.Language.Lang "ar" }}الظروف البحرية الحالية{{ else }}Current marine conditions{{ end }}</h3><span id="weather-updated">—</span></div><div class="weather-reading-grid"><article class="reading"><span>{{ if eq site.Language.Lang "ar" }}سرعة الرياح{{ else }}WIND SPEED{{ end }}</span><strong id="detail-wind">—</strong><small id="detail-wind-direction">—</small></article><article class="reading"><span>{{ if eq site.Language.Lang "ar" }}ارتفاع الموج{{ else }}WAVE HEIGHT{{ end }}</span><strong id="detail-wave">—</strong><small id="detail-wave-direction">—</small></article><article class="reading"><span>{{ if eq site.Language.Lang "ar" }}حرارة البحر{{ else }}SEA TEMPERATURE{{ end }}</span><strong id="detail-temperature">—</strong><small>{{ if eq site.Language.Lang "ar" }}سطح البحر{{ else }}Sea surface{{ end }}</small></article><article class="reading"><span>{{ if eq site.Language.Lang "ar" }}هبات الرياح{{ else }}WIND GUSTS{{ end }}</span><strong id="detail-gust">—</strong><small>{{ if eq site.Language.Lang "ar" }}كم/س{{ else }}km/h{{ end }}</small></article></div><p class="drawer-status" id="drawer-status" role="status">{{ if eq site.Language.Lang "ar" }}انقر على الخريطة لاستكشاف نقطة أخرى.{{ else }}Select another point on the map to explore conditions.{{ end }}</p></section>
+      <section class="drawer-section vessel-details" id="vessel-details" hidden><div class="drawer-section-heading"><h3>{{ if eq site.Language.Lang "ar" }}بيانات السفينة{{ else }}Vessel information{{ end }}</h3><span class="vessel-live"><i></i>AIS</span></div><dl class="vessel-data"><div><dt>{{ if eq site.Language.Lang "ar" }}اسم السفينة{{ else }}Vessel name{{ end }}</dt><dd id="vessel-name">—</dd></div><div><dt>MMSI</dt><dd id="vessel-mmsi">—</dd></div><div><dt>{{ if eq site.Language.Lang "ar" }}السرعة{{ else }}Speed{{ end }}</dt><dd id="vessel-speed">—</dd></div><div><dt>{{ if eq site.Language.Lang "ar" }}الوجهة{{ else }}Destination{{ end }}</dt><dd id="vessel-destination">—</dd></div><div><dt>{{ if eq site.Language.Lang "ar" }}النوع{{ else }}Type{{ end }}</dt><dd id="vessel-type">—</dd></div></dl></section>
+      <div class="drawer-footer"><span>SEA <b>·</b> MARINE INTELLIGENCE</span><span id="data-source">OPEN-METEO</span></div>
+    </aside>
+    <div class="map-hint" id="map-hint">{{ if eq site.Language.Lang "ar" }}انقر على أي نقطة بحرية لعرض بياناتها{{ else }}Click anywhere at sea to inspect conditions{{ end }}</div>
+  </main>
+</div>
 {{ end }}
