@@ -55,32 +55,8 @@
     el.style.cssText="width:16px;height:16px;border:2px solid #eafffb;border-radius:50%;background:#58d8c4;box-shadow:0 0 0 6px #58d8c433,0 0 18px #58d8c4;cursor:pointer";
     selectedMarker=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([lng,lat]).addTo(map);
   };
-  const fetchWeather = async (lat,lng) => {
-    const request=++weatherRequest;
-    set("drawer-status",t("جارٍ جلب بيانات الطقس البحري…","Fetching marine weather…"));
-    ["detail-wind","detail-wind-direction","detail-wave","detail-wave-direction","detail-temperature","detail-gust"].forEach(id=>set(id,"—"));
-    const weatherURL=new URL("https://api.open-meteo.com/v1/forecast");
-    weatherURL.search=new URLSearchParams({latitude:lat,longitude:lng,current:"wind_speed_10m,wind_direction_10m,wind_gusts_10m",wind_speed_unit:"kn",timezone:"auto"}).toString();
-    const marineURL=new URL("https://marine-api.open-meteo.com/v1/marine");
-    marineURL.search=new URLSearchParams({latitude:lat,longitude:lng,current:"wave_height,wave_direction,sea_surface_temperature",timezone:"auto"}).toString();
-    try{
-      const responses=await Promise.all([fetch(weatherURL),fetch(marineURL)]);
-      if(responses.some(r=>!r.ok))throw new Error("Open-Meteo request failed");
-      const [weather,marine]=await Promise.all(responses.map(r=>r.json()));
-      if(request!==weatherRequest)return;
-      const w=weather.current||{},m=marine.current||{};
-      set("detail-wind",Number.isFinite(w.wind_speed_10m)?`${w.wind_speed_10m.toFixed(1)} kn`:"—");
-      set("detail-wind-direction",Number.isFinite(w.wind_direction_10m)?`${Math.round(w.wind_direction_10m)}° · ${t("اتجاه الرياح","Wind direction")}`:"—");
-      set("detail-wave",Number.isFinite(m.wave_height)?`${m.wave_height.toFixed(1)} m`:"—");
-      set("detail-wave-direction",Number.isFinite(m.wave_direction)?`${Math.round(m.wave_direction)}° · ${t("اتجاه الموج","Wave direction")}`:"—");
-      set("detail-temperature",Number.isFinite(m.sea_surface_temperature)?`${m.sea_surface_temperature.toFixed(1)}°C`:"—");
-      set("detail-gust",Number.isFinite(w.wind_gusts_10m)?`${w.wind_gusts_10m.toFixed(1)} kn`:"—");
-      set("weather-updated",w.time?new Date(w.time).toLocaleTimeString(ar?"ar":"en",{hour:"2-digit",minute:"2-digit"}):"—");
-      set("drawer-status",t("مصدر البيانات: Open-Meteo · انقر على الخريطة لتحديث الموقع.","Source: Open-Meteo · Click the map to update the location."));
-    }catch(error){
-      console.warn("SEA weather lookup failed:",error);
-      if(request===weatherRequest)set("drawer-status",t("تعذر جلب بيانات الطقس لهذا الموقع حالياً.","Marine weather is unavailable for this location right now."));
-    }
+  const fetchWeather = (lat,lng) => {
+    if (window.SEA_WEATHER_MARINE) window.SEA_WEATHER_MARINE.load(lat,lng);
   };
   const selectPoint = (lat,lng,options={}) => {
     if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat < -90||lat > 90||lng < -180||lng > 180)return;
