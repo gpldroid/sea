@@ -1,6 +1,44 @@
 baseURL = "https://gpldroid.github.io/sea/"
-title = "SEA"
+title = "SEA | Marine Weather & Vessel Tracking"
+theme = ""
+defaultContentLanguage = "ar"
+defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
+canonifyURLs = false
+relativeURLs = false
+disableKinds = ["taxonomy", "term"]
 
-[markup.goldmark.renderer]
-unsafe = false
+[build]
+  writeStats = true
+
+[params]
+  description = "منصة بحرية تفاعلية لمتابعة الرياح والأمواج والطقس البحري وحركة السفن."
+  author = "SEA"
+  defaultImage = "/images/og-sea.jpg"
+  siteName = "SEA"
+  twitterCard = "summary_large_image"
+  mapStyle = "https://demotiles.maplibre.org/style.json"
+
+[params.seo]
+  locale = "ar_AR"
+  twitterSite = ""
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+
+[minify]
+  minifyOutput = true
+
+[languages]
+  [languages.ar]
+    languageCode = "ar"
+    languageName = "العربية"
+    weight = 1
+    title = "SEA | الطقس البحري وتتبع السفن"
+  [languages.en]
+    languageCode = "en"
+    languageName = "English"
+    weight = 2
+    title = "SEA | Marine Weather & Vessel Tracking"
