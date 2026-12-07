@@ -23,6 +23,27 @@
       ? { latitude, longitude } : null;
   }
 
+  const knownPorts = [
+    { name: "ميناء طنجة · المغرب", en: "Port of Tangier · Morocco", latitude: 35.783, longitude: -5.800 },
+    { name: "طنجة المتوسط · المغرب", en: "Tangier Med · Morocco", latitude: 35.889, longitude: -5.504 },
+    { name: "ميناء الدار البيضاء · المغرب", en: "Port of Casablanca · Morocco", latitude: 33.604, longitude: -7.612 },
+    { name: "ميناء العرائش · المغرب", en: "Port of Larache · Morocco", latitude: 35.193, longitude: -6.156 },
+    { name: "ميناء أكادير · المغرب", en: "Port of Agadir · Morocco", latitude: 30.423, longitude: -9.612 },
+    { name: "ميناء الجزيرة الخضراء · إسبانيا", en: "Port of Algeciras · Spain", latitude: 36.132, longitude: -5.439 },
+    { name: "ميناء روتردام · هولندا", en: "Port of Rotterdam · Netherlands", latitude: 51.949, longitude: 4.143 },
+    { name: "ميناء سنغافورة", en: "Port of Singapore", latitude: 1.264, longitude: 103.840 },
+    { name: "قناة السويس · مصر", en: "Suez Canal · Egypt", latitude: 30.457, longitude: 32.350 },
+    { name: "ميناء مرسيليا · فرنسا", en: "Port of Marseille · France", latitude: 43.342, longitude: 5.342 }
+  ];
+
+  function getKnownPorts(query) {
+    const needle = query.trim().toLocaleLowerCase();
+    return knownPorts.filter(port => (port.name + " " + port.en).toLocaleLowerCase().includes(needle))
+      .map(port => ({ kind: "place", label: ar ? port.name : port.en,
+        detail: t("ميناء · ", "PORT · ") + port.latitude.toFixed(4) + ", " + port.longitude.toFixed(4),
+        latitude: port.latitude, longitude: port.longitude }));
+  }
+
   function getVessels(query) {
     const api = window.SEA_AIS;
     if (!api || !Array.isArray(api.vessels)) return [];
@@ -103,15 +124,17 @@
   async function search(query) {
     const request = ++state.request;
     const vesselResults = getVessels(query);
-    render(vesselResults, query);
+    const portResults = getKnownPorts(query);
+    render([...vesselResults, ...portResults], query);
     const controller = new AbortController();
     state.controller?.abort();
     state.controller = controller;
     try {
       const places = await geocode(query, controller.signal);
       if (request !== state.request) return;
-      const seen = new Set(vesselResults.map(v => v.label.toLowerCase()));
-      const merged = [...vesselResults, ...places.filter(p => {
+      const localResults = [...vesselResults, ...portResults];
+      const seen = new Set(localResults.map(v => v.label.toLowerCase()));
+      const merged = [...localResults, ...places.filter(p => {
         const key = p.label.toLowerCase();
         if (seen.has(key)) return false;
         seen.add(key); return true;
@@ -120,8 +143,8 @@
     } catch (error) {
       if (error.name !== "AbortError" && request === state.request) {
         console.warn("SEA geocoding failed:", error);
-        render(vesselResults, query);
-        if (!vesselResults.length) {
+        render([...vesselResults, ...portResults], query);
+        if (!vesselResults.length && !portResults.length) {
           const empty = document.createElement("div");
           empty.className = "search-empty";
           empty.textContent = t("تعذر البحث عن الأماكن حالياً.", "Place search is temporarily unavailable.");
