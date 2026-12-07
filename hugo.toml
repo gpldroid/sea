@@ -1,6 +1,5 @@
 baseURL = "https://gpldroid.github.io/sea/"
 title = "SEA | Marine Weather & Vessel Tracking"
-theme = ""
 defaultContentLanguage = "ar"
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
