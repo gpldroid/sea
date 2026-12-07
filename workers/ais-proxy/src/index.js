@@ -1,4 +1,3 @@
-const MAX_MESSAGE_CHARS = 32768;
 const DIGITRAFFIC_URL = "https://meri.digitraffic.fi/api/ais/v1/locations";
 const DIGITRAFFIC_USER = "SEA Marine Dashboard (https://gpldroid.github.io/sea/)";
 
