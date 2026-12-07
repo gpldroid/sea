@@ -2,6 +2,15 @@
 
 This Worker relays the browser's AISStream WebSocket subscription without exposing the AISStream API key in public JavaScript.
 
+## Deployed Worker
+
+The Worker has been uploaded to Cloudflare and its workers.dev endpoint is enabled:
+
+- WebSocket: `wss://sea-ais-proxy.fastseo.workers.dev/ws`
+- Health: `https://sea-ais-proxy.fastseo.workers.dev/health`
+
+The AISSTREAM_API_KEY secret is not configured yet, so the health endpoint reports `ready: false` and live relay connections are not active until the secret is added.
+
 ## Configure
 
 1. Install Wrangler and authenticate with the Cloudflare account:
@@ -13,7 +22,7 @@ This Worker relays the browser's AISStream WebSocket subscription without exposi
 4. Deploy:
    `wrangler deploy`
 5. Confirm the health endpoint returns `ready: true`:
-   `https://sea-ais-proxy.<your-subdomain>.workers.dev/health`
+   `https://sea-ais-proxy.fastseo.workers.dev/health`
 
 ## Connect the Hugo site
 
