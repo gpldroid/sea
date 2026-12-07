@@ -49,6 +49,7 @@
     "tanker", "#f08b45",
     "fishing", "#e4c64d",
     "passenger", "#64c9e8",
+    "yacht", "#c49bff",
     "cargo", "#5bd6c4",
     "#b4c3cc"
   ];
@@ -58,6 +59,7 @@
     const s = String(value || "").toLowerCase();
     if ((n >= 80 && n <= 89) || /tanker|oil|chemical|gas|ناقلة/.test(s)) return "tanker";
     if (n === 30 || /fish|صيد/.test(s)) return "fishing";
+    if (n === 36 || n === 37 || /yacht|pleasure|sail|يخت/.test(s)) return "yacht";
     if ((n >= 60 && n <= 69) || /passenger|ferry|cruise|ركاب/.test(s)) return "passenger";
     if ((n >= 70 && n <= 79) || /cargo|container|حاويات|شحن/.test(s)) return "cargo";
     return "other";
@@ -67,6 +69,7 @@
     cargo: t("شحن", "Cargo"),
     tanker: t("ناقلة", "Tanker"),
     fishing: t("صيد", "Fishing"),
+    yacht: t("يخت", "Yacht"),
     passenger: t("ركاب", "Passenger"),
     other: t("أخرى", "Other")
   })[category] || t("أخرى", "Other");
@@ -395,7 +398,7 @@
     const width = Math.max(.08, Math.min(30, east - west));
     const height = Math.max(.08, Math.min(20, north - south));
     const names = ["ATLANTIC TRADER", "BLUE HORIZON", "NORTH STAR", "OCEAN SPIRIT", "TANGIER EXPRESS", "PACIFIC MERCHANT", "SEA FALCON", "MARINE QUEEN", "GOLDEN CURRENT", "CAPE VOYAGER"];
-    const categories = ["cargo", "tanker", "fishing", "passenger"];
+    const categories = ["cargo", "tanker", "fishing", "yacht"];
     const now = Date.now();
     for (let i = 0; i < MAX_MOCK_VESSELS; i++) {
       const mmsi = String(211000000 + i);
