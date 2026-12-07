@@ -45,7 +45,7 @@
     const s = String(value || "").toLowerCase();
     if ((n >= 80 && n <= 89) || /tanker|oil|chemical|gas|ناقلة/.test(s)) return "tanker";
     if (n === 30 || /fish|صيد/.test(s)) return "fishing";
-    if ((n >= 60 && n <=  pasajeros) || /passenger|ferry|cruise|ركاب/.test(s)) return "passenger";
+    if ((n >= 60 && n <= 69) || /passenger|ferry|cruise|ركاب/.test(s)) return "passenger";
     if ((n >= 70 && n <= 79) || /cargo|container|حاويات|شحن/.test(s)) return "cargo";
     return "other";
   };
