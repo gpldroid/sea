@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#071827"/>
+  <path d="M72 296c46-35 91-35 137 0s91 35 137 0 91-35 94-32v76c-46 35-91 35-137 0s-91-35-137 0-91 35-94 32z" fill="#5bd6c4"/>
+  <path d="M72 372c46-35 91-35 137 0s91 35 137 0 91-35 94-32v48c-46 35-91 35-137 0s-91-35-137 0-91 35-94 32z" fill="#83cce0" opacity=".82"/>
+  <path d="M256 78 178 224h156L256 78z" fill="#f1fbfb"/>
+  <path d="M256 116v108" stroke="#071827" stroke-width="13" stroke-linecap="round"/>
+  <text x="256" y="270" fill="#071827" font-family="Arial,sans-serif" font-size="54" font-weight="800" text-anchor="middle">SEA</text>
+</svg>
