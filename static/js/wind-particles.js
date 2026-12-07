@@ -19,6 +19,7 @@
   let lastFrame = 0;
   let requestController = null;
   let refreshTimer = 0;
+  let refreshDebounce = 0;
   let resizeObserver = null;
   let gridVersion = 0;
   let width = 0;
@@ -274,6 +275,19 @@
     frame = requestAnimationFrame(animate);
   }
 
+  function refreshViewport() {
+    if (!enabled) return;
+    if (refreshDebounce) clearTimeout(refreshDebounce);
+    refreshDebounce = window.setTimeout(() => {
+      refreshDebounce = 0;
+      if (!enabled) return;
+      resizeCanvas();
+      loadWindGrid().then(() => {
+        if (enabled && !moving && !reducedMotion) startAnimation();
+      });
+    }, 140);
+  }
+
   function setEnabled(value) {
     enabled = Boolean(value);
     if (!canvas) return;
@@ -300,7 +314,7 @@
     canvas = document.createElement("canvas");
     canvas.className = "sea-wind-particles";
     canvas.setAttribute("aria-hidden", "true");
-    canvas.style.cssText = "position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s ease";
+    canvas.style.cssText = "position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s ease";
     map.getContainer().appendChild(canvas);
     ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
     if (!ctx) return;
@@ -310,29 +324,15 @@
     map.on("zoomstart", () => { moving = true; });
     map.on("moveend", () => {
       moving = false;
-      if (enabled) {
-        resizeCanvas();
-        loadWindGrid().then(() => {
-          if (enabled && !moving && !reducedMotion) startAnimation();
-        });
-      }
+      refreshViewport();
     });
     map.on("zoomend", () => {
       moving = false;
-      if (enabled) {
-        resizeCanvas();
-        loadWindGrid().then(() => {
-          if (enabled && !moving && !reducedMotion) startAnimation();
-        });
-      }
+      refreshViewport();
     });
     map.on("resize", () => {
-      resizeCanvas();
-      if (enabled && !moving) {
-        loadWindGrid().then(() => {
-          if (enabled && !moving && !reducedMotion) startAnimation();
-        });
-      }
+      if (enabled && !moving) refreshViewport();
+      else resizeCanvas();
     });
     window.addEventListener("resize", resizeCanvas, { passive: true });
     if (window.ResizeObserver) {
