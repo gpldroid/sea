@@ -127,3 +127,14 @@ body:has(.sea-app) .site-header,body:has(.sea-app) .site-footer{display:none}
 .port-card-link{font-size:12px}
 @media(max-width:900px){.sea-port-nav{max-width:30vw;gap:8px}.sea-port-nav a{font-size:9px}}
 @media(max-width:640px){.sea-port-nav{display:none}}
+
+
+/* AIS clustering, category filter and vessel watchlist */
+.ais-filter-control{display:flex;align-items:center;gap:5px;padding:0 7px;border-inline-start:1px solid var(--sea-line)}
+.ais-filter-control select{max-width:130px;height:32px;padding:0 8px;border:1px solid var(--sea-line);border-radius:3px;background:#102733;color:#cfe0e5;font:10px var(--sea-font);outline-offset:2px}
+.ais-filter-control select:focus-visible,.vessel-watch-toggle:focus-visible{outline:2px solid var(--sea-accent);outline-offset:2px}
+.vessel-watch-toggle{width:100%;margin-top:12px;padding:10px 12px;border:1px solid rgba(255,209,102,.4);border-radius:4px;background:rgba(255,209,102,.08);color:#f4d58c;font:11px var(--sea-font);cursor:pointer;transition:background .18s,border-color .18s}
+.vessel-watch-toggle:hover:not(:disabled),.vessel-watch-toggle.is-watching{background:rgba(255,209,102,.18);border-color:#ffd166;color:#ffdc86}
+.vessel-watch-toggle:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:900px){.ais-filter-control select{max-width:115px}}
+@media(max-width:640px){.ais-filter-control{padding:5px 2px;border-inline-start:0;border-bottom:1px solid var(--sea-line)}.ais-filter-control select{width:100%;max-width:none;height:35px}.vessel-watch-toggle{margin-top:10px}}
