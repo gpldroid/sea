@@ -47,6 +47,14 @@
     return "other";
   };
 
+  function navStatus(value) {
+    const labels = ar
+      ? ["تحت المحرك", "راسية", "ليست تحت القيادة", "قدرتها محدودة", "مقيدة بالغاطس", "مربوطة", "جانحة", "في الصيد", "تحت الشراع"]
+      : ["Under way using engine", "At anchor", "Not under command", "Restricted manoeuvrability", "Constrained by draught", "Moored", "Aground", "Engaged in fishing", "Under sail"];
+    const code = Number(value);
+    return Number.isInteger(code) && code >= 0 && code <= 8 ? labels[code] : t("غير معروف", "Unknown");
+  }
+
   function readWatchlist() {
     try {
       const value = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || "[]");
@@ -236,7 +244,7 @@
       name: `MMSI ${mmsi}`, speed,
       course: rawCourse === 360 ? null : angle(rawCourse),
       heading: rawHeading === 511 ? null : angle(rawHeading),
-      navStatus: Number(p.navStat) === 15 ? t("غير معروف", "Unknown") : String(p.navStat ?? ""),
+      navStatus: navStatus(p.navStat),
       destination: "—", category: "other", shipTypeCode: null,
       timestamp, source: "digitraffic", metadataLoaded: false
     };
@@ -306,6 +314,9 @@
       }
       for (const [mmsi, vessel] of vessels) {
         if (Date.now() - vessel.lastUpdate > STALE_MS) vessels.delete(mmsi);
+      }
+      for (const mmsi of tracks.keys()) {
+        if (!vessels.has(mmsi) && mmsi !== selectedMmsi) tracks.delete(mmsi);
       }
       refreshSource();
       lastFetchAt = Date.now();
