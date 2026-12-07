@@ -88,7 +88,7 @@ async function vesselMetadata(request, env) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (!isAllowedOrigin(request, env)) return json({ error: "Origin not allowed" }, 403, headers);
   const mmsi = new URL(request.url).searchParams.get("mmsi") || "";
-  if (!/^\\d{9}$/.test(mmsi)) return json({ error: "A valid 9-digit MMSI is required" }, 400, headers);
+  if (!/^\d{9}$/.test(mmsi)) return json({ error: "A valid 9-digit MMSI is required" }, 400, headers);
   try {
     const response = await fetch(`https://meri.digitraffic.fi/api/ais/v1/vessels/${mmsi}`, {
       headers: { "accept": "application/json", "digitraffic-user": DIGITRAFFIC_USER },
