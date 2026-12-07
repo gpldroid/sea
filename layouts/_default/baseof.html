@@ -48,7 +48,6 @@
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
   {{ if or .IsHome (and (eq .Section "ports") .IsPage) }}<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">{{ end }}
-  {{ if .IsHome }}<link rel="stylesheet" href="{{ "css/dashboard.css" | relURL }}">{{ end }}
   <script defer src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
 
   {{- $style := resources.Get "css/main.css" -}}
@@ -56,6 +55,7 @@
     {{- $style = $style | minify | fingerprint -}}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous">
   {{- end -}}
+  <link rel="stylesheet" href="{{ "css/dashboard.css" | relURL }}">
 
   {{- $siteURL := .Site.BaseURL -}}
   {{- $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" $siteURL "description" $description "inLanguage" .Site.Language.Lang -}}
