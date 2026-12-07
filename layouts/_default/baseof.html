@@ -1,119 +1,85 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="{{ site.Language.Lang | default "en" }}" dir="{{ site.Language.Direction | default "ltr" }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080808">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="color-scheme" content="light">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="SEA">
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   <link rel="manifest" href="{{ "manifest.json" | relURL }}">
   <link rel="apple-touch-icon" href="{{ "images/pwa-icon.svg" | relURL }}">
-
-  {{- $description := .Description | default .Params.description | default .Site.Params.description | default .Site.Title -}}
-  {{- $pageTitle := .Title | default .Site.Title -}}
-  {{- $shareImage := .Params.image | default .Site.Params.defaultImage -}}
+  {{- $description := .Description | default .Params.description | default site.Params.description | default site.Title -}}
+  {{- $pageTitle := .Title | default site.Title -}}
+  {{- $shareImage := .Params.image | default site.Params.defaultImage -}}
   {{- $shareImageURL := $shareImage | absURL -}}
-
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $pageTitle }} | {{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ $description }}">
-  <meta name="author" content="{{ .Site.Params.author | default .Site.Title }}">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $pageTitle }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ $description | plainify | htmlEscape }}">
+  <meta name="author" content="{{ site.Params.author | default site.Title }}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{{ .Permalink }}">
-  <link rel="alternate" hreflang="{{ .Site.Language.Lang }}" href="{{ .Permalink }}">
   {{ hugo.Generator }}
-
   <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
-  <meta property="og:site_name" content="{{ .Site.Params.siteName | default .Site.Title }}">
+  <meta property="og:site_name" content="{{ site.Params.siteName | default site.Title }}">
   <meta property="og:title" content="{{ $pageTitle }}">
-  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:description" content="{{ $description | plainify | htmlEscape }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="{{ $shareImageURL }}">
-  <meta property="og:image:alt" content="{{ $pageTitle }}">
-
-  <meta name="twitter:card" content="{{ .Site.Params.twitterCard | default "summary_large_image" }}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ $pageTitle }}">
-  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:description" content="{{ $description | plainify | htmlEscape }}">
   <meta name="twitter:image" content="{{ $shareImageURL }}">
-  {{ with .Site.Params.seo.twitterSite }}<meta name="twitter:site" content="{{ . }}">{{ end }}
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://unpkg.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
-  {{ if or .IsHome (and (eq .Section "ports") .IsPage) }}<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">{{ end }}
-  <script defer src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
-
-  {{- $style := resources.Get "css/main.css" -}}
-  {{- if $style -}}
-    {{- $style = $style | minify | fingerprint -}}
-    <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous">
-  {{- end -}}
+  {{ if or .IsHome (eq .Params.pageKey "map") (eq .Section "ports") }}<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">{{ end }}
   <link rel="stylesheet" href="{{ "css/dashboard.css" | relURL }}">
-
-  {{- $siteURL := .Site.BaseURL -}}
-  {{- $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" $siteURL "description" $description "inLanguage" .Site.Language.Lang -}}
+  <link rel="stylesheet" href="{{ "css/navigator.css" | relURL }}">
+  {{- $siteURL := site.BaseURL -}}
+  {{- $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" $siteURL "description" $description "inLanguage" site.Language.Lang -}}
   {{- if and (eq .Section "ports") .Params.latitude .Params.longitude -}}
     {{- $schema = dict "@context" "https://schema.org" "@type" "Seaport" "name" .Params.name "description" $description "url" .Permalink "address" (dict "@type" "PostalAddress" "addressCountry" .Params.country) "geo" (dict "@type" "GeoCoordinates" "latitude" .Params.latitude "longitude" .Params.longitude) -}}
   {{- end -}}
   <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 </head>
-<body>
+<body class="theme-light">
+  {{ partial "navigator-icons.html" . }}
   <a class="skip-link" href="#main-content">Skip to content</a>
-
-  {{ block "header" . }}
-    <header class="site-header">
-      <a class="site-brand" href="{{ .Site.Home.RelPermalink }}" aria-label="{{ .Site.Title }}">
-        <span class="site-brand__mark" aria-hidden="true">SEA</span>
-        <span class="site-brand__name">{{ .Site.Title }}</span>
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="{{ .Site.Home.RelPermalink }}">Home</a>
-        <a href="{{ "ports/" | relLangURL }}">Ports</a>
-        <a href="{{ "about/" | relLangURL }}">About</a>
-      </nav>
-    </header>
-  {{ end }}
-
-  <main id="main-content" tabindex="-1">
-    {{ block "main" . }}{{ end }}
-  </main>
-
-  {{ block "footer" . }}
-    <footer class="site-footer">
-      <p>&copy; {{ now.Year }} {{ .Site.Params.siteName | default .Site.Title }}. All rights reserved.</p>
-    </footer>
-  {{ end }}
-
-  {{ if or .IsHome (and (eq .Section "ports") .IsPage) }}
-    {{- $latitude := .Params.latitude | default .Site.Params.mapCenterLatitude -}}
-    {{- $longitude := .Params.longitude | default .Site.Params.mapCenterLongitude -}}
-    {{- $zoom := cond (eq .Section "ports") 10.5 (.Site.Params.mapDefaultZoom | default 3) -}}
-    {{- $config := dict "mapStyle" .Site.Params.mapStyle "latitude" $latitude "longitude" $longitude "zoom" $zoom "language" "en" "portPage" (eq .Section "ports") "portTitle" .Title "digitrafficProxyUrl" .Site.Params.digitrafficProxyUrl "weatherProxyUrl" .Site.Params.weatherProxyUrl -}}
-    <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
+  <div class="navigator-shell">
+    {{ partial "navigator-sidebar.html" . }}
+    <div class="navigator-main">
+      <header class="navigator-topbar">
+        <div class="topbar-breadcrumb">SEA <span aria-hidden="true">/</span> <strong>{{ if .IsHome }}Overview{{ else }}{{ .Title }}{{ end }}</strong></div>
+        <div class="topbar-right"><span class="topbar-status"><i></i> Marine services</span><span>{{ now.Format "02 Jan 2006" }}</span></div>
+      </header>
+      <main id="main-content" class="navigator-content" tabindex="-1">
+        {{ block "main" . }}{{ end }}
+      </main>
+      <footer class="navigator-footer"><span>© {{ now.Year }} SEA Marine Intelligence</span><span>Informational data · Not for navigation or rescue decisions</span></footer>
+    </div>
+  </div>
+  {{- $config := dict "mapStyle" site.Params.mapStyle "latitude" site.Params.mapCenterLatitude "longitude" site.Params.mapCenterLongitude "zoom" site.Params.mapDefaultZoom "weatherEnabled" site.Params.enableMarineWeather "weatherProxyUrl" site.Params.weatherProxyUrl "digitrafficProxyUrl" site.Params.digitrafficProxyUrl "language" site.Language.Lang -}}
+  <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
+  {{ if or (eq .Params.pageKey "map") (and (eq .Section "ports") .IsPage) }}
+    <script defer src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
     <script src="{{ "js/map-init.js" | relURL }}" defer></script>
     <script src="{{ "js/wind-particles.js" | relURL }}" defer></script>
     <script src="{{ "js/weather-marine.js" | relURL }}" defer></script>
     <script src="{{ "js/vessels-digitraffic.js" | relURL }}" defer></script>
     <script src="{{ "js/search-alerts.js" | relURL }}" defer></script>
-  {{ else }}
-    {{- $script := resources.Get "js/main.js" -}}
-    {{- if $script -}}
-      {{- $script = $script | minify | fingerprint -}}
-      <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" defer></script>
-    {{- end -}}
   {{ end }}
+  <script src="{{ "js/navigator-pages.js" | relURL }}" defer></script>
   <script>
     if ("serviceWorker" in navigator && window.isSecureContext) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("{{ "sw.js" | relURL }}", { scope: "{{ .Site.Home.RelPermalink }}" })
-          .catch((error) => console.warn("SEA service worker registration failed:", error));
+        navigator.serviceWorker.register("{{ "sw.js" | relURL }}", { scope: "{{ site.Home.RelPermalink }}" })
+          .catch(error => console.warn("SEA service worker registration failed:", error));
       }, { once: true });
     }
   </script>
