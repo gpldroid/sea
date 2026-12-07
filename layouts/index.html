@@ -1,13 +1,12 @@
-<!doctype html>
-<html lang="{{ site.Language.LanguageCode | default "en-us" }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.Title }}</title>
-</head>
-<body>
-  <main>
-    {{ with .Site.Home.Content }}{{ . }}{{ end }}
-  </main>
-</body>
-</html>
+{{ define "main" }}
+<section class="hero">
+  <p class="eyebrow">{{ if eq .Site.Language.Lang "ar" }}منصة الملاحة والبيانات البحرية{{ else }}Marine intelligence platform{{ end }}</p>
+  <h1>{{ if eq .Site.Language.Lang "ar" }}افهم البحر. تابع السفن.{{ else }}Understand the sea. Track vessels.{{ end }}</h1>
+  <p>{{ .Site.Params.description }}</p>
+  <a class="button button--primary" href="#marine-map">{{ if eq .Site.Language.Lang "ar" }}استكشف الخريطة{{ else }}Explore the map{{ end }}</a>
+</section>
+<section id="marine-map" class="map-section" aria-labelledby="map-heading">
+  <h2 id="map-heading">{{ if eq .Site.Language.Lang "ar" }}الخريطة البحرية{{ else }}Marine map{{ end }}</h2>
+  <div id="map" class="map-canvas" role="region" aria-label="{{ if eq .Site.Language.Lang "ar" }}خريطة تفاعلية{{ else }}Interactive map{{ end }}"></div>
+</section>
+{{ end }}
