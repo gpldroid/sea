@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="{{ .Site.Language.Lang | default "ar" }}" dir="{{ if eq .Site.Language.Lang "ar" }}rtl{{ else }}ltr{{ end }}">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#071923">
-  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
@@ -31,7 +31,7 @@
   <meta property="og:title" content="{{ $pageTitle }}">
   <meta property="og:description" content="{{ $description }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:locale" content="{{ .Site.Params.seo.locale | default "ar_AR" }}">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="{{ $shareImageURL }}">
   <meta property="og:image:alt" content="{{ $pageTitle }}">
 
@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://unpkg.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
   {{ if or .IsHome (and (eq .Section "ports") .IsPage) }}<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">{{ end }}
@@ -65,7 +65,7 @@
   <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">{{ if eq .Site.Language.Lang "ar" }}تجاوز إلى المحتوى{{ else }}Skip to content{{ end }}</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   {{ block "header" . }}
     <header class="site-header">
@@ -73,10 +73,10 @@
         <span class="site-brand__mark" aria-hidden="true">SEA</span>
         <span class="site-brand__name">{{ .Site.Title }}</span>
       </a>
-      <nav class="site-nav" aria-label="{{ if eq .Site.Language.Lang "ar" }}التنقل الرئيسي{{ else }}Main navigation{{ end }}">
-        <a href="{{ .Site.Home.RelPermalink }}">{{ if eq .Site.Language.Lang "ar" }}الرئيسية{{ else }}Home{{ end }}</a>
-        <a href="{{ "ports/" | relLangURL }}">{{ if eq .Site.Language.Lang "ar" }}الموانئ{{ else }}Ports{{ end }}</a>
-        <a href="{{ "about/" | relLangURL }}">{{ if eq .Site.Language.Lang "ar" }}حول المنصة{{ else }}About{{ end }}</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ .Site.Home.RelPermalink }}">Home</a>
+        <a href="{{ "ports/" | relLangURL }}">Ports</a>
+        <a href="{{ "about/" | relLangURL }}">About</a>
       </nav>
     </header>
   {{ end }}
@@ -87,7 +87,7 @@
 
   {{ block "footer" . }}
     <footer class="site-footer">
-      <p>&copy; {{ now.Year }} {{ .Site.Params.siteName | default .Site.Title }}. {{ if eq .Site.Language.Lang "ar" }}جميع الحقوق محفوظة.{{ else }}All rights reserved.{{ end }}</p>
+      <p>&copy; {{ now.Year }} {{ .Site.Params.siteName | default .Site.Title }}. All rights reserved.</p>
     </footer>
   {{ end }}
 
@@ -95,7 +95,7 @@
     {{- $latitude := .Params.latitude | default .Site.Params.mapCenterLatitude -}}
     {{- $longitude := .Params.longitude | default .Site.Params.mapCenterLongitude -}}
     {{- $zoom := cond (eq .Section "ports") 10.5 (.Site.Params.mapDefaultZoom | default 3) -}}
-    {{- $config := dict "mapStyle" .Site.Params.mapStyle "latitude" $latitude "longitude" $longitude "zoom" $zoom "language" .Site.Language.Lang "portPage" (eq .Section "ports") "portTitle" .Title "digitrafficProxyUrl" .Site.Params.digitrafficProxyUrl "weatherProxyUrl" .Site.Params.weatherProxyUrl -}}
+    {{- $config := dict "mapStyle" .Site.Params.mapStyle "latitude" $latitude "longitude" $longitude "zoom" $zoom "language" "en" "portPage" (eq .Section "ports") "portTitle" .Title "digitrafficProxyUrl" .Site.Params.digitrafficProxyUrl "weatherProxyUrl" .Site.Params.weatherProxyUrl -}}
     <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
     <script src="{{ "js/map-init.js" | relURL }}" defer></script>
     <script src="{{ "js/wind-particles.js" | relURL }}" defer></script>
