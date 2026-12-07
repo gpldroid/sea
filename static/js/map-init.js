@@ -69,7 +69,7 @@
     set("drawer-eyebrow",t("نقطة بحرية محددة","SELECTED SEA POINT"));
     set("drawer-title",options.title||t("تفاصيل الموقع","Location details"));
     set("drawer-kind",options.kind||t("بحر","SEA"));
-    set("data-source","OPEN-METEO");
+    set("data-source","OPEN-METEO · MODEL SOURCES");
     showDrawer();
     fetchWeather(lat,lng);
     window.dispatchEvent(new CustomEvent("sea:location-selected",{detail:{latitude:lat,longitude:lng}}));
@@ -90,7 +90,7 @@
     set("vessel-heading",vessel.heading||vessel.course||"—");
     set("vessel-nav-status",vessel.navStatus||t("غير معروف","Unknown"));
     set("vessel-last-updated",vessel.lastUpdated||"—");
-    set("data-source","AIS STREAM");
+    set("data-source","DIGITRAFFIC · FINTRAFFIC · CC BY 4.0");
     showDrawer();
     map.flyTo({center:[lng,lat],zoom:Math.max(map.getZoom(),7),duration:850});
     window.dispatchEvent(new CustomEvent("sea:vessel-selected",{detail:{...vessel,latitude:lat,longitude:lng,__fromMapApi:true}}));
@@ -157,7 +157,7 @@
       button.classList.toggle("is-active",vesselsLayerEnabled);
       button.setAttribute("aria-pressed",String(vesselsLayerEnabled));
       window.dispatchEvent(new CustomEvent("sea:vessel-layer-toggle",{detail:{enabled:vesselsLayerEnabled}}));
-      if(vesselsLayerEnabled)set("drawer-status",t("طبقة السفن جاهزة لاستقبال بيانات AIS من خادم البث.","Vessel layer is ready for AIS data from the configured relay."));
+      if(vesselsLayerEnabled)set("drawer-status",t("طبقة السفن جاهزة لاستقبال بيانات AIS من Digitraffic Marine.","Vessel layer is ready for AIS data from Digitraffic Marine."));
     }
   }));
   window.addEventListener("sea:vessel-selected",event=>{
@@ -195,9 +195,10 @@
       }
     });
     map.on("click",event=>{
-      const feature=map.queryRenderedFeatures(event.point).find(f=>f.layer?.id?.includes("vessel"));
-      if(feature){const p=feature.properties||{};selectVessel(p,event.lngLat.lat,event.lngLat.lng);}
-      else selectPoint(event.lngLat.lat,event.lngLat.lng);
+      const features=map.queryRenderedFeatures(event.point);
+      const feature=features.find(f=>f.layer?.id==="sea-ais-vessel-icons");
+      const cluster=features.some(f=>f.layer?.id==="sea-ais-cluster-circles");
+      if(!feature&&!cluster)selectPoint(event.lngLat.lat,event.lngLat.lng);
     });
     map.on("mousemove",event=>updateCoords(event.lngLat.lat,event.lngLat.lng));
     map.on("error",event=>{if(event.error)console.warn("MapLibre:",event.error.message);});

@@ -94,12 +94,12 @@
     {{- $latitude := .Params.latitude | default .Site.Params.mapCenterLatitude -}}
     {{- $longitude := .Params.longitude | default .Site.Params.mapCenterLongitude -}}
     {{- $zoom := cond (eq .Section "ports") 10.5 (.Site.Params.mapDefaultZoom | default 3) -}}
-    {{- $config := dict "mapStyle" .Site.Params.mapStyle "latitude" $latitude "longitude" $longitude "zoom" $zoom "language" .Site.Language.Lang "portPage" (eq .Section "ports") "portTitle" .Title "aisProxyUrl" .Site.Params.aisProxyUrl "weatherProxyUrl" .Site.Params.weatherProxyUrl -}}
+    {{- $config := dict "mapStyle" .Site.Params.mapStyle "latitude" $latitude "longitude" $longitude "zoom" $zoom "language" .Site.Language.Lang "portPage" (eq .Section "ports") "portTitle" .Title "digitrafficProxyUrl" .Site.Params.digitrafficProxyUrl "weatherProxyUrl" .Site.Params.weatherProxyUrl -}}
     <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
     <script src="{{ "js/map-init.js" | relURL }}" defer></script>
     <script src="{{ "js/wind-particles.js" | relURL }}" defer></script>
     <script src="{{ "js/weather-marine.js" | relURL }}" defer></script>
-    <script src="{{ "js/vessels-ais.js" | relURL }}" defer></script>
+    <script src="{{ "js/vessels-digitraffic.js" | relURL }}" defer></script>
     <script src="{{ "js/search-alerts.js" | relURL }}" defer></script>
   {{ else }}
     {{- $script := resources.Get "js/main.js" -}}

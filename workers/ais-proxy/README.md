@@ -1,63 +1,65 @@
 # SEA Cloudflare Edge Gateway
 
-بوابة Cloudflare Worker لخدمات SEA. توفر واجهة طقس بحرية مخزنة مؤقتاً، وترحيل WebSocket لخدمة AISStream مع إبقاء مفتاح API في مخزن أسرار Cloudflare.
+Cloudflare Worker for SEA. It proxies marine weather from Open-Meteo and regional AIS vessel data from Digitraffic Marine. No AISStream credentials or API secrets are used.
 
-## الخدمات
+## Endpoints
 
-- صفحة تعريفية على المسار الرئيسي تعرض وصفاً موجزاً للخدمة.
-- `GET /health` يعرض حالة الخدمة وما إذا كان سر AIS مضبوطاً، دون كشف قيمة السر.
-- `GET /weather?lat=..&lon=..` يجلب بيانات Open-Meteo للطقس والتوقعات البحرية ويخزن الاستجابة مؤقتاً لمدة 15 دقيقة.
-- `wss://.../ws` يرحّل اتصال AISStream ويضيف مفتاح API من سر Worker على الخادم.
+- `GET /health` — active provider names.
+- `GET /weather?lat=35.77&lon=-5.80` — Open-Meteo forecast + marine conditions; edge cache 15 minutes.
+- `GET /ais?lat=60.17&lon=24.94&radius=100` — Digitraffic AIS GeoJSON around a point; radius is limited to 1–250 km and edge cache is 60 seconds.
+- `GET /vessel?mmsi=230629000` — metadata for one MMSI; edge cache 15 minutes.
 
-## النشر والإعداد
+Digitraffic coverage is regional and focuses on Finnish waterways and the Baltic Sea. It is not a global AIS provider. Its public API provides vessel positions and metadata; the Worker uses the official REST API and sends the required `Digitraffic-User` identification header.
 
-من هذا المجلد:
+## Deploy
+
+From this directory:
 
 ```sh
 npm install -g wrangler
 wrangler login
-wrangler secret put AISSTREAM_API_KEY
 wrangler deploy
 ```
 
-أدخل مفتاح AISStream في مطالبة Wrangler المخفية فقط. لا تلصقه في المحادثات أو الشيفرة أو ملفات `vars` أو إعدادات الواجهة الأمامية أو Git.
+No `AISSTREAM_API_KEY` secret is required. The existing Worker name and URL remain unchanged, but the Worker code must be redeployed for the new `/ais` and `/vessel` routes to become active.
 
-اضبط `ALLOWED_ORIGINS` في `wrangler.jsonc` على نطاقات الموقع الفعلية فقط. النطاق المستخدم حالياً لموقع GitHub Pages هو `https://gpldroid.github.io`. تجنب استخدام أصل عام wildcard.
+Set `ALLOWED_ORIGINS` in `wrangler.jsonc` to the exact website origins. The current GitHub Pages origin is `https://gpldroid.github.io`. Do not use a wildcard.
 
-## ربط الموقع
+## Site configuration
 
-يستخدم `hugo.toml` عنوان Worker لخدمة الطقس عبر `weatherProxyUrl`. يرسل المتصفح إحداثيات مقربة إلى ثلاث منازل عشرية، ويستقبل بيانات الطقس والبيانات البحرية في استجابة واحدة.
-
-اتصال AIS الحي معطل افتراضياً في `hugo.toml`. بعد ضبط السر والتحقق من أن `/health` يعرض `aisConfigured: true`، فعّل عنوان WebSocket في `params.aisProxyUrl`:
+`hugo.toml` points to:
 
 ```toml
-aisProxyUrl = "wss://sea-ais-proxy.fastseo.workers.dev/ws"
+weatherProxyUrl = "https://sea-ais-proxy.fastseo.workers.dev/weather"
+digitrafficProxyUrl = "https://sea-ais-proxy.fastseo.workers.dev/ais"
 ```
 
-لا تضف مفتاح AIS إلى أي ملف من ملفات الموقع؛ يجب أن يبقى داخل Cloudflare Worker Secret Store.
+The browser polls the AIS endpoint on map movement and every 60 seconds. When a vessel is selected, the frontend requests its metadata through `/vessel`. The Worker validates coordinates, limits the search radius, validates the MMSI, and caches upstream responses.
 
-## التخزين المؤقت للطقس
+## Caching and attribution
 
-- يتم التحقق من خطوط العرض والطول ثم تطبيعها إلى ثلاث منازل عشرية.
-- مدة التخزين المؤقت 900 ثانية (15 دقيقة).
-- مفتاح التخزين المؤقت مبني على عنوان الطلب بعد تطبيع الإحداثيات.
-- لا يحتوي مفتاح التخزين على هوية مستخدم أو سر.
-- إعداد Cloudflare Workers Cache مفعّل في إعدادات النشر.
-- يمكن مراجعة مؤشرات HIT/MISS من سجلات ومراقبة Cloudflare.
+- Weather responses: 900 seconds.
+- AIS location responses: 60 seconds.
+- Vessel metadata: 900 seconds.
+- Digitraffic attribution: Fintraffic / Digitraffic Marine, CC BY 4.0.
+- Open-Meteo attribution and model-provider credits must remain visible in the site UI/documentation. Open-Meteo commercial usage may require a commercial API plan/key; check the current terms before commercial deployment.
 
-## ضوابط الأمان
+## Security and operational notes
 
-- عنوان AISStream upstream ثابت؛ العامل ليس وكيلاً عاماً لعناوين عشوائية.
-- يتحقق العامل من حجم اشتراك AIS والنطاق الجغرافي وأنواع الرسائل المقبولة.
-- يقرأ مفتاح AIS من `env.AISSTREAM_API_KEY` ويضيفه إلى اتصال upstream على الخادم.
-- فحص Origin يساعد في تقييد اتصالات المتصفحات، لكنه ليس مصادقة؛ يمكن لعملاء غير المتصفح تزوير ترويسة Origin.
-- أضف قواعد تحديد المعدل والحماية من إساءة الاستخدام على مستوى Cloudflare قبل توسيع الاستخدام العام.
-- لا ترفع ملفات `.dev.vars` أو `.env` أو بيانات Wrangler السرية إلى Git.
+- Only fixed upstream URLs are used; the Worker is not an arbitrary URL proxy.
+- The AIS radius is capped at 250 km to limit response size and upstream load.
+- CORS is restricted by `ALLOWED_ORIGINS`; Origin checks are not authentication.
+- Add Cloudflare rate limiting before opening the proxy to broader public traffic.
+- Do not put credentials or secrets in the frontend or Git.
 
-## التحقق التشغيلي
+## Smoke checks after deployment
 
-بعد النشر، تحقق من أن:
-- حالة الخدمة تستجيب وتوضح قيمة `aisConfigured` دون إظهار المفتاح.
-- طلب الطقس بإحداثيات صحيحة يعيد كائنَي `weather` و`marine`.
-- الاستجابة الناجحة للطقس تتضمن سياسة تخزين مؤقت لمدة 900 ثانية.
-- اتصال WebSocket لا يُفعّل في الموقع قبل ضبط السر والتحقق من إعدادات Origin.
+```sh
+curl -i https://sea-ais-proxy.fastseo.workers.dev/health
+curl -i "https://sea-ais-proxy.fastseo.workers.dev/ais?lat=60.17&lon=24.94&radius=50" \
+  -H "Origin: https://gpldroid.github.io"
+curl -i "https://sea-ais-proxy.fastseo.workers.dev/weather?lat=35.77&lon=-5.80" \
+  -H "Origin: https://gpldroid.github.io"
+```
+
+The AIS smoke test should return a GeoJSON FeatureCollection wrapped in a `data` property. Results outside Digitraffic's coverage can legitimately be empty.

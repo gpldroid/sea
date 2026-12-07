@@ -8,7 +8,7 @@
 - صفحات للموانئ المغربية، مع تمركز الخريطة وبيانات الطقس الخاصة بالموقع.
 - بيانات الطقس البحري والأمواج من Open-Meteo عبر بوابة Cloudflare Worker.
 - طبقة جسيمات متحركة لتوضيح اتجاه الرياح وسرعتها.
-- بنية AIS تشمل عرض السفن التجريبية، التجميع عند التقارب، المسارات، المرشحات وقائمة المتابعة.
+- بنية AIS تعتمد Digitraffic Marine عبر REST proxy، مع التجميع عند التقارب والمسارات والمرشحات وقائمة المتابعة.
 - بحث عن المواقع والموانئ والسفن، مع تنبيهات للرياح القوية والأمواج العالية.
 - تطبيق ويب تقدمي (PWA) قابل للتثبيت مع Service Worker وتخزين مؤقت للأصول الأساسية.
 
@@ -18,7 +18,7 @@
 - HTML وCSS وJavaScript دون إطار عمل واجهة ثقيل.
 - MapLibre GL JS للخرائط.
 - Open-Meteo Forecast وMarine API للطقس والبحر.
-- Cloudflare Workers كبوابة للطقس وترحيل اتصال AISStream.
+- Cloudflare Workers كبوابة للطقس من Open-Meteo وبيانات السفن من Digitraffic Marine.
 - GitHub Actions للنشر إلى GitHub Pages.
 
 ## التشغيل محلياً
@@ -45,7 +45,7 @@ hugo --minify --gc
 
 مصدر Worker موجود في `workers/ais-proxy/`. توثيق الإعداد والنشر والأمان موجود في [دليل بوابة Cloudflare](workers/ais-proxy/README.md).
 
-عنوان بوابة الطقس مضبوط في `params.weatherProxyUrl`. أما اتصال AIS المباشر عبر Worker فيبقى معطلاً افتراضياً حتى إضافة السر `AISSTREAM_API_KEY` إلى Cloudflare والتحقق من نجاح الاتصال. بعد ذلك يمكن تفعيل `params.aisProxyUrl` وفق التعليمات في دليل Worker.
+عنوان بوابة الطقس مضبوط في `params.weatherProxyUrl`، وبيانات السفن عبر `params.digitrafficProxyUrl`. لا يحتاج Digitraffic إلى مفتاح API. يغطي المصدر أساساً فنلندا وبحر البلطيق، ولا يوفر تتبعاً عالمياً. يحدّث الموقع المواقع كل 60 ثانية ويطلب بيانات تعريف السفينة عند اختيارها.
 
 ### تطبيق PWA
 
