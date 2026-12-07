@@ -90,7 +90,7 @@
     set("vessel-heading",vessel.heading||vessel.course||"—");
     set("vessel-nav-status",vessel.navStatus||t("غير معروف","Unknown"));
     set("vessel-last-updated",vessel.lastUpdated||"—");
-    set("data-source","AIS STREAM");
+    set("data-source","DIGITRAFFIC");
     showDrawer();
     map.flyTo({center:[lng,lat],zoom:Math.max(map.getZoom(),7),duration:850});
     window.dispatchEvent(new CustomEvent("sea:vessel-selected",{detail:{...vessel,latitude:lat,longitude:lng,__fromMapApi:true}}));
