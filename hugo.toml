@@ -23,11 +23,9 @@ disableKinds = ["taxonomy", "term"]
   enableMarineWeather = true
   enableWindForecast = true
   enableWaveForecast = true
-  enableVesselTracking = false
+  enableVesselTracking = true
   weatherProxyUrl = "https://sea-ais-proxy.fastseo.workers.dev/weather"
-  # Enable after setting AISSTREAM_API_KEY in the Cloudflare Worker secret store.
-  # aisProxyUrl = "wss://sea-ais-proxy.fastseo.workers.dev/ws"
-  aisProxyUrl = ""
+  digitrafficProxyUrl = "https://sea-ais-proxy.fastseo.workers.dev/ais"
 
 [minify]
   minifyOutput = true
