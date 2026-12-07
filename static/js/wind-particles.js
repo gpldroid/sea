@@ -208,9 +208,8 @@
     let dy = nextPx.y - originPx.y;
     const magnitude = Math.hypot(dx, dy);
     if (magnitude > 0) {
-      const scale = clamp(2.2 / magnitude, 0.35, 2.4);
-      dx *= scale;
-      dy *= scale;
+      dx /= magnitude;
+      dy /= magnitude;
     }
     return { dx, dy, speed: wind.speed };
   }
@@ -223,8 +222,11 @@
   }
 
   function animate(timestamp) {
+    if (!enabled || moving || !grid || !ctx || reducedMotion) {
+      frame = 0;
+      return;
+    }
     frame = requestAnimationFrame(animate);
-    if (!enabled || moving || !grid || !ctx || reducedMotion) return;
     if (timestamp - lastFrame < 15) return;
     lastFrame = timestamp;
 
@@ -247,7 +249,7 @@
 
       const oldX = particle.x;
       const oldY = particle.y;
-      const intensity = clamp(wind.speed / 8, 0.25, 2.2);
+      const intensity = clamp(wind.speed * 0.34, 0.35, 3.2);
       particle.x += wind.dx * intensity;
       particle.y += wind.dy * intensity;
 
@@ -277,6 +279,8 @@
     if (!canvas) return;
     canvas.style.opacity = enabled ? "1" : "0";
     if (!enabled) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
       if (requestController) requestController.abort();
       grid = null;
       ctx.clearRect(0, 0, width, height);
@@ -286,6 +290,7 @@
     }
     resizeCanvas();
     loadWindGrid();
+    if (!frame && !reducedMotion) startAnimation();
     if (!refreshTimer) refreshTimer = window.setInterval(loadWindGrid, 10 * 60 * 1000);
   }
 
@@ -327,10 +332,7 @@
       resizeObserver.observe(map.getContainer());
     }
 
-    startAnimation();
     window.addEventListener("sea:wind-layer-toggle", event => setEnabled(Boolean(event.detail && event.detail.enabled)));
-    const toggle = document.querySelector('[data-layer="wind-particles"]');
-    if (toggle) toggle.addEventListener("click", () => setEnabled(!enabled));
   }
 
   window.addEventListener("sea:map-ready", event => attach(event.detail && event.detail.map));
