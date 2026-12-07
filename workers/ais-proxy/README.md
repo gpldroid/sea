@@ -1,21 +1,17 @@
 # SEA Cloudflare Edge Gateway
 
-One Cloudflare Worker serves two fixed-purpose endpoints:
+بوابة Cloudflare Worker لخدمات SEA. توفر واجهة طقس بحرية مخزنة مؤقتاً، وترحيل WebSocket لخدمة AISStream مع إبقاء مفتاح API في مخزن أسرار Cloudflare.
 
-- `GET /weather?lat=..&lon=..` — fetches Open-Meteo forecast + marine data and caches the combined response at the edge for 15 minutes.
-- `wss://.../ws` — relays AISStream WebSocket messages, injecting the API key from the private `AISSTREAM_API_KEY` Worker secret.
+## الخدمات
 
-## Endpoints
+- صفحة تعريفية على المسار الرئيسي تعرض وصفاً موجزاً للخدمة.
+- `GET /health` يعرض حالة الخدمة وما إذا كان سر AIS مضبوطاً، دون كشف قيمة السر.
+- `GET /weather?lat=..&lon=..` يجلب بيانات Open-Meteo للطقس والتوقعات البحرية ويخزن الاستجابة مؤقتاً لمدة 15 دقيقة.
+- `wss://.../ws` يرحّل اتصال AISStream ويضيف مفتاح API من سر Worker على الخادم.
 
-- Weather: `https://sea-ais-proxy.fastseo.workers.dev/weather`
-- AIS WebSocket: `wss://sea-ais-proxy.fastseo.workers.dev/ws`
-- Health: `https://sea-ais-proxy.fastseo.workers.dev/health`
+## النشر والإعداد
 
-The health endpoint reports only whether the AIS secret is configured; it never returns the secret.
-
-## Deploy and configure
-
-From this directory:
+من هذا المجلد:
 
 ```sh
 npm install -g wrangler
@@ -24,37 +20,44 @@ wrangler secret put AISSTREAM_API_KEY
 wrangler deploy
 ```
 
-Enter the AISStream key only into the hidden Wrangler prompt. Never paste it into chat, source code, `vars`, GitHub, or frontend configuration.
+أدخل مفتاح AISStream في مطالبة Wrangler المخفية فقط. لا تلصقه في المحادثات أو الشيفرة أو ملفات `vars` أو إعدادات الواجهة الأمامية أو Git.
 
-Set `ALLOWED_ORIGINS` in `wrangler.jsonc` to the exact production browser origin(s). For the GitHub Pages deployment this is currently `https://gpldroid.github.io`. Do not use wildcard origins.
+اضبط `ALLOWED_ORIGINS` في `wrangler.jsonc` على نطاقات الموقع الفعلية فقط. النطاق المستخدم حالياً لموقع GitHub Pages هو `https://gpldroid.github.io`. تجنب استخدام أصل عام wildcard.
 
-After deploying, check:
+## ربط الموقع
 
-- `/health` returns `aisConfigured: true` after the secret has been installed.
-- `/weather?lat=35.77&lon=-5.80` returns `weather` and `marine` objects.
-- The weather response exposes `Cache-Control: public, max-age=0, s-maxage=900`; repeat requests for the same normalized URL are served from Workers Cache. Inspect `Cf-Cache-Status` in Cloudflare observability to confirm HIT/MISS.
+يستخدم `hugo.toml` عنوان Worker لخدمة الطقس عبر `weatherProxyUrl`. يرسل المتصفح إحداثيات مقربة إلى ثلاث منازل عشرية، ويستقبل بيانات الطقس والبيانات البحرية في استجابة واحدة.
 
-## Cache behavior
-
-Coordinates are validated and normalized to three decimal places, and the browser sends those normalized values in the URL. Successful weather responses are cached for 900 seconds (15 minutes) by Cloudflare Workers Cache, enabled in Wrangler configuration. The cache key is the request URL, including latitude and longitude; no user identity or secret is part of the key. Cloudflare's managed Workers Cache provides edge/tiered caching without relying on the Cache API, whose cache storage is not available on workers.dev deployments.
-
-## Hugo site integration
-
-`hugo.toml` configures `weatherProxyUrl` to the Worker weather endpoint and the frontend sends rounded coordinates to it. Keep `AIS_API_KEY` empty in `static/js/vessels-ais.js`; the browser connects only to the Worker WebSocket URL configured as `aisProxyUrl`.
-
-To enable live AIS, set `aisProxyUrl` in `hugo.toml` to:
+اتصال AIS الحي معطل افتراضياً في `hugo.toml`. بعد ضبط السر والتحقق من أن `/health` يعرض `aisConfigured: true`، فعّل عنوان WebSocket في `params.aisProxyUrl`:
 
 ```toml
 aisProxyUrl = "wss://sea-ais-proxy.fastseo.workers.dev/ws"
 ```
 
-The project intentionally leaves live AIS disabled until the secret has been configured and verified.
+لا تضف مفتاح AIS إلى أي ملف من ملفات الموقع؛ يجب أن يبقى داخل Cloudflare Worker Secret Store.
 
-## Security boundaries
+## التخزين المؤقت للطقس
 
-- The upstream AIS host is fixed; the Worker is not a general-purpose proxy.
-- AIS subscription size, geographic bounds, and message types are validated.
-- The secret is read only from the Worker secret binding and inserted server-side.
-- Browser Origin allowlisting is a browser-origin control, not authentication; non-browser clients can forge Origin. Add Cloudflare rate limiting before broad public production use.
-- The weather API is public data and the endpoint has coordinate validation and caching, but it is still a public endpoint; apply edge rate limiting/abuse controls if traffic grows.
-- Never commit `.dev.vars`, `.env`, or Wrangler secrets.
+- يتم التحقق من خطوط العرض والطول ثم تطبيعها إلى ثلاث منازل عشرية.
+- مدة التخزين المؤقت 900 ثانية (15 دقيقة).
+- مفتاح التخزين المؤقت مبني على عنوان الطلب بعد تطبيع الإحداثيات.
+- لا يحتوي مفتاح التخزين على هوية مستخدم أو سر.
+- إعداد Cloudflare Workers Cache مفعّل في إعدادات النشر.
+- يمكن مراجعة مؤشرات HIT/MISS من سجلات ومراقبة Cloudflare.
+
+## ضوابط الأمان
+
+- عنوان AISStream upstream ثابت؛ العامل ليس وكيلاً عاماً لعناوين عشوائية.
+- يتحقق العامل من حجم اشتراك AIS والنطاق الجغرافي وأنواع الرسائل المقبولة.
+- يقرأ مفتاح AIS من `env.AISSTREAM_API_KEY` ويضيفه إلى اتصال upstream على الخادم.
+- فحص Origin يساعد في تقييد اتصالات المتصفحات، لكنه ليس مصادقة؛ يمكن لعملاء غير المتصفح تزوير ترويسة Origin.
+- أضف قواعد تحديد المعدل والحماية من إساءة الاستخدام على مستوى Cloudflare قبل توسيع الاستخدام العام.
+- لا ترفع ملفات `.dev.vars` أو `.env` أو بيانات Wrangler السرية إلى Git.
+
+## التحقق التشغيلي
+
+بعد النشر، تحقق من أن:
+- حالة الخدمة تستجيب وتوضح قيمة `aisConfigured` دون إظهار المفتاح.
+- طلب الطقس بإحداثيات صحيحة يعيد كائنَي `weather` و`marine`.
+- الاستجابة الناجحة للطقس تتضمن سياسة تخزين مؤقت لمدة 900 ثانية.
+- اتصال WebSocket لا يُفعّل في الموقع قبل ضبط السر والتحقق من إعدادات Origin.
