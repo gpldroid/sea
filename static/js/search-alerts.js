@@ -1,8 +1,7 @@
 (() => {
   "use strict";
 
-  const lang = document.documentElement.lang || window.SEA_CONFIG?.language || "ar";
-  const ar = lang.toLowerCase().startsWith("ar");
+  const ar = false;
   const t = (a, e) => ar ? a : e;
   const $ = (id) => document.getElementById(id);
   const form = $("sea-search-form");
