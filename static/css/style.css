@@ -106,3 +106,24 @@ body:has(.sea-app) .site-header,body:has(.sea-app) .site-footer{display:none}
 #ais-status[data-state=notice],#ais-status[data-state=loading]{color:#f1cb79}
 #ais-status[data-state=success]{color:var(--sea-accent)}
 #ais-vessel-count{color:var(--sea-accent);font-weight:600}
+
+
+/* Port navigation and SEO summary */
+.sea-port-nav{display:flex;align-items:center;gap:12px;min-width:0;max-width:36vw;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.sea-port-nav::-webkit-scrollbar{display:none}
+.sea-port-nav a{color:#9eb5bf;font:10px var(--sea-font);padding:7px 0;border-bottom:1px solid transparent}
+.sea-port-nav a:hover,.sea-port-nav a[aria-current=page]{color:var(--sea-accent);border-color:var(--sea-accent)}
+.port-summary{margin:-8px 0 16px;padding:12px 13px;background:rgba(91,214,196,.06);border:1px solid rgba(91,214,196,.17);border-radius:4px}
+.port-summary p{margin:0 0 7px;color:#c4d5da;font-size:10px;line-height:1.7}
+.port-summary .port-country{color:var(--sea-accent);font-weight:600}
+.port-summary span{color:var(--sea-muted);font:9px var(--sea-mono)}
+.ports-index{max-width:1100px;margin:0 auto;padding:64px 24px}
+.ports-index h1{font-size:clamp(30px,5vw,48px)}
+.ports-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:30px}
+.port-card{padding:22px;background:var(--sea-panel);border:1px solid var(--sea-line);border-radius:6px}
+.port-card>p:first-child{color:var(--sea-accent);font-size:11px}
+.port-card h2{font-size:20px}.port-card h2 a:hover,.port-card-link{color:var(--sea-accent)}
+.port-card>p{color:var(--sea-muted);font-size:13px;line-height:1.8}
+.port-card-link{font-size:12px}
+@media(max-width:900px){.sea-port-nav{max-width:30vw;gap:8px}.sea-port-nav a{font-size:9px}}
+@media(max-width:640px){.sea-port-nav{display:none}}
