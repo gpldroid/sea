@@ -40,6 +40,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
+  {{ if or .IsHome (eq .Section "ports") }}<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">{{ end }}
   <script defer src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
 
   {{- $style := resources.Get "css/main.css" -}}
@@ -50,6 +51,9 @@
 
   {{- $siteURL := .Site.BaseURL -}}
   {{- $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" $siteURL "description" $description "inLanguage" .Site.Language.Lang -}}
+  {{- if and (eq .Section "ports") .Params.latitude .Params.longitude -}}
+    {{- $schema = dict "@context" "https://schema.org" "@type" "Seaport" "name" .Params.name "description" $description "url" .Permalink "address" (dict "@type" "PostalAddress" "addressCountry" .Params.country) "geo" (dict "@type" "GeoCoordinates" "latitude" .Params.latitude "longitude" .Params.longitude) -}}
+  {{- end -}}
   <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 </head>
 <body>
@@ -63,6 +67,7 @@
       </a>
       <nav class="site-nav" aria-label="{{ if eq .Site.Language.Lang "ar" }}التنقل الرئيسي{{ else }}Main navigation{{ end }}">
         <a href="{{ .Site.Home.RelPermalink }}">{{ if eq .Site.Language.Lang "ar" }}الرئيسية{{ else }}Home{{ end }}</a>
+        <a href="{{ "ports/" | relLangURL }}">{{ if eq .Site.Language.Lang "ar" }}الموانئ{{ else }}Ports{{ end }}</a>
         <a href="{{ "about/" | relLangURL }}">{{ if eq .Site.Language.Lang "ar" }}حول المنصة{{ else }}About{{ end }}</a>
       </nav>
     </header>
@@ -78,10 +83,21 @@
     </footer>
   {{ end }}
 
-  {{- $script := resources.Get "js/main.js" -}}
-  {{- if $script -}}
-    {{- $script = $script | minify | fingerprint -}}
-    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" defer></script>
-  {{- end -}}
+  {{ if or .IsHome (eq .Section "ports") }}
+    {{- $latitude := .Params.latitude | default .Site.Params.mapCenterLatitude -}}
+    {{- $longitude := .Params.longitude | default .Site.Params.mapCenterLongitude -}}
+    {{- $zoom := cond (eq .Section "ports") 10.5 (.Site.Params.mapDefaultZoom | default 3) -}}
+    {{- $config := dict "mapStyle" .Site.Params.mapStyle "latitude" $latitude "longitude" $longitude "zoom" $zoom "language" .Site.Language.Lang "portPage" (eq .Section "ports") "portTitle" .Title "aisProxyUrl" .Site.Params.aisProxyUrl -}}
+    <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
+    <script src="{{ "js/map-init.js" | relURL }}" defer></script>
+    <script src="{{ "js/weather-marine.js" | relURL }}" defer></script>
+    <script src="{{ "js/vessels-ais.js" | relURL }}" defer></script>
+  {{ else }}
+    {{- $script := resources.Get "js/main.js" -}}
+    {{- if $script -}}
+      {{- $script = $script | minify | fingerprint -}}
+      <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{- end -}}
+  {{ end }}
 </body>
 </html>
