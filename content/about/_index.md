@@ -1,6 +1,6 @@
 +++
-title = "عن SEA"
-description = "تعرف على منصة SEA للبيانات البحرية."
+title = "About SEA"
+description = "About the SEA maritime data platform."
 +++
 
-SEA منصة لاستكشاف المعلومات البحرية والطقس والخرائط. يتم تطوير وظائفها على مراحل، مع توضيح مصادر البيانات وحدود دقتها.
+SEA is a maritime intelligence platform for exploring marine conditions, weather, vessel activity and ports. It combines public data providers with interactive mapping and clearly communicates source coverage and limitations.
