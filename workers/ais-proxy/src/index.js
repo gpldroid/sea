@@ -83,6 +83,29 @@ async function digitraffic(request, env) {
   }
 }
 
+
+async function vesselMetadata(request, env) {
+  const headers = cors(request);
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+  if (!isAllowedOrigin(request, env)) return json({ error: "Origin not allowed" }, 403, headers);
+  const mmsi = new URL(request.url).searchParams.get("mmsi") || "";
+  if (!/^\\d{9}$/.test(mmsi)) return json({ error: "A valid 9-digit MMSI is required" }, 400, headers);
+  try {
+    const response = await fetch(`https://meri.digitraffic.fi/api/ais/v1/vessels/${mmsi}`, {
+      headers: { "accept": "application/json", "digitraffic-user": DIGITRAFFIC_USER },
+      cf: { cacheTtl: 900, cacheEverything: true }
+    });
+    if (response.status === 404) return json({ error: "Vessel metadata not found" }, 404, headers);
+    if (!response.ok) return json({ error: "Digitraffic vessel metadata unavailable", upstreamStatus: response.status }, 502, headers);
+    return json({ source: "digitraffic", vessel: await response.json() }, 200, {
+      ...headers, "cache-control": "public, max-age=0, s-maxage=900, stale-while-revalidate=60"
+    });
+  } catch (error) {
+    console.error(JSON.stringify({ event: "digitraffic_metadata_failed", message: String(error) }));
+    return json({ error: "Digitraffic vessel metadata temporarily unavailable" }, 502, headers);
+  }
+}
+
 async function weather(request, env) {
   const headers = cors(request);
   if (!isAllowedOrigin(request, env)) return json({ error: "Origin not allowed" }, 403, headers);
@@ -133,6 +156,7 @@ export default {
     }
     if (url.pathname === "/weather" && (request.method === "GET" || request.method === "OPTIONS")) return weather(request, env);
     if (url.pathname === "/ais" && (request.method === "GET" || request.method === "OPTIONS")) return digitraffic(request, env);
+    if (url.pathname === "/vessel" && (request.method === "GET" || request.method === "OPTIONS")) return vesselMetadata(request, env);
     return json({ error: "Not found" }, 404);
   }
 };
