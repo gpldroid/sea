@@ -15,6 +15,17 @@
   const CLEANUP_EVERY_MS = 60 * 1000;
   const BOUNDS_DEBOUNCE_MS = 900;
   const MAX_MOCK_VESSELS = 34;
+  const CLUSTER_SOURCE_ID = "sea-ais-vessels";
+  const CLUSTER_LAYER_ID = "sea-ais-clusters";
+  const CLUSTER_COUNT_LAYER_ID = "sea-ais-cluster-count";
+  const TRAIL_SOURCE_ID = "sea-ais-vessel-trail";
+  const TRAIL_LAYER_ID = "sea-ais-vessel-trail-line";
+  const WATCHLIST_KEY = "sea:ais:watchlist:v1";
+  const TRACK_LIMIT = 20;
+  let selectedMmsi = null;
+  let vesselFilter = "all";
+  let watchlist = readWatchlist();
+  const tracks = new Map();
 
   const ar = (document.documentElement.lang || config.language || "ar").startsWith("ar");
   const t = (a, e) => ar ? a : e;
@@ -71,26 +82,70 @@
     map = api.map;
     if (!map.isStyleLoaded()) return false;
     if (!map.getSource(sourceId)) {
-      map.addSource(sourceId, { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addSource(sourceId, {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+        cluster: true,
+        clusterRadius: 54,
+        clusterMaxZoom: 9,
+        clusterMinPoints: 2
+      });
+    }
+    if (!map.getSource(TRAIL_SOURCE_ID)) {
+      map.addSource(TRAIL_SOURCE_ID, {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] }
+      });
+    }
+    if (!map.getLayer(TRAIL_LAYER_ID)) {
+      map.addLayer({
+        id: TRAIL_LAYER_ID, type: "line", source: TRAIL_SOURCE_ID,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#ffd166", "line-width": 3, "line-opacity": 0.9, "line-dasharray": [2, 1.5] }
+      });
+    }
+    if (!map.getLayer("sea-ais-cluster-circles")) {
+      map.addLayer({
+        id: "sea-ais-cluster-circles", type: "circle", source: sourceId,
+        filter: ["has", "point_count"],
+        paint: {
+          "circle-color": ["step", ["get", "point_count"], "#2389ad", 10, "#1caa91", 30, "#e3a83d", 75, "#dc6654"],
+          "circle-radius": ["step", ["get", "point_count"], 17, 10, 21, 30, 26, 75, 31],
+          "circle-opacity": 0.9, "circle-stroke-width": 2, "circle-stroke-color": "#eaf8fa"
+        }
+      });
+      map.addLayer({
+        id: CLUSTER_COUNT_LAYER_ID, type: "symbol", source: sourceId,
+        filter: ["has", "point_count"],
+        layout: { "text-field": ["get", "point_count_abbreviated"], "text-size": 12, "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"], "text-allow-overlap": true },
+        paint: { "text-color": "#ffffff", "text-halo-color": "#12313d", "text-halo-width": 0.8 }
+      });
+      map.on("click", "sea-ais-cluster-circles", async (event) => {
+        const feature = event.features && event.features[0];
+        if (!feature) return;
+        const source = map.getSource(sourceId);
+        try {
+          const zoom = await source.getClusterExpansionZoom(Number(feature.properties.cluster_id));
+          map.easeTo({ center: feature.geometry.coordinates, zoom: Math.min(zoom, 18), duration: 450 });
+        } catch (error) { console.warn("Cluster expansion failed:", error); }
+      });
+      map.on("mouseenter", "sea-ais-cluster-circles", () => { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "sea-ais-cluster-circles", () => { map.getCanvas().style.cursor = ""; });
     }
     if (!map.getLayer(layerId)) {
       map.addLayer({
-        id: layerId,
-        type: "symbol",
-        source: sourceId,
+        id: layerId, type: "symbol", source: sourceId,
+        filter: ["!", ["has", "point_count"]],
         layout: {
-          "text-field": "▲",
-          "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"],
+          "text-field": "▲", "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"],
           "text-size": ["interpolate", ["linear"], ["zoom"], 2, 11, 6, 16, 11, 21],
-          "text-allow-overlap": true,
-          "text-ignore-placement": true,
+          "text-allow-overlap": true, "text-ignore-placement": true,
           "text-rotation-alignment": "map",
           "text-rotate": ["coalesce", ["get", "course"], ["get", "heading"], 0]
         },
         paint: {
-          "text-color": typeColor,
-          "text-halo-color": "#07141d",
-          "text-halo-width": 1.3
+          "text-color": ["case", ["==", ["get", "watched"], true], "#ffd166", typeColor],
+          "text-halo-color": "#07141d", "text-halo-width": 1.3
         }
       });
       map.on("click", layerId, (event) => {
@@ -108,21 +163,26 @@
 
   function refreshSource() {
     if (!map || !map.getSource(sourceId)) return;
-    const features = Array.from(vessels.values()).map(v => ({
-      type: "Feature",
-      id: v.mmsi,
+    const visible = Array.from(vessels.values()).filter(v => vesselFilter === "all" || v.category === vesselFilter);
+    const features = visible.map(v => ({
+      type: "Feature", id: v.mmsi,
       geometry: { type: "Point", coordinates: [v.longitude, v.latitude] },
       properties: {
         mmsi: v.mmsi, name: v.name, category: v.category,
-        course: v.course, heading: v.heading
+        course: v.course, heading: v.heading, watched: watchlist.has(String(v.mmsi))
       }
     }));
     map.getSource(sourceId).setData({ type: "FeatureCollection", features });
     const count = document.getElementById("ais-vessel-count");
-    if (count) count.textContent = String(vessels.size);
+    if (count) count.textContent = String(visible.length);
+    updateWatchButton();
+    updateTrailSource();
   }
 
   function selectVessel(v) {
+    selectedMmsi = String(v.mmsi);
+    updateTrailSource();
+    updateWatchButton();
     const data = {
       ...v,
       latitude: v.latitude,
@@ -151,6 +211,57 @@
       lastUpdate: Date.now()
     });
     refreshSource();
+  }
+
+  function readWatchlist() {
+    try {
+      const values = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || "[]");
+      return new Set(Array.isArray(values) ? values.map(String) : []);
+    } catch (_) { return new Set(); }
+  }
+
+  function persistWatchlist() {
+    try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify(Array.from(watchlist))); }
+    catch (error) { console.warn("Could not save AIS watchlist:", error); }
+  }
+
+  function updateWatchButton() {
+    const button = document.getElementById("vessel-watch-toggle");
+    if (!button) return;
+    const watching = selectedMmsi && watchlist.has(String(selectedMmsi));
+    button.textContent = watching ? t("★ إلغاء متابعة السفينة", "★ Stop following") : t("☆ متابعة السفينة", "☆ Follow vessel");
+    button.setAttribute("aria-pressed", String(Boolean(watching)));
+    button.classList.toggle("is-watching", Boolean(watching));
+    button.disabled = !selectedMmsi;
+  }
+
+  function toggleWatchlist() {
+    if (!selectedMmsi) return;
+    const key = String(selectedMmsi);
+    if (watchlist.has(key)) watchlist.delete(key);
+    else watchlist.add(key);
+    persistWatchlist();
+    refreshSource();
+  }
+
+  function updateTrailSource() {
+    if (!map || !map.getSource(TRAIL_SOURCE_ID)) return;
+    const history = selectedMmsi ? tracks.get(String(selectedMmsi)) || [] : [];
+    const features = history.length > 1 ? [{
+      type: "Feature", properties: { mmsi: selectedMmsi },
+      geometry: { type: "LineString", coordinates: history }
+    }] : [];
+    map.getSource(TRAIL_SOURCE_ID).setData({ type: "FeatureCollection", features });
+  }
+
+  function installFilterControl() {
+    const select = document.getElementById("ais-vessel-filter");
+    if (!select || select.dataset.bound === "true") return;
+    select.dataset.bound = "true";
+    select.addEventListener("change", () => {
+      vesselFilter = select.value || "all";
+      refreshSource();
+    });
   }
 
   function parseAIS(message) {
@@ -349,7 +460,10 @@
         changed = true;
       }
     }
-    if (changed) refreshSource();
+    if (changed) {
+      for (const key of Array.from(tracks.keys())) if (!vessels.has(key) && key !== selectedMmsi) tracks.delete(key);
+      refreshSource();
+    }
   }
 
   function setStatus(message, kind) {
@@ -365,6 +479,12 @@
   function enable() {
     if (enabled) return;
     enabled = true;
+    installFilterControl();
+    const watchButton = document.getElementById("vessel-watch-toggle");
+    if (watchButton && watchButton.dataset.bound !== "true") {
+      watchButton.dataset.bound = "true";
+      watchButton.addEventListener("click", toggleWatchlist);
+    }
     if (!ensureMap()) {
       window.addEventListener("sea:map-ready", onMapReady, { once: true });
       window.addEventListener("sea:map-style-ready", onStyleReady);
@@ -375,6 +495,12 @@
 
   function activate() {
     if (!ensureMap()) return;
+    installFilterControl();
+    const watchButton = document.getElementById("vessel-watch-toggle");
+    if (watchButton && watchButton.dataset.bound !== "true") {
+      watchButton.dataset.bound = "true";
+      watchButton.addEventListener("click", toggleWatchlist);
+    }
     map.off("moveend", scheduleBounds);
     map.on("moveend", scheduleBounds);
     map.on("resize", scheduleBounds);
@@ -404,13 +530,20 @@
       map.off("moveend", scheduleBounds);
       map.off("resize", scheduleBounds);
       if (map.getLayer(layerId)) map.setLayoutProperty(layerId, "visibility", "none");
+      if (map.getLayer("sea-ais-cluster-circles")) map.setLayoutProperty("sea-ais-cluster-circles", "visibility", "none");
+      if (map.getLayer(CLUSTER_COUNT_LAYER_ID)) map.setLayoutProperty(CLUSTER_COUNT_LAYER_ID, "visibility", "none");
+      if (map.getLayer(TRAIL_LAYER_ID)) map.setLayoutProperty(TRAIL_LAYER_ID, "visibility", "none");
     }
     setStatus(t("تتبع السفن متوقف", "Vessel tracking paused"), "notice");
   }
 
   function onToggle(event) {
     if (event.detail?.enabled) {
-      if (ensureMap() && map.getLayer(layerId)) map.setLayoutProperty(layerId, "visibility", "visible");
+      if (ensureMap()) {
+        [layerId, "sea-ais-cluster-circles", CLUSTER_COUNT_LAYER_ID, TRAIL_LAYER_ID].forEach(id => {
+          if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "visible");
+        });
+      }
       enable();
     } else disable();
   }
@@ -428,6 +561,9 @@
     get mode() { return MOCK_DEMO_MODE ? "mock" : "live"; },
     get count() { return vessels.size; },
     get connected() { return connected; },
-    get vessels() { return Array.from(vessels.values()); }
+    get vessels() { return Array.from(vessels.values()); },
+    get watchlist() { return Array.from(watchlist); },
+    filter(category) { vesselFilter = category || "all"; const control = document.getElementById("ais-vessel-filter"); if (control) control.value = vesselFilter; refreshSource(); },
+    showTrail(mmsi) { selectedMmsi = String(mmsi); updateTrailSource(); }
   };
 })();
