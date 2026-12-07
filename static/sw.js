@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "sea-pwa-v3";
+const VERSION = "sea-pwa-v4";
 const SHELL_CACHE = VERSION + "-shell";
 const ASSET_CACHE = VERSION + "-assets";
 const BASE = new URL("./", self.registration.scope);
