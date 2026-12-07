@@ -138,6 +138,18 @@ async function relayAIS(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/" && request.method === "GET") {
+      return new Response(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEA Edge Gateway</title><style>body{font:16px system-ui;max-width:720px;margin:10vh auto;padding:0 24px;background:#071827;color:#e8f4f6}h1{color:#5bd6c4}a{color:#83cce0}code{background:#132d40;padding:3px 7px;border-radius:5px}.item{padding:14px 0;border-bottom:1px solid #284255}</style></head>
+<body><h1>SEA Edge Gateway</h1><p>The marine data gateway is online.</p>
+<div class="item"><b>Health</b><br><a href="/health">/health</a> — service and AIS configuration status</div>
+<div class="item"><b>Weather</b><br><code>/weather?lat=35.77&amp;lon=-5.80</code> — cached Open-Meteo weather and marine forecast</div>
+<div class="item"><b>AIS WebSocket</b><br><code>wss://${url.host}/ws</code> — private AISStream relay (WebSocket clients only)</div>
+<p>Weather requests are cached for 15 minutes. This endpoint does not expose API secrets.</p></body></html>`, {
+        status: 200,
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" }
+      });
+    }
     if (url.pathname === "/health" && request.method === "GET") {
       return json({ service: "sea-edge-gateway", aisConfigured: Boolean(env.AISSTREAM_API_KEY) });
     }
