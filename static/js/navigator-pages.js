@@ -1,7 +1,9 @@
 (() => {
   "use strict";
   const config = window.SEA_CONFIG || {};
-  const page = document.querySelector("[data-page]")?.dataset.page || "overview";
+  const pageNode = document.querySelector("[data-page]");
+  if (!pageNode) return;
+  const page = pageNode.dataset.page || "overview";
   const $ = id => document.getElementById(id);
   const set = (id, value) => { const node = $(id); if (node) node.textContent = value; };
   const number = (value, digits = 1) => Number.isFinite(Number(value)) ? Number(value).toFixed(digits) : "—";
@@ -9,6 +11,8 @@
   const latitude = Number(config.latitude ?? 30);
   const longitude = Number(config.longitude ?? -10);
   const aisEndpoint = String(config.digitrafficProxyUrl || "").trim();
+  const aisLatitude = 60.17;
+  const aisLongitude = 24.94;
   const windUnit = () => localStorage.getItem("sea:navigator:wind-unit") || "kmh";
   const waveUnit = () => localStorage.getItem("sea:navigator:wave-unit") || "m";
   const windConvert = value => windUnit() === "kn" ? value * 0.539957 : windUnit() === "ms" ? value / 3.6 : value;
@@ -22,8 +26,8 @@
   async function fetchVessels() {
     if (!aisEndpoint) throw new Error("AIS endpoint is not configured");
     const url = new URL(aisEndpoint, window.location.href);
-    url.searchParams.set("lat", latitude.toFixed(3));
-    url.searchParams.set("lon", longitude.toFixed(3));
+    url.searchParams.set("lat", aisLatitude.toFixed(3));
+    url.searchParams.set("lon", aisLongitude.toFixed(3));
     url.searchParams.set("radius", "250");
     const response = await fetch(url, { headers: { accept: "application/json" } });
     if (!response.ok) throw new Error("AIS service HTTP " + response.status);
@@ -93,7 +97,7 @@
   }
 
   function vesselDetailsUrl(mmsi) {
-    return "vessel-details/?mmsi=" + encodeURIComponent(mmsi);
+    return (config.vesselDetailsUrl || "../vessel-details/") + "?mmsi=" + encodeURIComponent(mmsi);
   }
 
   function renderVessels() {
@@ -113,7 +117,7 @@
       body.innerHTML = '<tr><td colspan="6" class="table-message">No vessel records were returned for this reference area.</td></tr>';
     } else {
       body.innerHTML = rows.map(v => {
-        const updated = v.timestamp ? new Date(v.timestamp*1000).toLocaleString(undefined,{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"}) : "—";
+        const updated = v.timestamp ? new Date(v.timestamp).toLocaleString(undefined,{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"}) : "—";
         return '<tr><td><div class="vessel-cell"><span class="vessel-cell-icon"><svg class="nav-icon"><use href="#i-ship"/></svg></span><span><strong>'+safe(v.name)+'</strong><small>MMSI '+safe(v.mmsi)+'</small></span></div></td><td>'+number(v.lat,3)+'°, '+number(v.lon,3)+'°</td><td>'+(v.speed===null?"—":number(v.speed,1)+" kn")+'</td><td>'+(v.course===null?"—":number(v.course,0)+"°")+'</td><td>'+safe(updated)+'</td><td><a class="table-action" href="'+vesselDetailsUrl(v.mmsi)+'">Details <span>↗</span></a></td></tr>';
       }).join("");
     }
@@ -127,6 +131,7 @@
   async function renderVesselDetail() {
     const mmsi = new URLSearchParams(window.location.search).get("mmsi");
     if (!mmsi) { set("vessel-detail-status","No MMSI was provided. Return to the vessel list and choose a record."); return; }
+    if (!aisEndpoint) { set("vessel-detail-status","The AIS endpoint is not configured for this deployment."); return; }
     set("detail-vessel-name","Loading vessel metadata…");
     set("detail-vessel-mmsi","MMSI "+mmsi);
     try {
@@ -248,13 +253,13 @@
     const tasks=[];
     if(needsVessels)tasks.push(fetchVessels().then(()=>{
       set("overview-vessel-count",String(vessels.length));
-      set("overview-vessel-status",vessels.length?"Returned by Digitraffic":"No vessels in this reference area");
+      set("overview-vessel-status",vessels.length?"Returned by Digitraffic":"No vessels in Finland / Baltic reference area");
       renderVessels();renderAnalytics();
     }).catch(error=>{
       console.warn("SEA AIS page request failed:",error);
       set("overview-vessel-count","—");set("overview-vessel-status","AIS data unavailable");
       set("vessels-data-status","AIS data is temporarily unavailable: "+error.message);
-      set("vessels-table-body",'<tr><td colspan="6" class="table-message">AIS data is temporarily unavailable.</td></tr>');
+      if ($("vessels-table-body")) $("vessels-table-body").innerHTML = '<tr><td colspan="6" class="table-message">AIS data is temporarily unavailable.</td></tr>';
     }));
     if(needsWeather)tasks.push(fetchWeather().then(()=>{
       renderOverview();renderWeather();renderAlerts();renderAnalytics();
@@ -264,11 +269,11 @@
       set("weather-forecast-status","Forecast unavailable");
       set("weather-forecast-body",'<tr><td colspan="6" class="table-message">Marine forecast is temporarily unavailable.</td></tr>');
       set("alerts-refresh-state","Data unavailable");
-      set("alerts-list",'<div class="empty-state"><strong>Weather data unavailable</strong><p>Retry later when the provider is responding.</p></div>');
+      if ($("alerts-list")) $("alerts-list").innerHTML = '<div class="empty-state"><strong>Weather data unavailable</strong><p>Retry later when the provider is responding.</p></div>';
     }));
     await Promise.all(tasks);
     if(page==="vessels"){
-      set("vessels-data-status",vessels.length?"Loaded "+vessels.length+" AIS records":"No vessel records returned for this reference area.");
+      set("vessels-data-status",vessels.length?"Loaded "+vessels.length+" AIS records":"No vessel records returned for the Finland / Baltic reference area.");
       $("vessels-search")?.addEventListener("input",()=>{const body=$("vessels-table-body");if(body)body.dataset.page="1";renderVessels();});
       $("vessels-sort")?.addEventListener("change",renderVessels);
       $("vessels-prev")?.addEventListener("click",()=>{const body=$("vessels-table-body");if(body){body.dataset.page=String(Math.max(1,Number(body.dataset.page||1)-1));renderVessels();}});
