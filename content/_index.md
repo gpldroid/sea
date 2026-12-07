@@ -1,7 +1,5 @@
 +++
-title = 'SEA'
+title = "SEA"
+description = "منصة بحرية تفاعلية لمتابعة الرياح والأمواج والطقس البحري وحركة السفن."
+translationKey = "home"
 +++
-
-# SEA
-
-Welcome to the SEA website.
