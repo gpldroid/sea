@@ -3,7 +3,7 @@
 
   const GRID_SIZE = 6;
   const API_URL = "https://api.open-meteo.com/v1/forecast";
-  const PARTICLE_COUNT = Math.min(1800, Math.max(650, Math.round((window.innerWidth * window.innerHeight) / 850)));
+  const PARTICLE_COUNT = Math.min(2200, Math.max(800, Math.round((window.innerWidth * window.innerHeight) / 850)));
   const MAX_PARTICLE_AGE = 90;
   const FADE_ALPHA = 0.12;
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -155,6 +155,7 @@
       grid = { ...boundsGrid, cells };
       seedParticles();
       if (ctx) ctx.clearRect(0, 0, width, height);
+      if (!frame && !moving && !reducedMotion) startAnimation();
     } catch (error) {
       if (error.name !== "AbortError") {
         console.warn("[SEA wind particles]", error);
