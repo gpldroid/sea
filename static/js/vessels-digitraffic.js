@@ -104,7 +104,8 @@
       layout: { "text-field": ["get", "point_count_abbreviated"], "text-size": 12, "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"] },
       paint: { "text-color": "#fff", "text-halo-color": "#12313d", "text-halo-width": 0.8 }
     });
-    if (!map.getLayer(LAYER_ID)) map.addLayer({
+    if (!map.getLayer(LAYER_ID)) {
+      map.addLayer({
       id: LAYER_ID, type: "symbol", source: SOURCE_ID, filter: ["!", ["has", "point_count"]],
       layout: {
         "text-field": "▲", "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"],
@@ -193,18 +194,18 @@
     const coordinates = feature?.geometry?.coordinates || [];
     const lon = finite(coordinates[0] ?? p.lon ?? p.longitude);
     const lat = finite(coordinates[1] ?? p.lat ?? p.latitude);
-    const mmsi = p.mmsi ?? p.MMSI ?? p.userId ?? p.UserID;
+    const mmsi = feature?.mmsi ?? p.mmsi ?? p.MMSI ?? p.userId ?? p.UserID;
     if (!mmsi || !validCoord(lat, lon)) return null;
 
     let timestamp = finite(p.timestampExternal ?? p.timestamp ?? p.time ?? p.lastUpdate);
     if (timestamp !== null && timestamp < 1e12) timestamp *= 1000;
     const headingValue = finite(p.heading ?? p.trueHeading);
     const courseValue = finite(p.cog ?? p.course);
-    const speedValue = finite(p.sog ?? p.speed);
+    const rawSpeed = finite(p.sog ?? p.speed);\n    const speedValue = rawSpeed === 102.3 ? null : rawSpeed;
     const shipType = p.type ?? p.shipType ?? p.shipTypeCode;
     return {
       mmsi: String(mmsi), latitude: lat, longitude: lon,
-      name: p.name ?? p.shipName ?? p.vesselName ?? t("سفينة بدون اسم", "Unnamed vessel"),
+      name: p.name ?? p.shipName ?? p.vesselName ?? `MMSI ${mmsi}`,
       speed: speedValue, course: normalizeAngle(courseValue),
       heading: normalizeAngle(headingValue), navStatus: navStatus(p.navStat ?? p.navStatus),
       destination: p.destination || "—", category: typeCategory(shipType),
