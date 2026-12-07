@@ -64,7 +64,7 @@
       <footer class="navigator-footer"><span>© {{ now.Year }} SEA Marine Intelligence</span><span>Informational data · Not for navigation or rescue decisions</span></footer>
     </div>
   </div>
-  {{- $config := dict "mapStyle" site.Params.mapStyle "latitude" site.Params.mapCenterLatitude "longitude" site.Params.mapCenterLongitude "zoom" site.Params.mapDefaultZoom "weatherEnabled" site.Params.enableMarineWeather "weatherProxyUrl" site.Params.weatherProxyUrl "digitrafficProxyUrl" site.Params.digitrafficProxyUrl "language" site.Language.Lang -}}
+  {{- $config := dict "mapStyle" site.Params.mapStyle "latitude" site.Params.mapCenterLatitude "longitude" site.Params.mapCenterLongitude "zoom" site.Params.mapDefaultZoom "weatherEnabled" site.Params.enableMarineWeather "weatherProxyUrl" site.Params.weatherProxyUrl "digitrafficProxyUrl" site.Params.digitrafficProxyUrl "language" site.Language.Lang "vesselDetailsUrl" ("vessel-details/" | relLangURL) -}}
   <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
   {{ if or (eq .Params.pageKey "map") (and (eq .Section "ports") .IsPage) }}
     <script defer src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
