@@ -29,13 +29,14 @@
     </div>
     <div class="map-scale-note">{{ if eq site.Language.Lang "ar" }}بيانات الخرائط بواسطة MapLibre{{ else }}MAP DATA · MAPLIBRE{{ end }}</div>
     <section class="dashboard-hud" aria-label="{{ if eq site.Language.Lang "ar" }}ملخص الرصد البحري{{ else }}Marine overview{{ end }}">
-      <div class="hud-heading"><div><span class="hud-kicker">{{ if eq site.Language.Lang "ar" }}لوحة القيادة البحرية{{ else }}MARINE COMMAND{{ end }}</span><h1>{{ if eq site.Language.Lang "ar" }}المشهد البحري الآن{{ else }}Ocean intelligence{{ end }}</h1></div><span class="hud-live"><i></i>{{ if eq site.Language.Lang "ar" }}مراقبة نشطة{{ else }}MONITORING{{ end }}</span></div>
+      <div class="hud-heading"><div><span class="hud-kicker">{{ if eq site.Language.Lang "ar" }}لوحة القيادة البحرية{{ else }}MARINE COMMAND{{ end }}</span><h1>{{ if eq site.Language.Lang "ar" }}المشهد البحري الآن{{ else }}Ocean intelligence{{ end }}</h1></div><span class="hud-live"><i></i>{{ if eq site.Language.Lang "ar" }}النظام جاهز{{ else }}SYSTEM READY{{ end }}</span></div>
       <div class="hud-metrics">
         <article class="hud-metric"><span>{{ if eq site.Language.Lang "ar" }}تغطية الخريطة{{ else }}MAP COVERAGE{{ end }}</span><strong>GLOBAL</strong><small>{{ if eq site.Language.Lang "ar" }}الأطلسي · المتوسط · العالم{{ else }}Atlantic · Mediterranean · World{{ end }}</small></article>
         <article class="hud-metric"><span>{{ if eq site.Language.Lang "ar" }}بيانات السفن{{ else }}VESSEL DATA{{ end }}</span><strong id="hud-vessel-count">—</strong><small>{{ if eq site.Language.Lang "ar" }}أهداف AIS مرصودة{{ else }}AIS targets detected{{ end }}</small></article>
         <article class="hud-metric"><span>{{ if eq site.Language.Lang "ar" }}مصدر الطقس{{ else }}WEATHER SOURCE{{ end }}</span><strong>OPEN-METEO</strong><small>{{ if eq site.Language.Lang "ar" }}رياح وأمواج وتوقعات{{ else }}Wind, waves & forecasts{{ end }}</small></article>
       </div>
       <div class="hud-footer"><span class="hud-orbit" aria-hidden="true"><i></i><b></b></span><span>{{ if eq site.Language.Lang "ar" }}اختر نقطة على الخريطة لعرض التحليلات البحرية التفصيلية.{{ else }}Select any point on the map to inspect detailed marine conditions.{{ end }}</span></div>
+      <p class="hud-safety-note">{{ if eq site.Language.Lang "ar" }}تنبيه: تغطية AIS الحالية إقليمية (فنلندا وبحر البلطيق). البيانات إرشادية ولا تُستخدم وحدها لقرارات الملاحة أو السلامة.{{ else }}Note: current AIS coverage is regional (Finland and the Baltic Sea). Data is informational and must not be used alone for navigation or safety decisions.{{ end }}</p>
     </section>
     <div class="dashboard-compass" aria-hidden="true"><span>N</span><i></i><span>S</span></div>
     <div id="map-loading" class="map-loading" role="status"><span class="loading-mark"></span><span>{{ if eq site.Language.Lang "ar" }}جارٍ تجهيز الخريطة البحرية…{{ else }}Preparing marine map…{{ end }}</span></div>
