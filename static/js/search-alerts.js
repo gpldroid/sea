@@ -132,7 +132,7 @@
     }
   }
 
-  function scheduleSearch() {
+  function scheduleSearch(event) {\n    event?.stopImmediatePropagation();
     clearTimeout(state.timer);
     const query = input.value.trim();
     state.controller?.abort();
