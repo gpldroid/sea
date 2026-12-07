@@ -195,9 +195,11 @@
       }
     });
     map.on("click",event=>{
-      const feature=map.queryRenderedFeatures(event.point).find(f=>f.layer?.id?.includes("vessel"));
+      const features=map.queryRenderedFeatures(event.point);
+      const feature=features.find(f=>f.layer?.id==="sea-ais-vessel-icons");
+      const cluster=features.some(f=>f.layer?.id==="sea-ais-cluster-circles");
       if(feature){const p=feature.properties||{};selectVessel(p,event.lngLat.lat,event.lngLat.lng);}
-      else selectPoint(event.lngLat.lat,event.lngLat.lng);
+      else if(!cluster)selectPoint(event.lngLat.lat,event.lngLat.lng);
     });
     map.on("mousemove",event=>updateCoords(event.lngLat.lat,event.lngLat.lng));
     map.on("error",event=>{if(event.error)console.warn("MapLibre:",event.error.message);});
