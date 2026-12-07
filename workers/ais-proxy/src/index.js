@@ -26,8 +26,11 @@ function cors(request) {
 }
 
 function coordinates(url) {
-  const lat = Number(url.searchParams.get("lat"));
-  const lon = Number(url.searchParams.get("lon"));
+  const latText = url.searchParams.get("lat");
+  const lonText = url.searchParams.get("lon");
+  if (latText === null || lonText === null || !latText.trim() || !lonText.trim()) return null;
+  const lat = Number(latText);
+  const lon = Number(lonText);
   const radius = Number(url.searchParams.get("radius") || 100);
   if (!Number.isFinite(lat) || !Number.isFinite(lon) ||
       lat < -90 || lat > 90 || lon < -180 || lon > 180 ||
