@@ -71,3 +71,29 @@ body:has(.sea-app) .site-header,body:has(.sea-app) .site-footer{display:none}
 @media(max-width:640px){:root{--sea-nav-height:64px}.sea-navbar{height:var(--sea-nav-height);gap:11px;padding:0 12px}.sea-brand{min-width:auto;font-size:19px;gap:7px}.brand-symbol{width:31px;height:31px}.sea-search{height:39px;width:auto;flex:1;gap:7px;padding:0 9px}.sea-search input{font-size:11px}.sea-search kbd{display:none}.sea-toolbar{display:none;position:absolute;top:calc(var(--sea-nav-height) + 7px);inset-inline-end:10px;flex-direction:column;align-items:stretch;gap:3px;padding:6px;background:#0b1d28;border:1px solid var(--sea-line);border-radius:5px;box-shadow:0 10px 30px #0006}.sea-toolbar.is-visible{display:flex}.tool-button{justify-content:flex-start;min-width:145px}.mobile-tools-toggle{display:grid;place-items:center;flex:none}.sea-map-stage{inset:var(--sea-nav-height) 0 0}.map-topline{top:10px;inset-inline:10px}.map-live{font-size:8px;padding:7px 8px}.map-coords{font-size:9px;padding:7px}.map-side-controls{inset-inline-end:10px}.map-control{width:36px;height:36px}.maplibregl-ctrl-top-right{top:68px;inset-inline-end:7px}.detail-drawer{top:auto;bottom:0;inset-inline:0;width:100%;max-height:min(74dvh,590px);padding:10px 17px calc(15px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;border-bottom:0;transform:translateY(calc(100% + 20px));opacity:0;visibility:hidden}.detail-drawer.is-open,[dir=rtl] .detail-drawer.is-open{transform:translateY(0)}.detail-drawer,[dir=rtl] .detail-drawer{transform:translateY(calc(100% + 20px))}.drawer-grip{display:flex;justify-content:center;padding:0 0 10px}.drawer-grip span{width:36px;height:4px;border-radius:4px;background:#49616b}.drawer-header h2{font-size:17px}.drawer-position{margin:13px 0 13px;padding:8px 10px}.drawer-section{padding-top:13px}.drawer-section-heading{margin-bottom:10px}.weather-reading-grid{gap:7px}.reading{min-height:90px;padding:10px}.reading>span{margin-bottom:9px;font-size:8px}.reading strong{font-size:22px}.reading small{font-size:9px}.drawer-status{margin-top:9px;font-size:9px}.vessel-details{margin-top:12px}.vessel-data>div{padding:7px 0}.drawer-footer{padding-top:10px;margin-top:13px}.map-hint{bottom:13px;max-width:calc(100% - 30px);overflow:hidden;text-overflow:ellipsis;font-size:9px}.map-scale-note{bottom:7px;font-size:7px}}
 @media(max-width:360px){.sea-brand{font-size:16px}.brand-symbol{width:28px;height:28px}.sea-navbar{gap:8px;padding:0 8px}.sea-search input{font-size:10px}.weather-reading-grid{grid-template-columns:1fr 1fr}.reading{min-height:82px}.reading strong{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Marine weather direction indicators and 24-hour forecast */
+.direction-reading{display:flex!important;align-items:center;gap:6px}
+.direction-arrow{display:inline-grid;place-items:center;width:19px;height:19px;color:var(--sea-accent);font-size:19px;font-style:normal;line-height:1;transform:rotate(var(--direction,0deg));transform-origin:center;transition:transform .25s ease}
+.hourly-section{margin-top:18px;min-height:0;overflow:hidden}
+.hourly-table-wrap{max-height:260px;overflow:auto;border:1px solid var(--sea-line);border-radius:4px;scrollbar-width:thin;scrollbar-color:#355461 transparent}
+.hourly-table{width:100%;border-collapse:separate;border-spacing:0;font:9px var(--sea-mono);white-space:nowrap}
+.hourly-table th{position:sticky;top:0;z-index:1;padding:9px 7px;background:#142e3a;color:#9eb4bd;font-size:8px;font-weight:500;text-align:center}
+.hourly-table td{padding:8px 7px;border-top:1px solid var(--sea-line);color:#d9e6e9;text-align:center;font-variant-numeric:tabular-nums}
+.hourly-table td:first-child{color:#9eb4bd}
+.hourly-table td.wind-calm{background:rgba(54,174,112,.22);color:#8be0ae}
+.hourly-table td.wind-moderate{background:rgba(225,190,55,.22);color:#f3d76b}
+.hourly-table td.wind-fresh{background:rgba(239,139,48,.25);color:#ffb36d}
+.hourly-table td.wind-strong{background:rgba(222,73,66,.3);color:#ff928b}
+.hourly-table td.wind-unknown{color:var(--sea-dim)}
+.drawer-status[data-state=error]{color:#ff9b92}
+.drawer-status[data-state=notice]{color:#f1cb79}
+.drawer-status[data-state=success]{color:var(--sea-accent)}
+.sea-app.map-day .hourly-table th{background:#e2eeea;color:#49616a}
+.sea-app.map-day .hourly-table td{color:#24414b}
+.sea-app.map-day .hourly-table td.wind-calm{color:#176b43}
+.sea-app.map-day .hourly-table td.wind-moderate{color:#806400}
+.sea-app.map-day .hourly-table td.wind-fresh{color:#99500b}
+.sea-app.map-day .hourly-table td.wind-strong{color:#a12d28}
+@media(max-width:640px){.hourly-section{margin-top:13px}.hourly-table-wrap{max-height:190px}.hourly-table{font-size:8px}.hourly-table th,.hourly-table td{padding:7px 5px}.detail-drawer{overflow-y:auto}}
