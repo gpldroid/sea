@@ -1,63 +1,65 @@
 # SEA — Marine Weather & Vessel Intelligence
 
-منصة بحرية تفاعلية ثنائية اللغة (العربية والإنجليزية) مبنية باستخدام Hugo، تجمع الخرائط البحرية والطقس والأمواج والرياح وأدوات متابعة السفن.
+SEA is an English-only maritime intelligence interface built with Hugo. It combines interactive maps, marine weather, wind and wave forecasts, and vessel tracking.
 
-## المزايا الحالية
+## Features
 
-- خريطة تفاعلية باستخدام MapLibre GL JS.
-- صفحات للموانئ المغربية، مع تمركز الخريطة وبيانات الطقس الخاصة بالموقع.
-- بيانات الطقس البحري والأمواج من Open-Meteo عبر بوابة Cloudflare Worker.
-- طبقة جسيمات متحركة لتوضيح اتجاه الرياح وسرعتها.
-- بنية AIS تعتمد Digitraffic Marine عبر REST proxy، مع التجميع عند التقارب والمسارات والمرشحات وقائمة المتابعة.
-- بحث عن المواقع والموانئ والسفن، مع تنبيهات للرياح القوية والأمواج العالية.
-- تطبيق ويب تقدمي (PWA) قابل للتثبيت مع Service Worker وتخزين مؤقت للأصول الأساسية.
+- Interactive marine map powered by MapLibre GL JS.
+- Port pages for Morocco, including map positioning and local marine conditions.
+- Marine weather and wave forecasts from Open-Meteo through the existing Cloudflare Worker.
+- Animated wind particles for visualizing wind direction and speed.
+- AIS vessel tracking powered by Digitraffic Marine through the REST proxy, including clustering, trails, filters and a watchlist.
+- Search for ports, vessels and coordinates, with wind and swell alerts.
+- Progressive Web App support with a Service Worker and offline asset caching.
+- Unified black-and-gold interface with a 3D-inspired responsive navigation bar.
 
-## التقنيات
+## Technology
 
-- Hugo لتوليد الموقع الثابت.
-- HTML وCSS وJavaScript دون إطار عمل واجهة ثقيل.
-- MapLibre GL JS للخرائط.
-- Open-Meteo Forecast وMarine API للطقس والبحر.
-- Cloudflare Workers كبوابة للطقس من Open-Meteo وبيانات السفن من Digitraffic Marine.
-- GitHub Actions للنشر إلى GitHub Pages.
+- Hugo static site generator.
+- HTML, CSS and vanilla JavaScript.
+- MapLibre GL JS.
+- Open-Meteo Forecast and Marine APIs.
+- Digitraffic Marine REST API.
+- Cloudflare Workers as the existing weather and AIS gateway.
+- GitHub Actions and GitHub Pages.
 
-## التشغيل محلياً
+## Local development
 
-يتطلب المشروع إصدار Hugo Extended.
+Requires Hugo Extended.
 
-```sh
-hugo server --buildDrafts
-```
+    hugo server --buildDrafts
 
-إنشاء نسخة الإنتاج:
+Production build:
 
-```sh
-hugo --minify --gc
-```
+    hugo --minify --gc
 
-ينتج Hugo ملفات الموقع داخل مجلد `public/`.
+The generated site is written to public/.
 
-## الإعداد
+## Configuration
 
-الإعدادات العامة في `hugo.toml`، وتتضمن عنوان الموقع، مركز الخريطة، طبقات العرض، وعناوين خدمات Worker. لا تضع مفاتيح API أو أسراراً في هذا الملف أو في ملفات JavaScript التي تصل إلى المتصفح.
+General settings are in hugo.toml, including the map center, map style, feature flags and the existing Cloudflare Worker endpoints. Do not put API secrets in this file or in browser-side JavaScript.
 
-### بوابة Cloudflare
+### Data providers and Cloudflare Worker
 
-مصدر Worker موجود في `workers/ais-proxy/`. توثيق الإعداد والنشر والأمان موجود في [دليل بوابة Cloudflare](workers/ais-proxy/README.md).
+The Worker source remains in workers/ais-proxy/ for compatibility with the existing deployment. The current Worker name and URL are intentionally preserved:
 
-عنوان بوابة الطقس مضبوط في `params.weatherProxyUrl`، وبيانات السفن عبر `params.digitrafficProxyUrl`. لا يحتاج Digitraffic إلى مفتاح API. يغطي المصدر أساساً فنلندا وبحر البلطيق، ولا يوفر تتبعاً عالمياً. يحدّث الموقع المواقع كل 60 ثانية ويطلب بيانات تعريف السفينة عند اختيارها.
+- Weather: https://sea-ais-proxy.fastseo.workers.dev/weather
+- AIS: https://sea-ais-proxy.fastseo.workers.dev/ais
 
-### تطبيق PWA
+Open-Meteo supplies forecast weather and marine model data. Digitraffic Marine supplies vessel positions and metadata, with coverage focused on Finland and the Baltic Sea rather than global AIS coverage. Vessel positions refresh approximately every 60 seconds; vessel metadata is requested when a vessel is selected.
 
-ملفات التطبيق التقدمي:
-- `static/manifest.json` لتعريف التطبيق وسلوك التثبيت.
-- `static/sw.js` للتخزين المؤقت ودعم التحميل عند انقطاع الشبكة.
-- `static/images/pwa-icon.svg` لأيقونة التطبيق.
+After changing Worker source, deploy it using the existing Worker name and verify the /health, /weather and /ais endpoints. Do not rename the Worker without updating all clients and deployment settings.
 
-## النشر
+## PWA
 
-يُبنى الموقع ويُنشر عبر GitHub Actions عند الدفع إلى الفرع `main`. اضبط GitHub Pages في إعدادات المستودع ليستخدم **GitHub Actions** كمصدر للنشر.
+- static/manifest.json defines the installable app.
+- static/sw.js handles caching and offline shell behavior.
+- static/images/pwa-icon.svg is the application icon.
 
-## السلامة وحدود البيانات
+## Deployment
 
-المعلومات المعروضة لأغراض الاطلاع فقط وليست بديلاً عن الخرائط الملاحية الرسمية أو أنظمة السلامة البحرية. قد تتأخر البيانات أو تتوقف تبعاً لتوفر مزودي الخدمة والاتصال. لا تعتمد على هذا الموقع لاتخاذ قرارات ملاحة أو إنقاذ.
+GitHub Actions builds and deploys the site when changes are pushed to main. Configure GitHub Pages to use GitHub Actions as its source.
+
+## Data safety
+
+Information is provided for awareness and is not a replacement for official nautical charts, navigational systems or maritime safety services. Data may be delayed or unavailable depending on upstream provider availability and network connectivity. Never rely on this site alone for navigation or rescue decisions.
