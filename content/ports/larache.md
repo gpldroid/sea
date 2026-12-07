@@ -1,15 +1,15 @@
 ---
-title: "ميناء العرائش"
-name: "ميناء العرائش"
-country: "المغرب"
+title: "Port of Larache"
+name: "Port of Larache"
+country: "Morocco"
 latitude: 35.193
 longitude: -6.156
-description: "ميناء العرائش على الساحل الأطلسي الشمالي للمغرب، ويشتهر بنشاط الصيد البحري. تابع عبر الخريطة ظروف الرياح والأمواج والسفن القريبة من الميناء."
+description: "Port of Larache lies on Morocco's northern Atlantic coast and is known for its fishing activity. Explore local wind, waves and nearby vessel information."
 type: "fishing-port"
 activities:
-  - "الصيد البحري"
-  - "أنشطة القوارب والخدمات الساحلية"
-  - "الرياضات والأنشطة البحرية"
+  - "Fishing"
+  - "Small craft and coastal services"
+  - "Water sports and marine activities"
 weight: 3
 ---
-يخدم الميناء أنشطة الصيد البحري على الساحل الأطلسي، وتساعد التوقعات البحرية على متابعة حالة البحر قبل الأنشطة الساحلية.
+The port supports fishing activity on Morocco's Atlantic coast. Marine forecasts help visitors review sea conditions before coastal activities.

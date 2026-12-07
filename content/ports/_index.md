@@ -1,5 +1,5 @@
 ---
-title: "الموانئ البحرية"
-description: "دليل الموانئ البحرية المغربية مع خريطة تفاعلية وتوقعات الرياح والأمواج ومعلومات السفن القريبة."
+title: "Moroccan Ports"
+description: "Explore Moroccan ports with interactive maps, marine weather, wind, wave forecasts and nearby vessel information."
 ---
-استكشف مواقع الموانئ المغربية وظروف البحر المحيطة بها.
+Explore Morocco's ports and the marine conditions around them.

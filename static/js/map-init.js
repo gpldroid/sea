@@ -1,31 +1,27 @@
 (() => {
   "use strict";
   const config = window.SEA_CONFIG || {};
-  const lang = document.documentElement.lang || config.language || "ar";
-  const ar = lang.startsWith("ar");
-  const t = (a,e) => ar ? a : e;
+  const ar = false;
+  const t = (_a,e) => e;
   const $ = (id) => document.getElementById(id);
   const app = $("sea-app");
   const mapEl = $("sea-map");
   if (!app || !mapEl) return;
 
   const ports = [
-    {name:"ميناء طنجة · المغرب",nameEn:"Port of Tangier · Morocco",lat:35.783,lng:-5.800},
-    {name:"طنجة المتوسط · المغرب",nameEn:"Tangier Med · Morocco",lat:35.889,lng:-5.504},
-    {name:"ميناء الدار البيضاء · المغرب",nameEn:"Port of Casablanca · Morocco",lat:33.604,lng:-7.612},
-    {name:"ميناء العرائش · المغرب",nameEn:"Port of Larache · Morocco",lat:35.193,lng:-6.156},
-    {name:"ميناء أكادير · المغرب",nameEn:"Port of Agadir · Morocco",lat:30.423,lng:-9.612},
-    {name:"جبل طارق",nameEn:"Gibraltar",lat:36.140,lng:-5.353},
-    {name:"ميناء الجزيرة الخضراء · إسبانيا",nameEn:"Port of Algeciras · Spain",lat:36.132,lng:-5.439},
-    {name:"ميناء روتردام · هولندا",nameEn:"Port of Rotterdam · Netherlands",lat:51.949,lng:4.143},
-    {name:"ميناء سنغافورة",nameEn:"Port of Singapore",lat:1.264,lng:103.840},
-    {name:"قناة السويس · مصر",nameEn:"Suez Canal · Egypt",lat:30.457,lng:32.350},
-    {name:"ميناء مرسيليا · فرنسا",nameEn:"Port of Marseille · France",lat:43.342,lng:5.342}
+    {name:"Port of Tangier · Morocco",nameEn:"Port of Tangier · Morocco",lat:35.783,lng:-5.800},
+    {name:"Tangier Med · Morocco",nameEn:"Tangier Med · Morocco",lat:35.889,lng:-5.504},
+    {name:"Port of Casablanca · Morocco",nameEn:"Port of Casablanca · Morocco",lat:33.604,lng:-7.612},
+    {name:"Port of Larache · Morocco",nameEn:"Port of Larache · Morocco",lat:35.193,lng:-6.156},
+    {name:"Port of Agadir · Morocco",nameEn:"Port of Agadir · Morocco",lat:30.423,lng:-9.612},
+    {name:"Gibraltar",nameEn:"Gibraltar",lat:36.140,lng:-5.353},
+    {name:"Port of Algeciras · Spain",nameEn:"Port of Algeciras · Spain",lat:36.132,lng:-5.439},
+    {name:"Port of Rotterdam · Netherlands",nameEn:"Port of Rotterdam · Netherlands",lat:51.949,lng:4.143},
+    {name:"Port of Singapore",nameEn:"Port of Singapore",lat:1.264,lng:103.840},
+    {name:"Suez Canal · Egypt",nameEn:"Suez Canal · Egypt",lat:30.457,lng:32.350},
+    {name:"Port of Marseille · France",nameEn:"Port of Marseille · France",lat:43.342,lng:5.342}
   ];
-  const styles = {
-    night: config.mapStyle || "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
-    day: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
-  };
+  const styles = { night: config.mapStyle || "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json" };
   let map;
   let selectedMarker;
   let activePoint = {lat:Number(config.latitude ?? 30),lng:Number(config.longitude ?? -10)};
@@ -128,20 +124,25 @@
     if(!navigator.geolocation){set("drawer-status",t("تحديد الموقع غير مدعوم في هذا المتصفح.","Geolocation is not supported by this browser."));return;}
     navigator.geolocation.getCurrentPosition(position=>selectPoint(position.coords.latitude,position.coords.longitude,{title:t("موقعي الحالي","My current location"),kind:t("موقعي","MY LOCATION")}),error=>{console.warn("Geolocation:",error);set("drawer-status",t("تعذر تحديد موقعك. تحقق من أذونات الموقع.","Unable to get your location. Check browser permissions."));},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
   });
-  $("mobile-tools-toggle").addEventListener("click",event=>{
-    const visible=$("mobile-tools-toggle").getAttribute("aria-expanded")==="true";
-    $("mobile-tools-toggle").setAttribute("aria-expanded",String(!visible));
-    $("sea-toolbar").classList.toggle("is-visible",!visible);
+  const layersToggle = $("layers-toggle");
+  const layersPanel = $("layers-panel");
+  layersToggle?.addEventListener("click", () => {
+    const expanded = layersToggle.getAttribute("aria-expanded") === "true";
+    layersToggle.setAttribute("aria-expanded", String(!expanded));
+    layersPanel.hidden = expanded;
+    layersToggle.classList.toggle("is-active", !expanded);
+  });
+  document.addEventListener("click", (event) => {
+    if (!layersPanel || !layersToggle || layersPanel.hidden) return;
+    if (!layersPanel.contains(event.target) && !layersToggle.contains(event.target)) {
+      layersPanel.hidden = true;
+      layersToggle.setAttribute("aria-expanded", "false");
+      layersToggle.classList.remove("is-active");
+    }
   });
   document.querySelectorAll("[data-layer]").forEach(button=>button.addEventListener("click",()=>{
     const layer=button.dataset.layer;
-    if(layer==="night"){
-      currentTheme=currentTheme==="night"?"day":"night";
-      app.classList.toggle("map-day",currentTheme==="day");
-      button.classList.toggle("is-active",currentTheme==="night");
-      button.setAttribute("aria-pressed",String(currentTheme==="night"));
-      map.setStyle(styles[currentTheme]);
-    }else if(layer==="weather"){
+    if(layer==="weather"){
       weatherLayerEnabled=!weatherLayerEnabled;
       button.classList.toggle("is-active",weatherLayerEnabled);
       button.setAttribute("aria-pressed",String(weatherLayerEnabled));

@@ -1,15 +1,15 @@
 ---
-title: "ميناء الدار البيضاء"
-name: "ميناء الدار البيضاء"
-country: "المغرب"
+title: "Port of Casablanca"
+name: "Port of Casablanca"
+country: "Morocco"
 latitude: 33.604
 longitude: -7.612
-description: "ميناء الدار البيضاء، أحد أبرز الموانئ التجارية على الساحل الأطلسي للمغرب. تعرض الصفحة خريطة الميناء وتوقعات الطقس البحري والرياح والأمواج والسفن القريبة."
+description: "Port of Casablanca is one of Morocco's leading commercial ports on the Atlantic coast. Explore local marine weather, wind, waves and nearby vessel information."
 type: "commercial-port"
 activities:
-  - "الشحن والتجارة البحرية"
-  - "الصيد البحري"
-  - "الخدمات اللوجستية"
+  - "Commercial shipping"
+  - "Fishing"
+  - "Logistics services"
 weight: 2
 ---
-يمثل ميناء الدار البيضاء مركزاً مهماً للحركة التجارية والبحرية على الساحل الأطلسي المغربي.
+The Port of Casablanca is a major center for commercial and maritime activity on Morocco's Atlantic coast.

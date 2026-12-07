@@ -1,9 +1,8 @@
 (() => {
   "use strict";
 
-  const lang = document.documentElement.lang || window.SEA_CONFIG?.language || "ar";
-  const isArabic = lang.toLowerCase().startsWith("ar");
-  const t = (ar, en) => isArabic ? ar : en;
+  const isArabic = false;
+  const t = (_ar, en) => en;
   const $ = (id) => document.getElementById(id);
   const drawer = $("detail-drawer");
   if (!drawer || window.SEA_WEATHER_MARINE) return;

@@ -6,7 +6,7 @@
 
   const config = window.SEA_CONFIG || {};
   const endpoint = String(config.digitrafficProxyUrl || "").trim();
-  const ar = (document.documentElement.lang || config.language || "ar").startsWith("ar");
+  const ar = false;
   const t = (a, e) => ar ? a : e;
   const SOURCE_ID = "sea-ais-vessels";
   const LAYER_ID = "sea-ais-vessel-icons";
