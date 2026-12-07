@@ -1,15 +1,15 @@
 ---
-title: "ميناء طنجة"
-name: "ميناء طنجة"
-country: "المغرب"
+title: "Port of Tangier"
+name: "Port of Tangier"
+country: "Morocco"
 latitude: 35.783
 longitude: -5.800
-description: "ميناء طنجة على مضيق جبل طارق، بوابة بحرية استراتيجية تربط البحر المتوسط بالمحيط الأطلسي. تعرض هذه الصفحة موقع الميناء وتوقعات الرياح والأمواج وحركة السفن القريبة."
+description: "Port of Tangier sits near the Strait of Gibraltar, a strategic maritime gateway between the Mediterranean Sea and the Atlantic Ocean. Explore local wind, waves and nearby vessel activity."
 type: "commercial-port"
 activities:
-  - "النقل البحري والعبّارات"
-  - "الصيد البحري"
-  - "الخدمات البحرية"
+  - "Maritime transport and ferries"
+  - "Fishing"
+  - "Marine services"
 weight: 1
 ---
-يتيح موقع الميناء على مضيق جبل طارق متابعة الظروف البحرية المتغيرة وحركة الملاحة في أحد أهم الممرات البحرية بين أوروبا وإفريقيا.
+Its location near the Strait of Gibraltar makes the port an important vantage point for changing marine conditions and vessel activity between Europe and Africa.
