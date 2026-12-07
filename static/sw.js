@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "sea-pwa-v2";
+const VERSION = "sea-pwa-v3";
 const SHELL_CACHE = VERSION + "-shell";
 const ASSET_CACHE = VERSION + "-assets";
 const BASE = new URL("./", self.registration.scope);
@@ -10,6 +10,7 @@ const CORE_URLS = [
   new URL("./favicon.svg", BASE).href,
   new URL("./images/pwa-icon.svg", BASE).href,
   new URL("./css/style.css", BASE).href,
+  new URL("./css/dashboard.css", BASE).href,
   new URL("./js/map-init.js", BASE).href,
   new URL("./js/wind-particles.js", BASE).href,
   new URL("./js/weather-marine.js", BASE).href,
