@@ -90,6 +90,7 @@
     {{- $config := dict "mapStyle" .Site.Params.mapStyle "latitude" $latitude "longitude" $longitude "zoom" $zoom "language" .Site.Language.Lang "portPage" (eq .Section "ports") "portTitle" .Title "aisProxyUrl" .Site.Params.aisProxyUrl -}}
     <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
     <script src="{{ "js/map-init.js" | relURL }}" defer></script>
+    <script src="{{ "js/wind-particles.js" | relURL }}" defer></script>
     <script src="{{ "js/weather-marine.js" | relURL }}" defer></script>
     <script src="{{ "js/vessels-ais.js" | relURL }}" defer></script>
   {{ else }}
