@@ -55,9 +55,7 @@
     el.style.cssText="width:16px;height:16px;border:2px solid #eafffb;border-radius:50%;background:#58d8c4;box-shadow:0 0 0 6px #58d8c433,0 0 18px #58d8c4;cursor:pointer";
     selectedMarker=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([lng,lat]).addTo(map);
   };
-  const fetchWeather = (lat,lng) => {
-    if (window.SEA_WEATHER_MARINE) window.SEA_WEATHER_MARINE.load(lat,lng);
-  };
+  const fetchWeather = () => {};
   const selectPoint = (lat,lng,options={}) => {
     if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat < -90||lat > 90||lng < -180||lng > 180)return;
     activePoint={lat,lng};
@@ -143,7 +141,7 @@
       button.classList.toggle("is-active",weatherLayerEnabled);
       button.setAttribute("aria-pressed",String(weatherLayerEnabled));
       $("weather-details").hidden=!weatherLayerEnabled;
-      if(weatherLayerEnabled&&activePoint)fetchWeather(activePoint.lat,activePoint.lng);
+      if(weatherLayerEnabled&&activePoint&&window.SEA_WEATHER_MARINE)window.SEA_WEATHER_MARINE.load(activePoint.lat,activePoint.lng);
     }else if(layer==="vessels"){
       vesselsLayerEnabled=!vesselsLayerEnabled;
       button.classList.toggle("is-active",vesselsLayerEnabled);
