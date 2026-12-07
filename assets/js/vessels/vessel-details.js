@@ -1,0 +1,1 @@
+export function formatVesselDetails(vessel={}){return {name:vessel.name||"Unknown vessel",mmsi:vessel.mmsi||"—",speed:Number.isFinite(vessel.speed)?`${vessel.speed.toFixed(1)} kn`:"—",course:Number.isFinite(vessel.course)?`${Math.round(vessel.course)}°`:"—"};}
