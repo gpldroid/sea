@@ -1,0 +1,1 @@
+export const byId=id=>document.getElementById(id);export const setText=(id,value)=>{const node=byId(id);if(node)node.textContent=value;};
