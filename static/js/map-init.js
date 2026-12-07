@@ -69,7 +69,7 @@
     set("drawer-eyebrow",t("نقطة بحرية محددة","SELECTED SEA POINT"));
     set("drawer-title",options.title||t("تفاصيل الموقع","Location details"));
     set("drawer-kind",options.kind||t("بحر","SEA"));
-    set("data-source","OPEN-METEO");
+    set("data-source","OPEN-METEO · MODEL SOURCES");
     showDrawer();
     fetchWeather(lat,lng);
     window.dispatchEvent(new CustomEvent("sea:location-selected",{detail:{latitude:lat,longitude:lng}}));
@@ -90,7 +90,7 @@
     set("vessel-heading",vessel.heading||vessel.course||"—");
     set("vessel-nav-status",vessel.navStatus||t("غير معروف","Unknown"));
     set("vessel-last-updated",vessel.lastUpdated||"—");
-    set("data-source","DIGITRAFFIC");
+    set("data-source","DIGITRAFFIC · FINTRAFFIC · CC BY 4.0");
     showDrawer();
     map.flyTo({center:[lng,lat],zoom:Math.max(map.getZoom(),7),duration:850});
     window.dispatchEvent(new CustomEvent("sea:vessel-selected",{detail:{...vessel,latitude:lat,longitude:lng,__fromMapApi:true}}));
@@ -157,7 +157,7 @@
       button.classList.toggle("is-active",vesselsLayerEnabled);
       button.setAttribute("aria-pressed",String(vesselsLayerEnabled));
       window.dispatchEvent(new CustomEvent("sea:vessel-layer-toggle",{detail:{enabled:vesselsLayerEnabled}}));
-      if(vesselsLayerEnabled)set("drawer-status",t("طبقة السفن جاهزة لاستقبال بيانات AIS من خادم البث.","Vessel layer is ready for AIS data from the configured relay."));
+      if(vesselsLayerEnabled)set("drawer-status",t("طبقة السفن جاهزة لاستقبال بيانات AIS من Digitraffic Marine.","Vessel layer is ready for AIS data from Digitraffic Marine."));
     }
   }));
   window.addEventListener("sea:vessel-selected",event=>{
