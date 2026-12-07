@@ -51,8 +51,10 @@ async function digitraffic(request, env) {
   upstreamUrl.searchParams.set("latitude", String(point.lat));
   upstreamUrl.searchParams.set("longitude", String(point.lon));
   upstreamUrl.searchParams.set("radius", String(point.radius));
-  upstreamUrl.searchParams.set("from", String(Date.now() - 30 * 60 * 1000));
-  upstreamUrl.searchParams.set("to", String(Date.now()));
+  // Keep the upstream URL stable within each minute so Cloudflare's 60s cache is reusable.
+  const to = Math.floor(Date.now() / 60000) * 60000;
+  upstreamUrl.searchParams.set("from", String(to - 30 * 60 * 1000));
+  upstreamUrl.searchParams.set("to", String(to));
 
   try {
     const response = await fetch(upstreamUrl.toString(), {
