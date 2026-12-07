@@ -83,7 +83,7 @@
     </footer>
   {{ end }}
 
-  {{ if or .IsHome (eq .Section "ports") }}
+  {{ if or .IsHome (and (eq .Section "ports") .IsPage) }}
     {{- $latitude := .Params.latitude | default .Site.Params.mapCenterLatitude -}}
     {{- $longitude := .Params.longitude | default .Site.Params.mapCenterLongitude -}}
     {{- $zoom := cond (eq .Section "ports") 10.5 (.Site.Params.mapDefaultZoom | default 3) -}}
