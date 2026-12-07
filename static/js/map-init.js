@@ -28,7 +28,7 @@
   let weatherRequest = 0;
   let currentTheme = "night";
   let weatherLayerEnabled = true;
-  let vesselsLayerEnabled = false;
+  let vesselsLayerEnabled = true;
 
   const fmtCoord = (lat,lng) => `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? "N" : "S"}  ${Math.abs(lng).toFixed(4)}° ${lng >= 0 ? "E" : "W"}`;
   const set = (id,value) => { const node=$(id); if(node) node.textContent=value; };
@@ -179,6 +179,7 @@
       setTimeout(()=>$("map-loading").remove(),350);
       map.getCanvas().setAttribute("aria-label",t("الخريطة البحرية؛ استخدم الأسهم للتنقل والتكبير.","Marine map; use arrow keys to pan and zoom."));
       window.dispatchEvent(new CustomEvent("sea:map-ready",{detail:{map}}));
+      window.dispatchEvent(new CustomEvent("sea:vessel-layer-toggle",{detail:{enabled:true}}));
       if (config.portPage && Number.isFinite(Number(config.latitude)) && Number.isFinite(Number(config.longitude))) {
         selectPoint(Number(config.latitude), Number(config.longitude), {
           title: config.portTitle || t("الميناء","Port"),

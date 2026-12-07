@@ -1,0 +1,46 @@
+.app-page-header{position:sticky;top:0;z-index:40;height:62px;display:flex;align-items:center;gap:16px;padding:0 clamp(15px,3vw,28px);border-bottom:1px solid #24485b;background:rgba(7,27,42,.98);color:#edf7fa;box-shadow:0 8px 22px #06172520}
+.app-page-brand{display:flex;align-items:center;gap:8px;color:#eff9fb;text-decoration:none;font-size:19px;font-weight:800;letter-spacing:-.8px}
+.app-page-brand-mark{display:grid;place-items:center;width:31px;height:31px;border:1px solid #398ca5;border-radius:10px;background:#123e54;color:#79e0d8}
+.app-page-brand>span:last-child>span{color:#55d5c6}
+.app-page-title{flex:1;min-width:0;overflow:hidden;color:#c1d9e1;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600}
+.app-page-map-link{padding:7px 12px;border:1px solid #37677b;border-radius:10px;color:#85e1d9;text-decoration:none;font-size:10px;font-weight:700}
+.app-page-map-link:hover{background:#143c50}
+body.sea-content-page #main-content{padding:20px 16px calc(94px + env(safe-area-inset-bottom))}
+.app-page-nav{position:fixed;z-index:60;right:0;bottom:0;left:0;display:flex;justify-content:center;gap:8px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #31576a;background:rgba(7,27,42,.98);box-shadow:0 -8px 28px #06172533;backdrop-filter:blur(20px)}
+.app-page-nav-item{display:flex;flex:1;max-width:170px;min-height:49px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:11px;color:#9bb6c2;text-decoration:none;font-size:9px;font-weight:650}
+.app-page-nav-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app-page-nav-item.is-active,.app-page-nav-item[aria-current=page]{border-color:#55d5c655;background:#164252;color:#82e5dc}
+.app-page-nav-item:focus-visible,.app-page-map-link:focus-visible,.app-page-brand:focus-visible{outline:2px solid #76e4dc;outline-offset:3px}
+body.sea-content-page .page-intro{align-items:flex-start;margin-bottom:18px}
+body.sea-content-page .page-intro h1{font-size:clamp(22px,5vw,29px)}
+body.sea-content-page .page-description{font-size:11px;line-height:1.6}
+body.sea-content-page .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+body.sea-content-page .stat-grid--three{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.sea-content-page .stat-card{padding:14px;border-radius:14px}
+body.sea-content-page .stat-value{font-size:25px}
+body.sea-content-page .overview-grid{grid-template-columns:1fr}
+body.sea-content-page .surface-card{padding:16px;border-radius:15px}
+body.sea-content-page .data-panel{padding:0}
+body.sea-content-page .data-toolbar{align-items:flex-start;flex-direction:column;padding:15px}
+body.sea-content-page .table-filters{width:100%;flex-wrap:wrap}
+body.sea-content-page .search-field{flex:1;min-width:150px}
+body.sea-content-page .search-field input{width:100%;min-width:0}
+body.sea-content-page .table-footer{gap:10px;flex-wrap:wrap;padding:12px 14px}
+body.sea-content-page .page-footnote{font-size:10px;line-height:1.6}
+@media(min-width:761px){
+  body.sea-content-page #main-content{padding-top:28px}
+  .app-page-nav{right:50%;left:auto;bottom:14px;width:min(440px,calc(100% - 36px));transform:translateX(50%);border:1px solid #31576a;border-radius:16px;padding:7px;background:rgba(7,27,42,.97)}
+}
+@media(max-width:420px){
+  .app-page-header{height:57px;gap:10px;padding-inline:11px}
+  .app-page-brand{font-size:17px}
+  .app-page-brand-mark{width:29px;height:29px}
+  .app-page-title{font-size:10px}
+  .app-page-map-link{padding:6px 9px}
+  body.sea-content-page #main-content{padding:15px 11px calc(90px + env(safe-area-inset-bottom))}
+  body.sea-content-page .stat-grid,body.sea-content-page .stat-grid--three{gap:8px}
+  body.sea-content-page .stat-card{padding:11px}
+  body.sea-content-page .stat-value{font-size:22px}
+  .app-page-nav{gap:4px;padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){.app-page-nav-item,.app-page-map-link{transition:none}}

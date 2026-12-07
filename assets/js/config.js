@@ -1,1 +1,0 @@
-window.SEA_CONFIG = window.SEA_CONFIG || {mapStyle:"https://demotiles.maplibre.org/style.json",latitude:30,longitude:-10,zoom:3,weatherEnabled:true,aisProxyUrl:"",language:"ar"};

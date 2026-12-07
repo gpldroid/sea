@@ -1,7 +1,0 @@
-{{ define "main" }}
-  {{ if .Params.pageKey }}
-    {{ partial "navigator-page.html" . }}
-  {{ else }}
-    <article class="content-page"><header><p class="eyebrow">SEA / {{ .Section | upper }}</p><h1>{{ .Title }}</h1></header>{{ .Content }}</article>
-  {{ end }}
-{{ end }}

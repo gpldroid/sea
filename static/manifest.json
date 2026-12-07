@@ -1,18 +1,25 @@
 {
   "id": "/sea/",
-  "name": "SEA | Marine Weather & Vessel Tracking",
+  "name": "SEA | Marine Map & Vessel Tracking",
   "short_name": "SEA",
-  "description": "Interactive marine weather, wind, waves and vessel tracking.",
+  "description": "A mobile-first marine map with sea weather, wind, waves and vessel activity.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/sea/",
   "scope": "/sea/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
-  "background_color": "#080808",
-  "theme_color": "#080808",
-  "categories": ["navigation", "weather", "travel"],
+  "background_color": "#071b2a",
+  "theme_color": "#071b2a",
+  "categories": [
+    "navigation",
+    "weather",
+    "travel"
+  ],
   "icons": [
     {
       "src": "/sea/images/pwa-icon.svg",
