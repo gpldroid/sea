@@ -1,43 +1,63 @@
 # SEA — Marine Weather & Vessel Intelligence
 
-A bilingual (Arabic/English) Hugo website foundation for marine mapping, weather and future vessel tracking.
+منصة بحرية تفاعلية ثنائية اللغة (العربية والإنجليزية) مبنية باستخدام Hugo، تجمع الخرائط البحرية والطقس والأمواج والرياح وأدوات متابعة السفن.
 
-## Stack
+## المزايا الحالية
 
-- Hugo static site generator
-- Vanilla HTML5, CSS3 and JavaScript
-- MapLibre GL JS for interactive maps
-- Open-Meteo Forecast and Marine APIs for weather and sea conditions
-- AISStream integration boundary designed for a future authenticated server-side WebSocket relay
+- خريطة تفاعلية باستخدام MapLibre GL JS.
+- صفحات للموانئ المغربية، مع تمركز الخريطة وبيانات الطقس الخاصة بالموقع.
+- بيانات الطقس البحري والأمواج من Open-Meteo عبر بوابة Cloudflare Worker.
+- طبقة جسيمات متحركة لتوضيح اتجاه الرياح وسرعتها.
+- بنية AIS تشمل عرض السفن التجريبية، التجميع عند التقارب، المسارات، المرشحات وقائمة المتابعة.
+- بحث عن المواقع والموانئ والسفن، مع تنبيهات للرياح القوية والأمواج العالية.
+- تطبيق ويب تقدمي (PWA) قابل للتثبيت مع Service Worker وتخزين مؤقت للأصول الأساسية.
 
-## Local development
+## التقنيات
 
-Install the extended Hugo release, then run:
+- Hugo لتوليد الموقع الثابت.
+- HTML وCSS وJavaScript دون إطار عمل واجهة ثقيل.
+- MapLibre GL JS للخرائط.
+- Open-Meteo Forecast وMarine API للطقس والبحر.
+- Cloudflare Workers كبوابة للطقس وترحيل اتصال AISStream.
+- GitHub Actions للنشر إلى GitHub Pages.
+
+## التشغيل محلياً
+
+يتطلب المشروع إصدار Hugo Extended.
 
 ```sh
 hugo server --buildDrafts
 ```
 
-Build production files:
+إنشاء نسخة الإنتاج:
 
 ```sh
 hugo --minify --gc
 ```
 
-The generated website is written to `public/`.
+ينتج Hugo ملفات الموقع داخل مجلد `public/`.
 
-## Configuration
+## الإعداد
 
-Edit `hugo.toml` to change the base URL, map style, initial map center and zoom, and feature flags. The browser configuration is serialized by Hugo; do not put credentials or private API keys in it.
+الإعدادات العامة في `hugo.toml`، وتتضمن عنوان الموقع، مركز الخريطة، طبقات العرض، وعناوين خدمات Worker. لا تضع مفاتيح API أو أسراراً في هذا الملف أو في ملفات JavaScript التي تصل إلى المتصفح.
 
-## AIS security boundary
+### بوابة Cloudflare
 
-The browser code intentionally does not connect directly to AISStream using a secret API key. A public static website cannot keep such a key confidential. The `assets/js/vessels/ais-stream.js` module accepts a server-side relay URL; configure `params.aisProxyUrl` only after deploying an authenticated relay.
+مصدر Worker موجود في `workers/ais-proxy/`. توثيق الإعداد والنشر والأمان موجود في [دليل بوابة Cloudflare](workers/ais-proxy/README.md).
 
-## Data and safety
+عنوان بوابة الطقس مضبوط في `params.weatherProxyUrl`. أما اتصال AIS المباشر عبر Worker فيبقى معطلاً افتراضياً حتى إضافة السر `AISSTREAM_API_KEY` إلى Cloudflare والتحقق من نجاح الاتصال. بعد ذلك يمكن تفعيل `params.aisProxyUrl` وفق التعليمات في دليل Worker.
 
-Map tiles and weather are supplied by external services and may be delayed or unavailable. This site is informational and is not a navigational or safety instrument.
+### تطبيق PWA
 
-## Deployment
+ملفات التطبيق التقدمي:
+- `static/manifest.json` لتعريف التطبيق وسلوك التثبيت.
+- `static/sw.js` للتخزين المؤقت ودعم التحميل عند انقطاع الشبكة.
+- `static/images/pwa-icon.svg` لأيقونة التطبيق.
 
-GitHub Actions builds the site on pushes to `main` and deploys the artifact to GitHub Pages. In repository settings, set Pages' build and deployment source to **GitHub Actions**.
+## النشر
+
+يُبنى الموقع ويُنشر عبر GitHub Actions عند الدفع إلى الفرع `main`. اضبط GitHub Pages في إعدادات المستودع ليستخدم **GitHub Actions** كمصدر للنشر.
+
+## السلامة وحدود البيانات
+
+المعلومات المعروضة لأغراض الاطلاع فقط وليست بديلاً عن الخرائط الملاحية الرسمية أو أنظمة السلامة البحرية. قد تتأخر البيانات أو تتوقف تبعاً لتوفر مزودي الخدمة والاتصال. لا تعتمد على هذا الموقع لاتخاذ قرارات ملاحة أو إنقاذ.
