@@ -1,5 +1,4 @@
 const UPSTREAM_URL = "https://stream.aisstream.io/v0/stream";
-const WEATHER_TTL = 900;
 const MAX_MESSAGE_CHARS = 32768;
 const ALLOWED_TYPES = new Set(["PositionReport", "ShipStaticData"]);
 
@@ -37,21 +36,9 @@ async function weather(request, env, ctx) {
   const point = coordinates(new URL(request.url));
   if (!point) return json({ error: "Valid lat and lon query parameters are required" }, 400, headers);
 
-  // Stable synthetic key: rounded coordinates share a 15-minute edge entry.
-  const keyURL = new URL("/__sea_cache/weather", request.url);
-  keyURL.searchParams.set("lat", String(point.lat));
-  keyURL.searchParams.set("lon", String(point.lon));
-  const key = new Request(keyURL.toString());
-  const cache = caches.default;
+  // Workers Caching (enabled in wrangler.jsonc) stores successful GET responses
+  // by URL at the edge. The browser sends coordinates rounded to three decimals.
   try {
-    const hit = await cache.match(key);
-    if (hit) {
-      const outHeaders = new Headers(hit.headers);
-      outHeaders.set("x-weather-cache", "HIT");
-      outHeaders.set("access-control-allow-origin", request.headers.get("Origin"));
-      outHeaders.set("vary", "Origin");
-      return new Response(hit.body, { status: hit.status, headers: outHeaders });
-    }
     const common = new URLSearchParams({
       latitude: String(point.lat), longitude: String(point.lon), timezone: "auto", forecast_days: "2"
     });
@@ -71,11 +58,9 @@ async function weather(request, env, ctx) {
       weatherStatus: wr.status, marineStatus: mr.status
     }, 502, headers);
     const [weatherData, marineData] = await Promise.all([wr.json(), mr.json()]);
-    const response = json({ weather: weatherData, marine: marineData, coordinates: point }, 200, {
-      ...headers, "cache-control": "public, max-age=900, s-maxage=900", "x-weather-cache": "MISS"
+    return json({ weather: weatherData, marine: marineData, coordinates: point }, 200, {
+      ...headers, "cache-control": "public, max-age=0, s-maxage=900"
     });
-    ctx.waitUntil(cache.put(key, response.clone()));
-    return response;
   } catch (error) {
     console.error(JSON.stringify({ event: "weather_proxy_failed", message: String(error) }));
     return json({ error: "Weather service temporarily unavailable" }, 502, headers);
