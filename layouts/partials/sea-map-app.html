@@ -18,7 +18,7 @@
     <button class="mobile-tools-toggle" id="mobile-tools-toggle" type="button" aria-label="{{ if eq site.Language.Lang "ar" }}إظهار أدوات الخريطة{{ else }}Show map tools{{ end }}" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
 
-  <main class="sea-map-stage">
+  <div class="sea-map-stage">
     <div id="sea-map" class="sea-map" role="application" aria-label="{{ if eq site.Language.Lang "ar" }}الخريطة البحرية التفاعلية{{ else }}Interactive marine map{{ end }}"></div>
     <div class="map-topline"><span class="map-live"><i id="ais-connection-dot"></i>{{ if eq site.Language.Lang "ar" }}نظام الرصد البحري{{ else }}MARINE MONITOR{{ end }} · AIS <b id="ais-vessel-count">0</b></span><span class="map-coords" id="map-coordinates">30.0000° N&nbsp; 10.0000° W</span></div>
     <div class="map-side-controls">
@@ -28,6 +28,17 @@
       <button id="zoom-out" class="map-control" type="button" aria-label="{{ if eq site.Language.Lang "ar" }}تصغير{{ else }}Zoom out{{ end }}">−</button>
     </div>
     <div class="map-scale-note">{{ if eq site.Language.Lang "ar" }}بيانات الخرائط بواسطة MapLibre{{ else }}MAP DATA · MAPLIBRE{{ end }}</div>
+    <section class="dashboard-hud" aria-label="{{ if eq site.Language.Lang "ar" }}ملخص الرصد البحري{{ else }}Marine overview{{ end }}">
+      <div class="hud-heading"><div><span class="hud-kicker">{{ if eq site.Language.Lang "ar" }}لوحة القيادة البحرية{{ else }}MARINE COMMAND{{ end }}</span><h1>{{ if eq site.Language.Lang "ar" }}المشهد البحري الآن{{ else }}Ocean intelligence{{ end }}</h1></div><span class="hud-live"><i></i>{{ if eq site.Language.Lang "ar" }}النظام جاهز{{ else }}SYSTEM READY{{ end }}</span></div>
+      <div class="hud-metrics">
+        <article class="hud-metric"><span>{{ if eq site.Language.Lang "ar" }}تغطية الخريطة{{ else }}MAP COVERAGE{{ end }}</span><strong>GLOBAL</strong><small>{{ if eq site.Language.Lang "ar" }}الأطلسي · المتوسط · العالم{{ else }}Atlantic · Mediterranean · World{{ end }}</small></article>
+        <article class="hud-metric"><span>{{ if eq site.Language.Lang "ar" }}بيانات السفن{{ else }}VESSEL DATA{{ end }}</span><strong id="hud-vessel-count">—</strong><small>{{ if eq site.Language.Lang "ar" }}أهداف AIS مرصودة{{ else }}AIS targets detected{{ end }}</small></article>
+        <article class="hud-metric"><span>{{ if eq site.Language.Lang "ar" }}مصدر الطقس{{ else }}WEATHER SOURCE{{ end }}</span><strong>OPEN-METEO</strong><small>{{ if eq site.Language.Lang "ar" }}رياح وأمواج وتوقعات{{ else }}Wind, waves & forecasts{{ end }}</small></article>
+      </div>
+      <div class="hud-footer"><span class="hud-orbit" aria-hidden="true"><i></i><b></b></span><span>{{ if eq site.Language.Lang "ar" }}اختر نقطة على الخريطة لعرض التحليلات البحرية التفصيلية.{{ else }}Select any point on the map to inspect detailed marine conditions.{{ end }}</span></div>
+      <p class="hud-safety-note">{{ if eq site.Language.Lang "ar" }}تنبيه: تغطية AIS الحالية إقليمية (فنلندا وبحر البلطيق). البيانات إرشادية ولا تُستخدم وحدها لقرارات الملاحة أو السلامة.{{ else }}Note: current AIS coverage is regional (Finland and the Baltic Sea). Data is informational and must not be used alone for navigation or safety decisions.{{ end }}</p>
+    </section>
+    <div class="dashboard-compass" aria-hidden="true"><span>N</span><i></i><span>S</span></div>
     <div id="map-loading" class="map-loading" role="status"><span class="loading-mark"></span><span>{{ if eq site.Language.Lang "ar" }}جارٍ تجهيز الخريطة البحرية…{{ else }}Preparing marine map…{{ end }}</span></div>
 
     <aside class="detail-drawer" id="detail-drawer" aria-labelledby="drawer-title" aria-hidden="true">
@@ -41,5 +52,5 @@
       <div class="drawer-footer"><span>SEA <b>·</b> MARINE INTELLIGENCE</span><span id="data-source">OPEN-METEO</span></div>
     </aside>
     <div class="map-hint" id="map-hint">{{ if eq site.Language.Lang "ar" }}انقر على أي نقطة بحرية لعرض بياناتها{{ else }}Click anywhere at sea to inspect conditions{{ end }}</div>
-  </main>
+  </div>
 </div>

@@ -153,6 +153,8 @@
     map.getSource(SOURCE_ID).setData({ type: "FeatureCollection", features });
     const count = document.getElementById("ais-vessel-count");
     if (count) count.textContent = String(visible.length);
+    const hudCount = document.getElementById("hud-vessel-count");
+    if (hudCount) hudCount.textContent = String(visible.length).padStart(2, "0");
     updateTrail();
     updateWatchButton();
   }

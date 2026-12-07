@@ -1,33 +1,3 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-line"></span>{{ if eq site.Language.Lang "ar" }}منصة الملاحة والبيانات البحرية{{ else }}MARITIME INTELLIGENCE PLATFORM{{ end }}</p>
-    <h1>{{ if eq site.Language.Lang "ar" }}البحر كما لم<br><em>تره من قبل.</em>{{ else }}The ocean,<br><em>in clear view.</em>{{ end }}</h1>
-    <p class="hero-description">{{ if eq site.Language.Lang "ar" }}رؤية موحدة لحالة البحر والرياح والأمواج. بيانات بحرية تساعدك على فهم ما يحدث فوق سطح الماء وتحته.{{ else }}A unified view of sea conditions, wind and waves. Maritime data to help you understand what's happening across the water.{{ end }}</p>
-    <a class="button button--primary" href="#marine-map">{{ if eq site.Language.Lang "ar" }}استكشف الخريطة <span aria-hidden="true">↗</span>{{ else }}Explore the map <span aria-hidden="true">↗</span>{{ end }}</a>
-  </div>
-  <div class="hero-meta"><span>31° 38′ N</span><span class="meta-divider"></span><span>07° 59′ W</span><span class="meta-label">{{ if eq site.Language.Lang "ar" }}الأطلسي · المتوسط · العالم{{ else }}ATLANTIC · MEDITERRANEAN · WORLD{{ end }}</span></div>
-  <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">SEA<span>°</span></div></div>
-</section>
-<section id="marine-map" class="dashboard-section">
-  <div class="section-heading"><div><p class="eyebrow">{{ if eq site.Language.Lang "ar" }}استكشاف جغرافي{{ else }}GEOSPATIAL EXPLORATION{{ end }}</p><h2>{{ if eq site.Language.Lang "ar" }}الخريطة البحرية{{ else }}Marine map{{ end }}</h2></div><span class="section-index">01 / MAP</span></div>
-  <div class="map-frame">
-    <div id="map" class="map-canvas" role="region" aria-label="{{ if eq site.Language.Lang "ar" }}خريطة بحرية تفاعلية{{ else }}Interactive marine map{{ end }}"></div>
-    <div class="map-overlay map-overlay-top"><span class="map-tag"><i></i>{{ if eq site.Language.Lang "ar" }}عرض عالمي{{ else }}GLOBAL VIEW{{ end }}</span><span id="map-coordinates" class="map-coordinates">30.00° N / 10.00° W</span></div>
-    <div class="map-legend"><span><i class="legend-dot legend-sea"></i>{{ if eq site.Language.Lang "ar" }}المحيطات{{ else }}OCEAN{{ end }}</span><span><i class="legend-dot legend-land"></i>{{ if eq site.Language.Lang "ar" }}اليابسة{{ else }}LAND{{ end }}</span></div>
-    <div id="map-status" class="map-status" role="status">{{ if eq site.Language.Lang "ar" }}جارٍ تحميل الخريطة…{{ else }}Loading map…{{ end }}</div>
-  </div>
-</section>
-<section id="marine-weather" class="dashboard-section weather-section">
-  <div class="section-heading"><div><p class="eyebrow">{{ if eq site.Language.Lang "ar" }}الظروف الحالية{{ else }}CURRENT CONDITIONS{{ end }}</p><h2>{{ if eq site.Language.Lang "ar" }}الطقس البحري{{ else }}Marine weather{{ end }}</h2></div><span class="section-index">02 / WEATHER</span></div>
-  <div class="weather-toolbar"><p>{{ if eq site.Language.Lang "ar" }}قراءة أولية للظروف البحرية عند مركز الخريطة.{{ else }}Live conditions for the map's reference location.{{ end }}</p><span id="weather-updated">—</span></div>
-  <div class="weather-grid">
-    <article class="weather-card"><span class="weather-label">{{ if eq site.Language.Lang "ar" }}الرياح{{ else }}WIND{{ end }}</span><strong id="wind-speed">—</strong><span class="weather-unit">km/h</span><span id="wind-direction" class="weather-detail">—</span></article>
-    <article class="weather-card"><span class="weather-label">{{ if eq site.Language.Lang "ar" }}ارتفاع الأمواج{{ else }}WAVE HEIGHT{{ end }}</span><strong id="wave-height">—</strong><span class="weather-unit">m</span><span class="weather-detail">{{ if eq site.Language.Lang "ar" }}ارتفاع الموج السائد{{ else }}Significant wave height{{ end }}</span></article>
-    <article class="weather-card"><span class="weather-label">{{ if eq site.Language.Lang "ar" }}حرارة سطح البحر{{ else }}SEA SURFACE TEMP.{{ end }}</span><strong id="sea-temperature">—</strong><span class="weather-unit">°C</span><span class="weather-detail">{{ if eq site.Language.Lang "ar" }}درجة حرارة سطح البحر{{ else }}Sea surface temperature{{ end }}</span></article>
-    <article class="weather-card"><span class="weather-label">{{ if eq site.Language.Lang "ar" }}اتجاه الموج{{ else }}WAVE DIRECTION{{ end }}</span><strong id="wave-direction">—</strong><span class="weather-unit">°</span><span class="weather-detail">{{ if eq site.Language.Lang "ar" }}اتجاه انتشار الموج{{ else }}Mean wave direction{{ end }}</span></article>
-  </div>
-  <p id="weather-status" class="data-note" role="status">{{ if eq site.Language.Lang "ar" }}يتم جلب بيانات الطقس من Open-Meteo.{{ else }}Fetching marine conditions from Open-Meteo.{{ end }}</p>
-</section>
-<section class="data-disclaimer"><span class="disclaimer-mark">i</span><p>{{ if eq site.Language.Lang "ar" }}البيانات المعروضة تعتمد على خدمات خارجية وقد تتأخر أو لا تتوفر لبعض المناطق. لا تستخدمها وحدها لاتخاذ قرارات الملاحة أو السلامة البحرية.{{ else }}Data is provided by external services and may be delayed or unavailable in some areas. Do not rely on this display alone for navigation or maritime safety decisions.{{ end }}</p></section>
+  {{ partial "sea-map-app" . }}
 {{ end }}
