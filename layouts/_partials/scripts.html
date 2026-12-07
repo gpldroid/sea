@@ -4,6 +4,7 @@
 {{ if .IsHome }}
 <script src="{{ "js/map-init.js" | relURL }}" defer></script>
 <script src="{{ "js/weather-marine.js" | relURL }}" defer></script>
+<script src="{{ "js/vessels-ais.js" | relURL }}" defer></script>
 {{ else }}
 {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
