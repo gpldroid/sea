@@ -64,6 +64,10 @@
       <footer class="navigator-footer"><span>© {{ now.Year }} SEA Marine Intelligence</span><span>Informational data · Not for navigation or rescue decisions</span></footer>
     </div>
   </div>
+  <div class="scroll-controls" aria-label="Page scrolling">
+    <button class="scroll-control" type="button" data-scroll="top" aria-label="Scroll to top" title="Scroll to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+    <button class="scroll-control" type="button" data-scroll="bottom" aria-label="Scroll to bottom" title="Scroll to bottom" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button>
+  </div>
   {{- $config := dict "mapStyle" site.Params.mapStyle "latitude" site.Params.mapCenterLatitude "longitude" site.Params.mapCenterLongitude "zoom" site.Params.mapDefaultZoom "weatherEnabled" site.Params.enableMarineWeather "weatherProxyUrl" site.Params.weatherProxyUrl "digitrafficProxyUrl" site.Params.digitrafficProxyUrl "language" site.Language.Lang "vesselDetailsUrl" ("vessel-details/" | relLangURL) -}}
   <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
   {{ if or (eq .Params.pageKey "map") (and (eq .Section "ports") .IsPage) }}
@@ -75,6 +79,7 @@
     <script src="{{ "js/search-alerts.js" | relURL }}" defer></script>
   {{ end }}
   <script src="{{ "js/navigator-pages.js" | relURL }}" defer></script>
+  <script src="{{ "js/scroll-controls.js" | relURL }}" defer></script>
   <script>
     if ("serviceWorker" in navigator && window.isSecureContext) {
       window.addEventListener("load", () => {
