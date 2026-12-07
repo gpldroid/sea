@@ -147,6 +147,11 @@
       button.setAttribute("aria-pressed",String(weatherLayerEnabled));
       $("weather-details").hidden=!weatherLayerEnabled;
       if(weatherLayerEnabled&&activePoint&&window.SEA_WEATHER_MARINE)window.SEA_WEATHER_MARINE.load(activePoint.lat,activePoint.lng);
+    }else if(layer==="wind-particles"){
+      const enabled=button.getAttribute("aria-pressed")!=="true";
+      button.classList.toggle("is-active",enabled);
+      button.setAttribute("aria-pressed",String(enabled));
+      window.dispatchEvent(new CustomEvent("sea:wind-layer-toggle",{detail:{enabled}}));
     }else if(layer==="vessels"){
       vesselsLayerEnabled=!vesselsLayerEnabled;
       button.classList.toggle("is-active",vesselsLayerEnabled);
