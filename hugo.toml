@@ -7,37 +7,55 @@ canonifyURLs = false
 relativeURLs = false
 disableKinds = ["taxonomy", "term"]
 
-[build]
-  writeStats = true
+[pagination]
+  pagerSize = 12
 
 [params]
   description = "منصة بحرية تفاعلية لمتابعة الرياح والأمواج والطقس البحري وحركة السفن."
+  descriptionEn = "Interactive marine weather, wind, wave forecasts and vessel tracking."
   author = "SEA"
-  defaultImage = "/images/og-sea.jpg"
   siteName = "SEA"
-  twitterCard = "summary_large_image"
+  defaultImage = "images/og-sea.svg"
   mapStyle = "https://demotiles.maplibre.org/style.json"
+  mapCenterLatitude = 30.0
+  mapCenterLongitude = -10.0
+  mapDefaultZoom = 3
+  enableMarineWeather = true
+  enableWindForecast = true
+  enableWaveForecast = true
+  enableVesselTracking = false
+  aisProxyUrl = ""
 
 [params.seo]
-  locale = "ar_AR"
+  locale = "ar_MA"
   twitterSite = ""
+
+[build]
+  buildStats = false
+
+[minify]
+  minifyOutput = true
 
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = false
 
-[minify]
-  minifyOutput = true
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  page = ["HTML"]
 
 [languages]
   [languages.ar]
     languageCode = "ar"
     languageName = "العربية"
+    languageDirection = "rtl"
     weight = 1
     title = "SEA | الطقس البحري وتتبع السفن"
   [languages.en]
     languageCode = "en"
     languageName = "English"
+    languageDirection = "ltr"
     weight = 2
     title = "SEA | Marine Weather & Vessel Tracking"
