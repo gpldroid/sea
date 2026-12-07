@@ -8,7 +8,7 @@
   </nav>
   <div class="header-actions">
     {{ range site.Languages }}
-      {{ if ne .Lang site.Language.Lang }}<a class="language-switch" href="{{ .Lang | relURL }}/" lang="{{ .Lang }}">{{ .LanguageName }}</a>{{ end }}
+      {{ if ne .Lang site.Language.Lang }}<a class="language-switch" href="{{ .Lang | relURL }}/" lang="{{ .Lang }}">{{ .Label }}</a>{{ end }}
     {{ end }}
     <span class="live-indicator"><i></i>{{ if eq site.Language.Lang "ar" }}مباشر{{ else }}Live{{ end }}</span>
   </div>
