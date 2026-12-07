@@ -148,13 +148,27 @@
     });
 
     try {
-      const [weatherResponse, marineResponse] = await Promise.all([
-        fetch("https://api.open-meteo.com/v1/forecast?" + weatherParams),
-        fetch("https://marine-api.open-meteo.com/v1/marine?" + marineParams)
-      ]);
-      if (!weatherResponse.ok) throw new Error("Weather API HTTP " + weatherResponse.status);
-      if (!marineResponse.ok) throw new Error("Marine API HTTP " + marineResponse.status);
-      const [weather, marine] = await Promise.all([weatherResponse.json(), marineResponse.json()]);
+      const weatherProxyUrl = String(window.SEA_CONFIG?.weatherProxyUrl || "").trim();
+      let weather, marine;
+      if (weatherProxyUrl) {
+        const proxyUrl = new URL(weatherProxyUrl);
+        proxyUrl.searchParams.set("lat", String(Number(latitude.toFixed(3))));
+        proxyUrl.searchParams.set("lon", String(Number(longitude.toFixed(3))));
+        const response = await fetch(proxyUrl.toString(), { headers: { "Accept": "application/json" } });
+        if (!response.ok) throw new Error("Weather proxy HTTP " + response.status);
+        const payload = await response.json();
+        weather = payload.weather;
+        marine = payload.marine;
+        if (!weather || !marine) throw new Error("Invalid weather proxy response");
+      } else {
+        const [weatherResponse, marineResponse] = await Promise.all([
+          fetch("https://api.open-meteo.com/v1/forecast?" + weatherParams),
+          fetch("https://marine-api.open-meteo.com/v1/marine?" + marineParams)
+        ]);
+        if (!weatherResponse.ok) throw new Error("Weather API HTTP " + weatherResponse.status);
+        if (!marineResponse.ok) throw new Error("Marine API HTTP " + marineResponse.status);
+        [weather, marine] = await Promise.all([weatherResponse.json(), marineResponse.json()]);
+      }
       if (request !== state.request) return;
 
       const w = weather.current || {};
