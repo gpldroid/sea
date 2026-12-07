@@ -54,6 +54,26 @@
     return "wind-strong";
   }
 
+  function renderSafetyWarning(windSpeed, waveHeight) {
+    const banner = $("marine-safety-warning");
+    const title = $("marine-safety-title");
+    const message = $("marine-safety-message");
+    if (!banner || !title || !message) return;
+    const hazards = [];
+    if (Number.isFinite(windSpeed) && windSpeed > 25) {
+      hazards.push(t("رياح قوية: " + windSpeed.toFixed(1) + " عقدة (الحد 25)", "Gale: " + windSpeed.toFixed(1) + " kn (threshold 25)"));
+    }
+    if (Number.isFinite(waveHeight) && waveHeight > 2.5) {
+      hazards.push(t("أمواج عالية: " + waveHeight.toFixed(1) + " م (الحد 2.5)", "High swell: " + waveHeight.toFixed(1) + " m (threshold 2.5)"));
+    }
+    banner.hidden = hazards.length === 0;
+    banner.dataset.level = hazards.length ? "warning" : "";
+    title.textContent = hazards.length
+      ? t("تحذير سلامة بحرية · MARINE WARNING", "MARINE GALE / SWELL WARNING")
+      : "";
+    message.textContent = hazards.join(" · ");
+  }
+
   function renderHourly(weather, marine) {
     const body = $("hourly-forecast-body");
     const section = $("hourly-forecast");
@@ -105,6 +125,7 @@
     const request = ++state.request;
     state.lastPoint = { latitude, longitude };
     setStatus(t("جارٍ تحميل بيانات الرياح والأمواج…", "Loading wind and wave conditions…"), "loading");
+    renderSafetyWarning(null, null);
     if (fields.updated) fields.updated.textContent = "—";
     ["detail-wind", "detail-wind-direction", "detail-wave", "detail-wave-direction", "detail-temperature", "detail-gust"].forEach((id) => {
       const node = $(id); if (node) node.textContent = "—";
@@ -145,6 +166,7 @@
       const gust = w.wind_gusts_10m;
       const temp = w.temperature_2m;
       const marineAvailable = Number.isFinite(waveHeight) || Number.isFinite(waveDirection);
+      renderSafetyWarning(windSpeed, waveHeight);
 
       if (fields.wind) fields.wind.textContent = Number.isFinite(windSpeed) ? number(windSpeed) + " kn" : "—";
       if (fields.windDirection) fields.windDirection.textContent = Number.isFinite(windDirection) ? Math.round(windDirection) + "° · " + directionName(windDirection) : "—";
