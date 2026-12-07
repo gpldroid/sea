@@ -85,10 +85,13 @@
     set("vessel-speed",vessel.speed!=null?`${vessel.speed} kn`:"—");
     set("vessel-destination",vessel.destination||"—");
     set("vessel-type",vessel.type||vessel.shipType||"—");
+    set("vessel-heading",vessel.heading||vessel.course||"—");
+    set("vessel-nav-status",vessel.navStatus||t("غير معروف","Unknown"));
+    set("vessel-last-updated",vessel.lastUpdated||"—");
     set("data-source","AIS STREAM");
     showDrawer();
     map.flyTo({center:[lng,lat],zoom:Math.max(map.getZoom(),7),duration:850});
-    window.dispatchEvent(new CustomEvent("sea:vessel-selected",{detail:{...vessel,latitude:lat,longitude:lng}}));
+    window.dispatchEvent(new CustomEvent("sea:vessel-selected",{detail:{...vessel,latitude:lat,longitude:lng,__fromMapApi:true}}));
   };
   const searchForm=$("sea-search-form"),searchInput=$("sea-search"),results=$("search-results");
   const renderResults=(query)=>{
@@ -152,7 +155,7 @@
   }));
   window.addEventListener("sea:vessel-selected",event=>{
     const d=event.detail||{};
-    if(Number.isFinite(d.latitude)&&Number.isFinite(d.longitude))selectVessel(d,d.latitude,d.longitude);
+    if(!d.__fromMapApi&&Number.isFinite(d.latitude)&&Number.isFinite(d.longitude))selectVessel(d,d.latitude,d.longitude);
   });
   window.addEventListener("sea:vessel-feature-click",event=>{
     const d=event.detail||{};
