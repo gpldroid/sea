@@ -2,7 +2,8 @@
   <header class="sea-navbar" aria-label="SEA navigation">
     <a class="sea-brand" href="{{ site.Home.RelPermalink }}" aria-label="SEA home"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 23V9l9 14 9-14v14" /></svg></span><span>SEA<span class="brand-period">.</span></span></a>
     <form class="sea-search" id="sea-search-form" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="sea-search" type="search" autocomplete="off" placeholder="Search ports, vessels or coordinates…" aria-label="Search ports, vessels or coordinates"><kbd>↵</kbd><div class="search-results" id="search-results" role="listbox" hidden></div></form>
-    </header>
+      <button id="locate-me" class="locate-button" type="button" aria-label="Locate my position" title="Locate my position"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>Locate</span></button>
+  </header>
 
   <div class="sea-map-stage">
     <div id="sea-map" class="sea-map" role="application" aria-label="Interactive marine map"></div>
