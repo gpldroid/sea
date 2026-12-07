@@ -9,7 +9,7 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description | plainify | htmlEscape }}">
 <meta name="author" content="{{ site.Params.author }}">
-{{ partial "seo.html" . }}
+{{ partial "seo.html" (dict "page" . "title" $title "description" $description) }}
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
