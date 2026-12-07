@@ -1,6 +1,6 @@
 # SEA — Marine Weather & Vessel Intelligence
 
-SEA is an English-only maritime intelligence interface built with Hugo. It combines interactive maps, marine weather, wind and wave forecasts, and vessel tracking.
+SEA is a light, responsive marine intelligence platform built with Hugo. It combines independent workspace pages for overview, live maps, vessel tracking, marine weather, ports, alerts, analytics and preferences.
 
 ## Features
 
@@ -11,9 +11,9 @@ SEA is an English-only maritime intelligence interface built with Hugo. It combi
 - AIS vessel tracking powered by Digitraffic Marine through the REST proxy, including clustering, trails, filters and a watchlist.
 - Search for ports, vessels and coordinates, with wind and swell alerts.
 - Progressive Web App support with a Service Worker and offline asset caching.
-- Unified black-and-gold interface with a 3D-inspired responsive navigation bar.
+- Unified light Navigator interface with a responsive sidebar, accessible icon navigation and independent dashboard pages.
 
-## Technology
+## Workspace pages\n\n- `/` — Overview and live service summary.\n- `/map/` — Interactive MapLibre marine map.\n- `/vessels/` — Regional AIS vessel list with search, sorting and pagination.\n- `/vessel-details/?mmsi=...` — Vessel metadata lookup.\n- `/weather/` — Current marine conditions and hourly forecast.\n- `/ports/` — Moroccan port directory and individual port views.\n- `/alerts/` — Informational wind and wave threshold alerts.\n- `/analytics/` — Live data summary and forecast profile.\n- `/settings/` — Browser-local display preferences.\n\n## Technology
 
 - Hugo static site generator.
 - HTML, CSS and vanilla JavaScript.
