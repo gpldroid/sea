@@ -206,13 +206,21 @@
     if (!vessel || !vessel.mmsi || !validCoord(vessel.latitude, vessel.longitude)) return;
     const key = String(vessel.mmsi);
     const previous = vessels.get(key) || {};
-    vessels.set(key, {
-      ...previous,
-      ...vessel,
-      mmsi: key,
+    const next = {
+      ...previous, ...vessel, mmsi: key,
       category: vessel.category || previous.category || "other",
       lastUpdate: Date.now()
-    });
+    };
+    vessels.set(key, next);
+    if (Number.isFinite(next.latitude) && Number.isFinite(next.longitude)) {
+      let history = tracks.get(key);
+      if (!history) { history = []; tracks.set(key, history); }
+      const last = history[history.length - 1];
+      if (!last || last[0] !== next.longitude || last[1] !== next.latitude) {
+        history.push([next.longitude, next.latitude]);
+        if (history.length > TRACK_LIMIT) history.splice(0, history.length - TRACK_LIMIT);
+      }
+    }
     refreshSource();
   }
 
