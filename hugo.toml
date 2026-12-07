@@ -24,6 +24,8 @@ disableKinds = ["taxonomy", "term"]
   enableWindForecast = true
   enableWaveForecast = true
   enableVesselTracking = false
+  # Enable after setting AISSTREAM_API_KEY in the Cloudflare Worker secret store.
+  # aisProxyUrl = "wss://sea-ais-proxy.fastseo.workers.dev/ws"
   aisProxyUrl = ""
 
 [minify]
