@@ -25,35 +25,40 @@ function cors(request) {
   };
 }
 
-function coordinates(url) {
+function coordinates(url, includeRadius = false) {
   const latText = url.searchParams.get("lat");
   const lonText = url.searchParams.get("lon");
   if (latText === null || lonText === null || !latText.trim() || !lonText.trim()) return null;
   const lat = Number(latText);
   const lon = Number(lonText);
-  const radius = Number(url.searchParams.get("radius") || 100);
+  const radius = includeRadius ? Number(url.searchParams.get("radius") || 100) : null;
   if (!Number.isFinite(lat) || !Number.isFinite(lon) ||
       lat < -90 || lat > 90 || lon < -180 || lon > 180 ||
-      !Number.isFinite(radius) || radius < 1 || radius > 250) return null;
-  return { lat: Number(lat.toFixed(3)), lon: Number(lon.toFixed(3)), radius: Math.round(radius) };
+      (includeRadius && (!Number.isFinite(radius) || radius < 1 || radius > 250))) return null;
+  const point = { lat: Number(lat.toFixed(3)), lon: Number(lon.toFixed(3)) };
+  if (includeRadius) point.radius = Math.round(radius);
+  return point;
 }
 
 async function digitraffic(request, env) {
   const headers = cors(request);
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (!isAllowedOrigin(request, env)) return json({ error: "Origin not allowed" }, 403, headers);
-  const point = coordinates(new URL(request.url));
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+  const point = coordinates(new URL(request.url), true);
   if (!point) return json({ error: "Valid lat, lon and radius (1-250 km) are required" }, 400, headers);
 
   const upstreamUrl = new URL(DIGITRAFFIC_URL);
   upstreamUrl.searchParams.set("latitude", String(point.lat));
   upstreamUrl.searchParams.set("longitude", String(point.lon));
   upstreamUrl.searchParams.set("radius", String(point.radius));
+  upstreamUrl.searchParams.set("from", String(Date.now() - 30 * 60 * 1000));
+  upstreamUrl.searchParams.set("to", String(Date.now()));
 
   try {
     const response = await fetch(upstreamUrl.toString(), {
       headers: {
         "accept": "application/geo+json, application/json",
+        "accept-encoding": "gzip",
         "digitraffic-user": DIGITRAFFIC_USER
       },
       cf: { cacheTtl: 60, cacheEverything: true }
@@ -88,13 +93,13 @@ async function digitraffic(request, env) {
 
 async function vesselMetadata(request, env) {
   const headers = cors(request);
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (!isAllowedOrigin(request, env)) return json({ error: "Origin not allowed" }, 403, headers);
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   const mmsi = new URL(request.url).searchParams.get("mmsi") || "";
   if (!/^\d{9}$/.test(mmsi)) return json({ error: "A valid 9-digit MMSI is required" }, 400, headers);
   try {
     const response = await fetch(`https://meri.digitraffic.fi/api/ais/v1/vessels/${mmsi}`, {
-      headers: { "accept": "application/json", "digitraffic-user": DIGITRAFFIC_USER },
+      headers: { "accept": "application/json", "accept-encoding": "gzip", "digitraffic-user": DIGITRAFFIC_USER },
       cf: { cacheTtl: 900, cacheEverything: true }
     });
     if (response.status === 404) return json({ error: "Vessel metadata not found" }, 404, headers);
