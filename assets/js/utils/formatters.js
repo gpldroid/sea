@@ -1,0 +1,1 @@
+export const formatCoordinate=(value,positive,negative)=>`${Math.abs(value).toFixed(2)}° ${value>=0?positive:negative}`;export const formatDegrees=value=>Number.isFinite(Number(value))?`${Math.round(Number(value))}°`:"—";
