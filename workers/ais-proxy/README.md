@@ -1,13 +1,13 @@
 # SEA Cloudflare Edge Gateway
 
-بوابة Cloudflare Worker لخدمات SEA. توفر واجهة طقس بحرية مخزنة مؤقتاً، وترحيل WebSocket لخدمة AISStream مع إبقاء مفتاح API في مخزن أسرار Cloudflare.
+بوابة Cloudflare Worker لخدمات SEA. توفر واجهة طقس بحرية مخزنة مؤقتاً، ووكيل REST لبيانات AIS من Digitraffic Marine، مع خدمة الطقس من Open-Meteo. لا يحتاج Digitraffic إلى مفتاح API.
 
 ## الخدمات
 
 - صفحة تعريفية على المسار الرئيسي تعرض وصفاً موجزاً للخدمة.
-- `GET /health` يعرض حالة الخدمة وما إذا كان سر AIS مضبوطاً، دون كشف قيمة السر.
+- `GET /health` يعرض مزودي البيانات النشطين.
 - `GET /weather?lat=..&lon=..` يجلب بيانات Open-Meteo للطقس والتوقعات البحرية ويخزن الاستجابة مؤقتاً لمدة 15 دقيقة.
-- `wss://.../ws` يرحّل اتصال AISStream ويضيف مفتاح API من سر Worker على الخادم.
+- `GET /ais?lat=60.17&lon=24.94&radius=100` يعيد مواقع السفن من Digitraffic Marine ضمن دائرة البحث.
 
 ## النشر والإعداد
 
@@ -20,7 +20,7 @@ wrangler secret put AISSTREAM_API_KEY
 wrangler deploy
 ```
 
-أدخل مفتاح AISStream في مطالبة Wrangler المخفية فقط. لا تلصقه في المحادثات أو الشيفرة أو ملفات `vars` أو إعدادات الواجهة الأمامية أو Git.
+أدخل مفتاح Digitraffic Marine في مطالبة Wrangler المخفية فقط. لا تلصقه في المحادثات أو الشيفرة أو ملفات `vars` أو إعدادات الواجهة الأمامية أو Git.
 
 اضبط `ALLOWED_ORIGINS` في `wrangler.jsonc` على نطاقات الموقع الفعلية فقط. النطاق المستخدم حالياً لموقع GitHub Pages هو `https://gpldroid.github.io`. تجنب استخدام أصل عام wildcard.
 
@@ -49,7 +49,7 @@ aisProxyUrl = "wss://sea-ais-proxy.fastseo.workers.dev/ws"
 
 - عنوان AISStream upstream ثابت؛ العامل ليس وكيلاً عاماً لعناوين عشوائية.
 - يتحقق العامل من حجم اشتراك AIS والنطاق الجغرافي وأنواع الرسائل المقبولة.
-- يقرأ مفتاح AIS من `env.AISSTREAM_API_KEY` ويضيفه إلى اتصال upstream على الخادم.
+- يقرأ يستخدم ترويسة `Digitraffic-User` لتعريف التطبيق عند الاتصال بالمصدر.
 - فحص Origin يساعد في تقييد اتصالات المتصفحات، لكنه ليس مصادقة؛ يمكن لعملاء غير المتصفح تزوير ترويسة Origin.
 - أضف قواعد تحديد المعدل والحماية من إساءة الاستخدام على مستوى Cloudflare قبل توسيع الاستخدام العام.
 - لا ترفع ملفات `.dev.vars` أو `.env` أو بيانات Wrangler السرية إلى Git.
@@ -60,4 +60,4 @@ aisProxyUrl = "wss://sea-ais-proxy.fastseo.workers.dev/ws"
 - حالة الخدمة تستجيب وتوضح قيمة `aisConfigured` دون إظهار المفتاح.
 - طلب الطقس بإحداثيات صحيحة يعيد كائنَي `weather` و`marine`.
 - الاستجابة الناجحة للطقس تتضمن سياسة تخزين مؤقت لمدة 900 ثانية.
-- اتصال WebSocket لا يُفعّل في الموقع قبل ضبط السر والتحقق من إعدادات Origin.
+- طلب `/ais` يعيد GeoJSON صالحاً عند استخدام إحداثيات ضمن نطاق تغطية Digitraffic.
