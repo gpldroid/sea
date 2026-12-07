@@ -125,7 +125,7 @@
       ...v,
       latitude: v.latitude,
       longitude: v.longitude,
-      speed: v.speed == null ? null : v.speed.toFixed(1),
+      speed: v.speed == null ? null : Number(v.speed.toFixed(1)),
       type: typeLabel(v.category),
       category: v.category,
       heading: v.heading == null ? "—" : Math.round(v.heading) + "°",
@@ -228,6 +228,7 @@
 
   function connect() {
     if (!enabled || MOCK_DEMO_MODE) return;
+    if (socket && (socket.readyState === WebSocket.CONNECTING || socket.readyState === WebSocket.OPEN)) return;
     clearTimeout(reconnectTimer);
     try {
       socket = new WebSocket(AIS_ENDPOINT);
