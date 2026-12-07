@@ -1,0 +1,15 @@
+<header class="site-header">
+  <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="SEA home">
+    <span class="brand-mark" aria-hidden="true">S</span><span>SEA<span class="brand-dot">.</span></span>
+  </a>
+  <nav class="header-nav" aria-label="{{ if eq site.Language.Lang "ar" }}التنقل الرئيسي{{ else }}Main navigation{{ end }}">
+    <a href="{{ site.Home.RelPermalink }}#marine-map">{{ if eq site.Language.Lang "ar" }}الخريطة{{ else }}Map{{ end }}</a>
+    <a href="{{ site.Home.RelPermalink }}#marine-weather">{{ if eq site.Language.Lang "ar" }}الطقس البحري{{ else }}Marine weather{{ end }}</a>
+  </nav>
+  <div class="header-actions">
+    {{ range site.Languages }}
+      {{ if ne .Lang site.Language.Lang }}<a class="language-switch" href="{{ .Lang | relURL }}/" lang="{{ .Lang }}">{{ .LanguageName }}</a>{{ end }}
+    {{ end }}
+    <span class="live-indicator"><i></i>{{ if eq site.Language.Lang "ar" }}مباشر{{ else }}Live{{ end }}</span>
+  </div>
+</header>
