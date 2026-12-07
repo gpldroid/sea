@@ -5,15 +5,17 @@
 (() => {
   "use strict";
 
-  const AIS_API_KEY = ""; // Paste your aisstream.io API key here.
-  const MOCK_DEMO_MODE = !AIS_API_KEY.trim(); // Automatic demo mode when key is empty.
+  const AIS_API_KEY = ""; // Direct mode only; keep blank when using a Worker proxy.
   const AIS_ENDPOINT = "wss://stream.aisstream.io/v0/stream";
+  const config = window.SEA_CONFIG || {};
+  const AIS_PROXY_URL = String(config.aisProxyUrl || "").trim();
+  const STREAM_ENDPOINT = AIS_PROXY_URL || AIS_ENDPOINT;
+  const MOCK_DEMO_MODE = !AIS_API_KEY.trim() && !AIS_PROXY_URL; // Demo only when neither key nor proxy is configured.
   const STALE_AFTER_MS = 15 * 60 * 1000;
   const CLEANUP_EVERY_MS = 60 * 1000;
   const BOUNDS_DEBOUNCE_MS = 900;
   const MAX_MOCK_VESSELS = 34;
 
-  const config = window.SEA_CONFIG || {};
   const ar = (document.documentElement.lang || config.language || "ar").startsWith("ar");
   const t = (a, e) => ar ? a : e;
   const mapApi = () => window.SEA_MAP_API;
@@ -212,7 +214,7 @@
     lastBoundsKey = key;
     try {
       socket.send(JSON.stringify({
-        APIKey: AIS_API_KEY.trim(),
+        APIKey: AIS_PROXY_URL ? "" : AIS_API_KEY.trim(),
         BoundingBoxes: bounds,
         FilterMessageTypes: ["PositionReport", "ShipStaticData"]
       }));
@@ -231,7 +233,7 @@
     if (socket && (socket.readyState === WebSocket.CONNECTING || socket.readyState === WebSocket.OPEN)) return;
     clearTimeout(reconnectTimer);
     try {
-      socket = new WebSocket(AIS_ENDPOINT);
+      socket = new WebSocket(STREAM_ENDPOINT);
     } catch (error) {
       scheduleReconnect();
       return;
