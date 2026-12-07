@@ -312,19 +312,27 @@
       moving = false;
       if (enabled) {
         resizeCanvas();
-        loadWindGrid();
+        loadWindGrid().then(() => {
+          if (enabled && !moving && !reducedMotion) startAnimation();
+        });
       }
     });
     map.on("zoomend", () => {
       moving = false;
       if (enabled) {
         resizeCanvas();
-        loadWindGrid();
+        loadWindGrid().then(() => {
+          if (enabled && !moving && !reducedMotion) startAnimation();
+        });
       }
     });
     map.on("resize", () => {
       resizeCanvas();
-      if (enabled && !moving) loadWindGrid();
+      if (enabled && !moving) {
+        loadWindGrid().then(() => {
+          if (enabled && !moving && !reducedMotion) startAnimation();
+        });
+      }
     });
     window.addEventListener("resize", resizeCanvas, { passive: true });
     if (window.ResizeObserver) {
