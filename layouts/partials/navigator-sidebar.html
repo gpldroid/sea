@@ -3,21 +3,21 @@
     <span class="navigator-brand-mark">S</span><span class="navigator-brand-name">SEA<span>.</span></span>
   </a>
   <div class="navigator-sidebar-label">WORKSPACE</div>
-  <nav class="navigator-nav">
-    <a class="navigator-nav-link{{ if .IsHome }} is-active{{ end }}" href="{{ site.Home.RelPermalink }}"><svg class="nav-icon"><use href="#i-overview"/></svg><span>Overview</span></a>
-    <a class="navigator-nav-link{{ if eq .Params.pageKey "map" }} is-active{{ end }}" href="{{ "map/" | relLangURL }}"><svg class="nav-icon"><use href="#i-map"/></svg><span>Live map</span><span class="nav-live-dot"></span></a>
-    <a class="navigator-nav-link{{ if eq .Params.pageKey "vessels" }} is-active{{ end }}" href="{{ "vessels/" | relLangURL }}"><svg class="nav-icon"><use href="#i-ship"/></svg><span>Vessels</span></a>
-    <a class="navigator-nav-link{{ if eq .Params.pageKey "weather" }} is-active{{ end }}" href="{{ "weather/" | relLangURL }}"><svg class="nav-icon"><use href="#i-weather"/></svg><span>Marine weather</span></a>
-    <a class="navigator-nav-link{{ if eq .Section "ports" }} is-active{{ end }}" href="{{ "ports/" | relLangURL }}"><svg class="nav-icon"><use href="#i-anchor"/></svg><span>Ports</span></a>
-    <a class="navigator-nav-link{{ if eq .Params.pageKey "alerts" }} is-active{{ end }}" href="{{ "alerts/" | relLangURL }}"><svg class="nav-icon"><use href="#i-alerts"/></svg><span>Alerts</span></a>
+  <nav class="navigator-nav" aria-label="Workspace">
+    <a class="navigator-nav-link{{ if .IsHome }} is-active{{ end }}" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}><svg class="nav-icon"><use href="#i-overview"/></svg><span>Overview</span></a>
+    <a class="navigator-nav-link{{ if eq .Params.pageKey "map" }} is-active{{ end }}" href="{{ "map/" | relLangURL }}"{{ if eq .Params.pageKey "map" }} aria-current="page"{{ end }}><svg class="nav-icon"><use href="#i-map"/></svg><span>Live map</span><span class="nav-live-dot"></span></a>
+    <a class="navigator-nav-link{{ if eq .Params.pageKey "vessels" }} is-active{{ end }}" href="{{ "vessels/" | relLangURL }}"{{ if eq .Params.pageKey "vessels" }} aria-current="page"{{ end }}><svg class="nav-icon"><use href="#i-ship"/></svg><span>Vessels</span></a>
+    <a class="navigator-nav-link{{ if eq .Params.pageKey "weather" }} is-active{{ end }}" href="{{ "weather/" | relLangURL }}"{{ if eq .Params.pageKey "weather" }} aria-current="page"{{ end }}><svg class="nav-icon"><use href="#i-weather"/></svg><span>Marine weather</span></a>
+    <a class="navigator-nav-link{{ if eq .Section "ports" }} is-active{{ end }}" href="{{ "ports/" | relLangURL }}"{{ if eq .Section "ports" }} aria-current="page"{{ end }}><svg class="nav-icon"><use href="#i-anchor"/></svg><span>Ports</span></a>
+    <a class="navigator-nav-link{{ if eq .Params.pageKey "alerts" }} is-active{{ end }}" href="{{ "alerts/" | relLangURL }}"{{ if eq .Params.pageKey "alerts" }} aria-current="page"{{ end }}><svg class="nav-icon"><use href="#i-alerts"/></svg><span>Alerts</span></a>
   </nav>
   <div class="navigator-sidebar-label navigator-sidebar-label--secondary">INSIGHTS</div>
-  <nav class="navigator-nav">
-    <a class="navigator-nav-link{{ if eq .Params.pageKey "analytics" }} is-active{{ end }}" href="{{ "analytics/" | relLangURL }}"><svg class="nav-icon"><use href="#i-analytics"/></svg><span>Analytics</span></a>
-    <a class="navigator-nav-link{{ if eq .Params.pageKey "settings" }} is-active{{ end }}" href="{{ "settings/" | relLangURL }}"><svg class="nav-icon"><use href="#i-settings"/></svg><span>Settings</span></a>
+  <nav class="navigator-nav" aria-label="Insights">
+    <a class="navigator-nav-link{{ if eq .Params.pageKey "analytics" }} is-active{{ end }}" href="{{ "analytics/" | relLangURL }}"{{ if eq .Params.pageKey "analytics" }} aria-current="page"{{ end }}><svg class="nav-icon"><use href="#i-analytics"/></svg><span>Analytics</span></a>
+    <a class="navigator-nav-link{{ if eq .Params.pageKey "settings" }} is-active{{ end }}" href="{{ "settings/" | relLangURL }}"{{ if eq .Params.pageKey "settings" }} aria-current="page"{{ end }}><svg class="nav-icon"><use href="#i-settings"/></svg><span>Settings</span></a>
   </nav>
   <div class="navigator-sidebar-bottom">
     <div class="coverage-card"><span class="coverage-card-icon"><svg class="nav-icon"><use href="#i-shield"/></svg></span><strong>Regional AIS coverage</strong><p>Digitraffic data focuses on Finland and the Baltic Sea.</p><a href="{{ "map/" | relLangURL }}">Explore map <svg class="nav-icon"><use href="#i-arrow"/></svg></a></div>
-    <div class="navigator-user"><span class="navigator-user-avatar">S</span><span><strong>SEA Platform</strong><small>Marine intelligence</small></span></div>
+    <div class="navigator-user"><span class="navigator-user-avatar">S</span><span><strong>SEA</strong><small>Marine intelligence</small></span></div>
   </div>
 </aside>
