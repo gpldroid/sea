@@ -32,11 +32,11 @@ After deploying, check:
 
 - `/health` returns `aisConfigured: true` after the secret has been installed.
 - `/weather?lat=35.77&lon=-5.80` returns `weather` and `marine` objects.
-- The weather response exposes `Cache-Control: public, max-age=900, s-maxage=900`; repeat requests should be served from Workers edge cache. The application also reports `x-weather-cache` for the Worker-local Cache API layer.
+- The weather response exposes `Cache-Control: public, max-age=0, s-maxage=900`; repeat requests for the same normalized URL are served from Workers Cache. Inspect `Cf-Cache-Status` in Cloudflare observability to confirm HIT/MISS.
 
 ## Cache behavior
 
-Coordinates are validated and normalized to three decimal places. The cache key contains only normalized latitude and longitude; no user identity or secret is part of the key. Successful weather responses are cacheable for 900 seconds. Cloudflare Workers Caching is enabled in Wrangler configuration; the Worker-local Cache API is also used as a secondary cache. Cache entries are per Cloudflare edge location at the Cache API layer, while Workers Caching provides Cloudflare's managed edge caching.
+Coordinates are validated and normalized to three decimal places, and the browser sends those normalized values in the URL. Successful weather responses are cached for 900 seconds (15 minutes) by Cloudflare Workers Cache, enabled in Wrangler configuration. The cache key is the request URL, including latitude and longitude; no user identity or secret is part of the key. Cloudflare's managed Workers Cache provides edge/tiered caching without relying on the Cache API, whose cache storage is not available on workers.dev deployments.
 
 ## Hugo site integration
 
