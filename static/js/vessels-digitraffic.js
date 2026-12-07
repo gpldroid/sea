@@ -380,7 +380,12 @@
     if (abortController) abortController.abort();
     abortController = null;
     fetching = false;
-    if (map) map.off("moveend", scheduleFetch);
+    if (map) {
+      map.off("moveend", scheduleFetch);
+      [LAYER_ID, CLUSTER_ID, CLUSTER_COUNT_ID, TRAIL_LAYER_ID].forEach(id => {
+        if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "none");
+      });
+    }
     setStatus(t("تم إيقاف تحديث بيانات السفن.", "Vessel updates paused."), "notice");
   }
 
