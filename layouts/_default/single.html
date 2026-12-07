@@ -1,16 +1,6 @@
-<!doctype html>
-<html lang="{{ site.Language.LanguageCode | default "en-us" }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ .Title }} | {{ site.Title }}</title>
-</head>
-<body>
-  <main>
-    <article>
-      <h1>{{ .Title }}</h1>
-      {{ .Content }}
-    </article>
-  </main>
-</body>
-</html>
+{{ define "main" }}
+<article class="content-page">
+  <header><h1>{{ .Title }}</h1></header>
+  {{ .Content }}
+</article>
+{{ end }}
