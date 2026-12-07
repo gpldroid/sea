@@ -1,6 +1,7 @@
 {{- $description := .Description | default (cond (eq site.Language.Lang "ar") site.Params.description site.Params.descriptionEn) -}}
 {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) -}}
-{{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+{{- $cssFiles := slice (resources.Get "css/variables.css") (resources.Get "css/layout.css") (resources.Get "css/components/header.css") (resources.Get "css/components/map.css") (resources.Get "css/components/weather-panel.css") (resources.Get "css/responsive.css") -}}
+{{- $css := $cssFiles | resources.Concat "css/main.css" | minify | fingerprint -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071827">
@@ -10,8 +11,6 @@
 <meta name="author" content="{{ site.Params.author }}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="alternate" hreflang="ar" href="{{ .Site.Home.Permalink }}">
-{{ with .Site.GetPage "/" }}{{ with .Translations }}{{ range . }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}{{ end }}{{ end }}
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:locale" content="{{ if eq site.Language.Lang "ar" }}ar_MA{{ else }}en_US{{ end }}">
 <meta property="og:site_name" content="{{ site.Params.siteName }}">
