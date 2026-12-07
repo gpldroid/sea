@@ -1,0 +1,8 @@
+baseURL = "https://gpldroid.github.io/sea/"
+languageCode = "en-us"
+title = "SEA"
+theme = ""
+enableRobotsTXT = true
+
+[markup.goldmark.renderer]
+unsafe = false
