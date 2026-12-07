@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071923">
   <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SEA">
+  <link rel="manifest" href="{{ "manifest.json" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "images/pwa-icon.svg" | relURL }}">
 
   {{- $description := .Description | default .Params.description | default .Site.Params.description | default .Site.Title -}}
   {{- $pageTitle := .Title | default .Site.Title -}}
@@ -87,7 +92,7 @@
     {{- $latitude := .Params.latitude | default .Site.Params.mapCenterLatitude -}}
     {{- $longitude := .Params.longitude | default .Site.Params.mapCenterLongitude -}}
     {{- $zoom := cond (eq .Section "ports") 10.5 (.Site.Params.mapDefaultZoom | default 3) -}}
-    {{- $config := dict "mapStyle" .Site.Params.mapStyle "latitude" $latitude "longitude" $longitude "zoom" $zoom "language" .Site.Language.Lang "portPage" (eq .Section "ports") "portTitle" .Title "aisProxyUrl" .Site.Params.aisProxyUrl -}}
+    {{- $config := dict "mapStyle" .Site.Params.mapStyle "latitude" $latitude "longitude" $longitude "zoom" $zoom "language" .Site.Language.Lang "portPage" (eq .Section "ports") "portTitle" .Title "aisProxyUrl" .Site.Params.aisProxyUrl "weatherProxyUrl" .Site.Params.weatherProxyUrl -}}
     <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
     <script src="{{ "js/map-init.js" | relURL }}" defer></script>
     <script src="{{ "js/wind-particles.js" | relURL }}" defer></script>
@@ -101,5 +106,13 @@
       <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" defer></script>
     {{- end -}}
   {{ end }}
+  <script>
+    if ("serviceWorker" in navigator && window.isSecureContext) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("{{ "sw.js" | relURL }}", { scope: "{{ .Site.Home.RelPermalink }}" })
+          .catch((error) => console.warn("SEA service worker registration failed:", error));
+      }, { once: true });
+    }
+  </script>
 </body>
 </html>
