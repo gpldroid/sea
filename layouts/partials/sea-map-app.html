@@ -1,28 +1,52 @@
 <div class="sea-app" id="sea-app">
-  <header class="sea-navbar" aria-label="SEA navigation">
-    <a class="sea-brand" href="{{ site.Home.RelPermalink }}" aria-label="SEA home"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 23V9l9 14 9-14v14" /></svg></span><span>SEA<span class="brand-period">.</span></span></a>
-    <form class="sea-search" id="sea-search-form" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="sea-search" type="search" autocomplete="off" placeholder="Search ports, vessels or coordinates…" aria-label="Search ports, vessels or coordinates"><kbd>↵</kbd><div class="search-results" id="search-results" role="listbox" hidden></div></form>
-      <button id="locate-me" class="locate-button" type="button" aria-label="Locate my position" title="Locate my position"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>Locate</span></button>
+  <header class="sea-navbar" aria-label="SEA app header">
+    <a class="sea-brand" href="{{ site.Home.RelPermalink }}" aria-label="SEA home">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 23V9l9 14 9-14v14" /></svg></span>
+      <span>SEA<span class="brand-period">.</span></span>
+    </a>
+    <form class="sea-search" id="sea-search-form" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="sea-search" type="search" autocomplete="off" placeholder="Search places or vessels" aria-label="Search places or vessels">
+      <kbd>↵</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </form>
+    <button id="locate-me" class="locate-button" type="button" aria-label="Locate my position" title="Locate my position">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>Locate</span>
+    </button>
   </header>
 
   <div class="sea-map-stage">
     <div id="sea-map" class="sea-map" role="application" aria-label="Interactive marine map"></div>
-    <div class="map-topline"><span class="map-live"><i id="ais-connection-dot"></i>MARINE MONITOR · AIS <b id="ais-vessel-count">0</b></span><span class="map-coords" id="map-coordinates">30.0000° N&nbsp; 10.0000° W</span></div>
+    <div class="map-topline">
+      <span class="map-live"><i id="ais-connection-dot"></i>VESSEL TRAFFIC <b id="ais-vessel-count">0</b></span>
+      <span class="map-coords" id="map-coordinates">30.0000° N&nbsp; 10.0000° W</span>
+    </div>
     <div class="map-side-controls">
       <button id="zoom-in" class="map-control" type="button" aria-label="Zoom in">+</button>
       <button id="zoom-out" class="map-control" type="button" aria-label="Zoom out">−</button>
     </div>
-    <div class="map-scale-note">Live marine map</div>
-    <section class="dashboard-hud" aria-label="Marine overview">
-      <div class="hud-heading"><div><span class="hud-kicker">MARINE COMMAND</span><h1>Ocean intelligence</h1></div><span class="hud-live"><i></i>SYSTEM READY</span></div>
-      <div class="hud-metrics">
-        <article class="hud-metric"><span>MAP COVERAGE</span><strong>GLOBAL</strong><small>Atlantic · Mediterranean · World</small></article>
-        <article class="hud-metric"><span>VESSEL DATA</span><strong id="hud-vessel-count">—</strong><small>AIS targets detected</small></article>
-        <article class="hud-metric"><span>WEATHER SOURCE</span><strong>OPEN-METEO</strong><small>Wind, waves & forecasts</small></article>
+    <div class="map-scale-note">Interactive marine map</div>
+
+    <section class="dashboard-hud app-map-actions" aria-label="Marine services">
+      <div class="app-map-heading">
+        <span class="hud-kicker">SEA MARINE MAP</span>
+        <h1>Explore the ocean</h1>
+        <p>Weather conditions and vessel activity at a glance.</p>
       </div>
-      <div class="hud-footer"><span class="hud-orbit" aria-hidden="true"><i></i><b></b></span><span>Select any point on the map to inspect detailed marine conditions.</span></div>
-      <p class="hud-safety-note">Note: current AIS coverage is regional (Finland and the Baltic Sea). Data is informational and must not be used alone for navigation or safety decisions.</p>
+      <div class="app-service-actions">
+        <a class="app-service-action app-service-action--weather" href="{{ "weather/" | relLangURL }}">
+          <span class="app-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.2 4.2 0 0 0 7 18Z"/><path d="m8 21 1-2m5 2 1-2m4 2 1-2"/></svg></span>
+          <span><strong>Marine weather</strong><small>Wind · Waves · Forecast</small></span>
+          <span class="app-service-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="app-service-action app-service-action--vessels" href="{{ "vessels/" | relLangURL }}">
+          <span class="app-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 15 2 4h14l2-4-9 3-9-3ZM5 13l2-5h10l2 5M12 8V3m0 0 4 3h-4"/></svg></span>
+          <span><strong>Vessel traffic</strong><small><b id="hud-vessel-count">—</b> AIS targets · Regional coverage</small></span>
+          <span class="app-service-arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
     </section>
+
     <div class="dashboard-compass" aria-hidden="true"><span>N</span><i></i><span>S</span></div>
     <div id="map-loading" class="map-loading" role="status"><span class="loading-mark"></span><span>Preparing marine map…</span></div>
 
@@ -30,21 +54,41 @@
       <div class="drawer-grip" aria-hidden="true"><span></span></div>
       <div class="drawer-header"><div><p class="drawer-eyebrow" id="drawer-eyebrow">SELECTED SEA POINT</p><h2 id="drawer-title">Location details</h2></div><button id="drawer-close" class="drawer-close" type="button" aria-label="Close panel">×</button></div>
       <div class="drawer-position"><span class="position-pin">⌖</span><span id="drawer-coordinates">—</span><span class="position-tag" id="drawer-kind">SEA</span></div>
-      {{ if eq .Section "ports" }}<section class="port-summary"><p class="port-country">{{ .Params.country }}</p><p>{{ .Description }}</p><span>Coordinates: {{ printf "%.4f" .Params.latitude }}, {{ printf "%.4f" .Params.longitude }}</span></section>{{ end }}
-      <section class="drawer-section" id="weather-details"><div id="marine-safety-warning" class="marine-safety-warning" role="alert" aria-live="assertive" hidden><strong id="marine-safety-title"></strong><span id="marine-safety-message"></span></div><div class="drawer-section-heading"><h3>Current marine conditions</h3><span id="weather-updated">—</span></div><div class="weather-reading-grid"><article class="reading"><span>WIND SPEED</span><strong id="detail-wind">—</strong><small class="direction-reading"><i id="wind-direction-arrow" class="direction-arrow" hidden aria-hidden="true">↑</i><span id="detail-wind-direction">—</span></small></article><article class="reading"><span>WAVE HEIGHT</span><strong id="detail-wave">—</strong><small class="direction-reading"><i id="wave-direction-arrow" class="direction-arrow" hidden aria-hidden="true">↑</i><span id="detail-wave-direction">—</span></small></article><article class="reading"><span>SEA TEMPERATURE</span><strong id="detail-temperature">—</strong><small>Sea surface</small></article><article class="reading"><span>WIND GUSTS</span><strong id="detail-gust">—</strong><small>km/h</small></article></div><p class="drawer-status" id="drawer-status" role="status">Select another point on the map to explore conditions.</p></section>
+      <section class="drawer-section" id="weather-details">
+        <div id="marine-safety-warning" class="marine-safety-warning" role="alert" aria-live="assertive" hidden><strong id="marine-safety-title"></strong><span id="marine-safety-message"></span></div>
+        <div class="drawer-section-heading"><h3>Current marine conditions</h3><span id="weather-updated">—</span></div>
+        <div class="weather-reading-grid">
+          <article class="reading"><span>WIND SPEED</span><strong id="detail-wind">—</strong><small class="direction-reading"><i id="wind-direction-arrow" class="direction-arrow" hidden aria-hidden="true">↑</i><span id="detail-wind-direction">—</span></small></article>
+          <article class="reading"><span>WAVE HEIGHT</span><strong id="detail-wave">—</strong><small class="direction-reading"><i id="wave-direction-arrow" class="direction-arrow" hidden aria-hidden="true">↑</i><span id="detail-wave-direction">—</span></small></article>
+          <article class="reading"><span>SEA TEMPERATURE</span><strong id="detail-temperature">—</strong><small>Sea surface</small></article>
+          <article class="reading"><span>WIND GUSTS</span><strong id="detail-gust">—</strong><small>knots</small></article>
+        </div>
+        <p class="drawer-status" id="drawer-status" role="status">Tap the map to inspect local marine conditions.</p>
+      </section>
       <section class="drawer-section hourly-section" id="hourly-forecast" hidden><div class="drawer-section-heading"><h3>HOURLY FORECAST · 24H</h3><span>LOCAL TIME</span></div><div class="hourly-table-wrap"><table class="hourly-table"><thead><tr><th>TIME</th><th>WIND kn</th><th>GUST kn</th><th>WAVE m</th><th>PERIOD s</th><th>TEMP °C</th></tr></thead><tbody id="hourly-forecast-body"></tbody></table></div></section>
       <section class="drawer-section vessel-details" id="vessel-details" hidden><div class="drawer-section-heading"><h3>Vessel information</h3><span class="vessel-live"><i></i>AIS</span></div><dl class="vessel-data"><div><dt>Vessel name</dt><dd id="vessel-name">—</dd></div><div><dt>MMSI</dt><dd id="vessel-mmsi">—</dd></div><div><dt>Speed</dt><dd id="vessel-speed">—</dd></div><div><dt>Destination</dt><dd id="vessel-destination">—</dd></div><div><dt>Type</dt><dd id="vessel-type">—</dd></div><div><dt>Heading / COG</dt><dd id="vessel-heading">—</dd></div><div><dt>Navigation status</dt><dd id="vessel-nav-status">—</dd></div><div><dt>Last update</dt><dd id="vessel-last-updated">—</dd></div></dl><button class="vessel-watch-toggle" id="vessel-watch-toggle" type="button" aria-pressed="false" disabled>☆ Follow vessel</button><p class="drawer-status" id="ais-status" role="status">—</p></section>
-      <div class="drawer-footer"><span>SEA <b>·</b> MARINE INTELLIGENCE</span><span id="data-source">OPEN-METEO</span></div>
+      <div class="drawer-footer"><span>SEA <b>·</b> MARINE INTELLIGENCE</span><span id="data-source">OPEN-METEO / AIS</span></div>
     </aside>
-    <div class="map-hint" id="map-hint">Click anywhere at sea to inspect conditions</div>
+    <div class="map-hint" id="map-hint">Tap anywhere at sea to inspect conditions</div>
   </div>
+
   <nav class="sea-tabbar" aria-label="Main navigation">
-    <a class="sea-tab is-active" href="{{ "map/" | relLangURL }}" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Map</span></a>
-    <button class="sea-tab" type="button" data-layer="vessels" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 15 2 4h14l2-4-9 3-9-3ZM5 13l2-5h10l2 5M12 8V3m0 0 4 3h-4"/></svg><span>Vessels</span></button>
-    <button class="sea-tab" type="button" data-layer="weather" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 1v2m0 10v2M1 8h2m10 0h2m-9-5 1.4 1.4m5.2 5.2L14 11m-9 0 1.4-1.4m5.2-5.2L13 3M5 19c1.2-2 2.8-2 4 0s2.8 2 4 0 2.8-2 4 0 2.8 2 4 0"/></svg><span>Weather</span></button>
-    <button class="sea-tab" type="button" data-layer="wind-particles" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h11a2.5 2.5 0 1 0-2.5-2.5M2 12h16a3 3 0 1 1-3 3M5 17h7a2 2 0 1 1-2 2"/></svg><span>Wind</span></button>
-    <a class="sea-tab" href="{{ "ports/" | relLangURL }}"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M8 10h.01M16 10h.01"/></svg><span>Ports</span></a>
-    <button class="sea-tab" id="layers-toggle" type="button" aria-expanded="false" aria-controls="layers-panel"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><span>Layers</span></button>
+    <a class="sea-tab is-active" href="{{ site.Home.RelPermalink }}" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Map</span>
+    </a>
+    <a class="sea-tab" href="{{ "weather/" | relLangURL }}"{{ if eq .Params.pageKey "weather" }} aria-current="page"{{ end }}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2m0 10v2M1 8h2m10 0h2m-9-5 1.4 1.4m5.2 5.2L14 11M5 19c1.2-2 2.8-2 4 0s2.8 2 4 0 2.8-2 4 0 2.8 2 4 0"/></svg><span>Weather</span>
+    </a>
+    <a class="sea-tab" href="{{ "vessels/" | relLangURL }}"{{ if eq .Params.pageKey "vessels" }} aria-current="page"{{ end }}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 2 4h14l2-4-9 3-9-3ZM5 13l2-5h10l2 5M12 8V3m0 0 4 3h-4"/></svg><span>Vessels</span>
+    </a>
+    <button class="sea-tab" id="layers-toggle" type="button" aria-expanded="false" aria-controls="layers-panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><span>Layers</span>
+    </button>
   </nav>
-  <div class="layers-panel" id="layers-panel" hidden><label class="layers-panel__label" for="ais-vessel-filter">Filter vessels by type</label><select id="ais-vessel-filter" aria-label="Filter vessels by type"><option value="all">All vessels</option><option value="cargo">Cargo ships</option><option value="tanker">Oil tankers</option><option value="fishing">Fishing vessels</option><option value="yacht">Yachts</option></select><p>Vessel positions are provided by Digitraffic Marine where coverage is available.</p></div>
+  <div class="layers-panel" id="layers-panel" hidden>
+    <label class="layers-panel__label" for="ais-vessel-filter">Filter vessels by type</label>
+    <select id="ais-vessel-filter" aria-label="Filter vessels by type"><option value="all">All vessels</option><option value="cargo">Cargo ships</option><option value="tanker">Oil tankers</option><option value="fishing">Fishing vessels</option><option value="yacht">Yachts</option></select>
+    <p>AIS availability depends on regional provider coverage. Digitraffic currently focuses on Finland and the Baltic Sea.</p>
+  </div>
 </div>

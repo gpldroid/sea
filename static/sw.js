@@ -12,6 +12,8 @@ const CORE_URLS = [
   new URL("./css/style.css", BASE).href,
   new URL("./css/dashboard.css", BASE).href,
   new URL("./css/navigator.css", BASE).href,
+  new URL("./css/app-shell.css", BASE).href,
+  new URL("./css/app-nav.css", BASE).href,
   new URL("./js/map-init.js", BASE).href,
   new URL("./js/wind-particles.js", BASE).href,
   new URL("./js/weather-marine.js", BASE).href,

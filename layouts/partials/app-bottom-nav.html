@@ -1,0 +1,11 @@
+<nav class="app-page-nav" aria-label="Main navigation">
+  <a class="app-page-nav-item" href="{{ site.Home.RelPermalink }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Map</span>
+  </a>
+  <a class="app-page-nav-item{{ if eq .Params.pageKey "weather" }} is-active{{ end }}" href="{{ "weather/" | relLangURL }}"{{ if eq .Params.pageKey "weather" }} aria-current="page"{{ end }}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2m0 10v2M1 8h2m10 0h2m-9-5 1.4 1.4m5.2 5.2L14 11M5 19c1.2-2 2.8-2 4 0s2.8 2 4 0 2.8 0 4 0 2.8 0 4 0"/></svg><span>Weather</span>
+  </a>
+  <a class="app-page-nav-item{{ if eq .Params.pageKey "vessels" }} is-active{{ end }}" href="{{ "vessels/" | relLangURL }}"{{ if eq .Params.pageKey "vessels" }} aria-current="page"{{ end }}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 2 4h14l2-4-9 3-9-3ZM5 13l2-5h10l2 5M12 8V3m0 0 4 3h-4"/></svg><span>Vessels</span>
+  </a>
+</nav>

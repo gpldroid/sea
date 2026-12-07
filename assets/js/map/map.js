@@ -1,1 +1,0 @@
-// MapLibre initialization is centralized in ../main.js so map and weather share one location state.
