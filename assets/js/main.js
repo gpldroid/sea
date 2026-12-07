@@ -54,5 +54,4 @@
     }
   }
   if(config.weatherEnabled!==false)loadMarineWeather(Number(config.latitude??30),Number(config.longitude??-10));
-  if(config.aisProxyUrl)window.dispatchEvent(new CustomEvent("sea:ais-proxy-configured",{detail:{url:config.aisProxyUrl}}));
 })();
