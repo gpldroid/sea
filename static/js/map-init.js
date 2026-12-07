@@ -10,8 +10,10 @@
   if (!app || !mapEl) return;
 
   const ports = [
+    {name:"ميناء طنجة · المغرب",nameEn:"Port of Tangier · Morocco",lat:35.783,lng:-5.800},
     {name:"طنجة المتوسط · المغرب",nameEn:"Tangier Med · Morocco",lat:35.889,lng:-5.504},
     {name:"ميناء الدار البيضاء · المغرب",nameEn:"Port of Casablanca · Morocco",lat:33.604,lng:-7.612},
+    {name:"ميناء العرائش · المغرب",nameEn:"Port of Larache · Morocco",lat:35.193,lng:-6.156},
     {name:"ميناء أكادير · المغرب",nameEn:"Port of Agadir · Morocco",lat:30.423,lng:-9.612},
     {name:"جبل طارق",nameEn:"Gibraltar",lat:36.140,lng:-5.353},
     {name:"ميناء الجزيرة الخضراء · إسبانيا",nameEn:"Port of Algeciras · Spain",lat:36.132,lng:-5.439},
@@ -171,6 +173,21 @@
       setTimeout(()=>$("map-loading").remove(),350);
       map.getCanvas().setAttribute("aria-label",t("الخريطة البحرية؛ استخدم الأسهم للتنقل والتكبير.","Marine map; use arrow keys to pan and zoom."));
       window.dispatchEvent(new CustomEvent("sea:map-ready",{detail:{map}}));
+      if (config.portPage && Number.isFinite(Number(config.latitude)) && Number.isFinite(Number(config.longitude))) {
+        selectPoint(Number(config.latitude), Number(config.longitude), {
+          title: config.portTitle || t("الميناء","Port"),
+          kind: t("ميناء","PORT"),
+          fly: false,
+          zoom: Number(config.zoom || 10.5)
+        });
+        vesselsLayerEnabled = true;
+        const vesselButton = document.querySelector('[data-layer="vessels"]');
+        if (vesselButton) {
+          vesselButton.classList.add("is-active");
+          vesselButton.setAttribute("aria-pressed", "true");
+        }
+        window.dispatchEvent(new CustomEvent("sea:vessel-layer-toggle", { detail: { enabled: true } }));
+      }
     });
     map.on("click",event=>{
       const feature=map.queryRenderedFeatures(event.point).find(f=>f.layer?.id?.includes("vessel"));
