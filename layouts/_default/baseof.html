@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang | default "ar" }}" dir="{{ if eq .Site.Language.Lang "ar" }}rtl{{ else }}ltr{{ end }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071923">
+  <meta name="color-scheme" content="dark light">
+
+  {{- $description := .Description | default .Params.description | default .Site.Params.description | default .Site.Title -}}
+  {{- $pageTitle := .Title | default .Site.Title -}}
+  {{- $shareImage := .Params.image | default .Site.Params.defaultImage -}}
+  {{- $shareImageURL := $shareImage | absURL -}}
+
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $pageTitle }} | {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="{{ .Site.Params.author | default .Site.Title }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" hreflang="{{ .Site.Language.Lang }}" href="{{ .Permalink }}">
+  {{ hugo.Generator }}
+
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+  <meta property="og:site_name" content="{{ .Site.Params.siteName | default .Site.Title }}">
+  <meta property="og:title" content="{{ $pageTitle }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="{{ .Site.Params.seo.locale | default "ar_AR" }}">
+  <meta property="og:image" content="{{ $shareImageURL }}">
+  <meta property="og:image:alt" content="{{ $pageTitle }}">
+
+  <meta name="twitter:card" content="{{ .Site.Params.twitterCard | default "summary_large_image" }}">
+  <meta name="twitter:title" content="{{ $pageTitle }}">
+  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:image" content="{{ $shareImageURL }}">
+  {{ with .Site.Params.seo.twitterSite }}<meta name="twitter:site" content="{{ . }}">{{ end }}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" integrity="sha384-REPLACE_WITH_VERIFIED_SRI_HASH" crossorigin="anonymous">
+  <script defer src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js" integrity="sha384-REPLACE_WITH_VERIFIED_SRI_HASH" crossorigin="anonymous"></script>
+
+  {{- $style := resources.Get "css/main.css" -}}
+  {{- if $style -}}
+    {{- $style = $style | minify | fingerprint -}}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous">
+  {{- end -}}
+
+  {{- $siteURL := .Site.BaseURL -}}
+  {{- $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" $siteURL "description" $description "inLanguage" .Site.Language.Lang -}}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{{ if eq .Site.Language.Lang "ar" }}تجاوز إلى المحتوى{{ else }}Skip to content{{ end }}</a>
+
+  {{ block "header" . }}
+    <header class="site-header">
+      <a class="site-brand" href="{{ .Site.Home.RelPermalink }}" aria-label="{{ .Site.Title }}">
+        <span class="site-brand__mark" aria-hidden="true">SEA</span>
+        <span class="site-brand__name">{{ .Site.Title }}</span>
+      </a>
+      <nav class="site-nav" aria-label="{{ if eq .Site.Language.Lang "ar" }}التنقل الرئيسي{{ else }}Main navigation{{ end }}">
+        <a href="{{ .Site.Home.RelPermalink }}">{{ if eq .Site.Language.Lang "ar" }}الرئيسية{{ else }}Home{{ end }}</a>
+        <a href="{{ "about/" | relLangURL }}">{{ if eq .Site.Language.Lang "ar" }}حول المنصة{{ else }}About{{ end }}</a>
+      </nav>
+    </header>
+  {{ end }}
+
+  <main id="main-content" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  {{ block "footer" . }}
+    <footer class="site-footer">
+      <p>&copy; {{ now.Year }} {{ .Site.Params.siteName | default .Site.Title }}. {{ if eq .Site.Language.Lang "ar" }}جميع الحقوق محفوظة.{{ else }}All rights reserved.{{ end }}</p>
+    </footer>
+  {{ end }}
+
+  {{- $script := resources.Get "js/main.js" -}}
+  {{- if $script -}}
+    {{- $script = $script | minify | fingerprint -}}
+    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{- end -}}
+</body>
+</html>
