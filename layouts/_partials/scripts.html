@@ -1,5 +1,9 @@
 {{ $config := dict "mapStyle" site.Params.mapStyle "latitude" site.Params.mapCenterLatitude "longitude" site.Params.mapCenterLongitude "zoom" site.Params.mapDefaultZoom "weatherEnabled" site.Params.enableMarineWeather "aisProxyUrl" site.Params.aisProxyUrl "language" site.Language.Lang }}
 <script>window.SEA_CONFIG = {{ $config | jsonify | safeJS }};</script>
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js" defer></script>
+{{ if .IsHome }}
+<script src="{{ "js/map-init.js" | relURL }}" defer></script>
+{{ else }}
 {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{ end }}
