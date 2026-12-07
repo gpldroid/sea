@@ -138,3 +138,18 @@ body:has(.sea-app) .site-header,body:has(.sea-app) .site-footer{display:none}
 .vessel-watch-toggle:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:900px){.ais-filter-control select{max-width:115px}}
 @media(max-width:640px){.ais-filter-control{padding:5px 2px;border-inline-start:0;border-bottom:1px solid var(--sea-line)}.ais-filter-control select{width:100%;max-width:none;height:35px}.vessel-watch-toggle{margin-top:10px}}
+
+
+/* Stage 8: smart search results and marine safety alerts */
+.search-results{max-height:min(65vh,430px);overflow:auto}
+.search-result-copy{display:flex;min-width:0;flex-direction:column;gap:4px;text-align:start}
+.search-result-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-result-copy small{color:var(--sea-muted);font:10px var(--sea-mono)}
+.search-result-type{flex:none;color:var(--sea-accent);font:9px var(--sea-mono);letter-spacing:.06em}
+.search-result.is-highlighted,.search-result:hover{background:#1a3947;color:var(--sea-text)}
+.search-empty{padding:13px;color:var(--sea-muted);font-size:11px}
+.marine-safety-warning{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;padding:12px 13px;border:1px solid #f08b45;background:linear-gradient(110deg,rgba(148,49,22,.34),rgba(94,40,24,.2));border-inline-start:4px solid #ff9b52;border-radius:4px;color:#ffe2c8;box-shadow:0 5px 20px rgba(190,75,31,.12)}
+.marine-safety-warning[hidden]{display:none}
+.marine-safety-warning strong{font-size:11px;font-weight:700;letter-spacing:.035em}
+.marine-safety-warning span{font-size:10px;line-height:1.7;color:#ffd4b3}
+@media(max-width:640px){.search-results{max-height:48vh}.marine-safety-warning{padding:10px;margin-bottom:11px}}
