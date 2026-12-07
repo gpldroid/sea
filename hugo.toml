@@ -26,13 +26,6 @@ disableKinds = ["taxonomy", "term"]
   enableVesselTracking = false
   aisProxyUrl = ""
 
-[params.seo]
-  locale = "ar_MA"
-  twitterSite = ""
-
-[build]
-  buildStats = false
-
 [minify]
   minifyOutput = true
 
@@ -48,14 +41,14 @@ disableKinds = ["taxonomy", "term"]
 
 [languages]
   [languages.ar]
-    languageCode = "ar"
-    languageName = "العربية"
-    languageDirection = "rtl"
+    locale = "ar-MA"
+    direction = "rtl"
+    label = "العربية"
     weight = 1
     title = "SEA | الطقس البحري وتتبع السفن"
   [languages.en]
-    languageCode = "en"
-    languageName = "English"
-    languageDirection = "ltr"
+    locale = "en"
+    direction = "ltr"
+    label = "English"
     weight = 2
     title = "SEA | Marine Weather & Vessel Tracking"
