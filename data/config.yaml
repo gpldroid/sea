@@ -1,0 +1,15 @@
+site:
+  name: SEA
+  default_language: ar
+  supported_languages: [ar, en]
+map:
+  provider: maplibre
+  style: https://demotiles.maplibre.org/style.json
+weather:
+  provider: open-meteo
+  marine_api: https://marine-api.open-meteo.com/v1/marine
+  forecast_api: https://api.open-meteo.com/v1/forecast
+vessels:
+  provider: aisstream
+  enabled: false
+  connection: server-side-relay-only
