@@ -1,0 +1,1 @@
+export function createVesselFeatureCollection(vessels=[]){return {type:"FeatureCollection",features:vessels.filter(v=>Number.isFinite(v.longitude)&&Number.isFinite(v.latitude)).map(v=>({type:"Feature",geometry:{type:"Point",coordinates:[v.longitude,v.latitude]},properties:{mmsi:v.mmsi??"",name:v.name??"Unknown vessel",course:v.course??null,speed:v.speed??null}}))};}
