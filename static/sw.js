@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "sea-pwa-v5";
+const VERSION = "sea-pwa-v6";
 const SHELL_CACHE = VERSION + "-shell";
 const ASSET_CACHE = VERSION + "-assets";
 const BASE = new URL("./", self.registration.scope);
@@ -24,10 +24,7 @@ const CORE_URLS = [
   new URL("./vessels/", BASE).href,
   new URL("./vessel-details/", BASE).href,
   new URL("./weather/", BASE).href,
-  new URL("./alerts/", BASE).href,
-  new URL("./analytics/", BASE).href,
-  new URL("./settings/", BASE).href,
-  new URL("./ports/", BASE).href
+  new URL("./privacy/", BASE).href
 ];
 
 self.addEventListener("install", (event) => {
