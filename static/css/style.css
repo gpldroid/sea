@@ -97,3 +97,12 @@ body:has(.sea-app) .site-header,body:has(.sea-app) .site-footer{display:none}
 .sea-app.map-day .hourly-table td.wind-fresh{color:#99500b}
 .sea-app.map-day .hourly-table td.wind-strong{color:#a12d28}
 @media(max-width:640px){.hourly-section{margin-top:13px}.hourly-table-wrap{max-height:190px}.hourly-table{font-size:8px}.hourly-table th,.hourly-table td{padding:7px 5px}.detail-drawer{overflow-y:auto}}
+
+/* AIS vessel symbols and connection status */
+#ais-connection-dot[data-state=error]{background:#e46c61;box-shadow:0 0 9px #e46c61}
+#ais-connection-dot[data-state=notice],#ais-connection-dot[data-state=loading]{background:#e4c64d;box-shadow:0 0 9px #e4c64d}
+#ais-connection-dot[data-state=success]{background:#5bd6c4;box-shadow:0 0 9px #5bd6c4}
+#ais-status[data-state=error]{color:#ff9b92}
+#ais-status[data-state=notice],#ais-status[data-state=loading]{color:#f1cb79}
+#ais-status[data-state=success]{color:var(--sea-accent)}
+#ais-vessel-count{color:var(--sea-accent);font-weight:600}
