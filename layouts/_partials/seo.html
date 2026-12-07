@@ -1,6 +1,7 @@
 {{- $page := .page -}}
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{{ $page.Permalink }}">
+{{ range $page.AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
 <meta property="og:type" content="{{ if $page.IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:locale" content="{{ if eq $page.Language.Lang "ar" }}ar_MA{{ else }}en_US{{ end }}">
 <meta property="og:site_name" content="{{ site.Params.siteName }}">
