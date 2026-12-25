@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="SEA">
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   <link rel="manifest" href="{{ "manifest.json" | relURL }}">
-  <link rel="apple-touch-icon" href="{{ "images/pwa-icon.svg" | relURL }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
   {{- $description := .Description | default .Params.description | default site.Params.description | default site.Title -}}
   {{- $pageTitle := .Title | default site.Title -}}
   {{- $shareImage := .Params.image | default site.Params.defaultImage -}}
@@ -71,6 +71,7 @@
     <script src="{{ "js/search-alerts.js" | relURL }}" defer></script>
   {{ end }}
   <script src="{{ "js/navigator-pages.js" | relURL }}" defer></script>
+  <script src="{{ "js/pwa-mobile.js" | relURL }}" defer></script>
   <script>
     if ("serviceWorker" in navigator && window.isSecureContext) {
       window.addEventListener("load", () => {

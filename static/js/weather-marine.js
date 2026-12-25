@@ -150,7 +150,7 @@
       const weatherProxyUrl = String(window.SEA_CONFIG?.weatherProxyUrl || "").trim();
       let weather, marine;
       if (weatherProxyUrl) {
-        const proxyUrl = new URL(weatherProxyUrl);
+        const proxyUrl = new URL(weatherProxyUrl, window.location.href);
         proxyUrl.searchParams.set("lat", String(Number(latitude.toFixed(3))));
         proxyUrl.searchParams.set("lon", String(Number(longitude.toFixed(3))));
         const response = await fetch(proxyUrl.toString(), { headers: { "Accept": "application/json" } });

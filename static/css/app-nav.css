@@ -29,7 +29,7 @@ body.sea-content-page .table-footer{gap:10px;flex-wrap:wrap;padding:12px 14px}
 body.sea-content-page .page-footnote{font-size:10px;line-height:1.6}
 @media(min-width:761px){
   body.sea-content-page #main-content{padding-top:28px}
-  .app-page-nav{right:50%;left:auto;bottom:14px;width:min(440px,calc(100% - 36px));transform:translateX(50%);border:1px solid #31576a;border-radius:16px;padding:7px;background:rgba(7,27,42,.97)}
+  .app-page-nav{right:50%;left:auto;bottom:14px;width:min(540px,calc(100% - 36px));transform:translateX(50%);border:1px solid #31576a;border-radius:16px;padding:7px;background:rgba(7,27,42,.97)}
 }
 @media(max-width:420px){
   .app-page-header{height:57px;gap:10px;padding-inline:11px}
@@ -41,6 +41,16 @@ body.sea-content-page .page-footnote{font-size:10px;line-height:1.6}
   body.sea-content-page .stat-grid,body.sea-content-page .stat-grid--three{gap:8px}
   body.sea-content-page .stat-card{padding:11px}
   body.sea-content-page .stat-value{font-size:22px}
-  .app-page-nav{gap:4px;padding-inline:7px}
+  .app-page-nav{gap:2px;padding-inline:6px}
+  .app-page-nav-item{font-size:8px;min-height:47px}
+  .app-page-nav-item svg{width:18px;height:18px}
 }
 @media(prefers-reduced-motion:reduce){.app-page-nav-item,.app-page-map-link{transition:none}}
+.app-page-header{padding-top:env(safe-area-inset-top);height:calc(62px + env(safe-area-inset-top))}
+.app-page-install-btn{padding:7px 11px;border:1px solid #4ab8b0;border-radius:10px;background:#134357;color:#85e1d9;font:700 10px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.app-page-install-btn[hidden]{display:none}
+.app-page-install-btn:hover{background:#185269}
+@media(max-width:420px){
+  .app-page-header{height:calc(57px + env(safe-area-inset-top))}
+  .app-page-install-btn{padding:6px 8px}
+}

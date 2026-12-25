@@ -1,0 +1,15 @@
+{
+  "name": "sea-marine-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node server.js",
+    "start": "node server.js",
+    "lint": "node --check server.js && node --check scripts/build.js && node --check scripts/generate-icons.js && node --check static/js/weather-marine.js && node --check static/js/pwa-mobile.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

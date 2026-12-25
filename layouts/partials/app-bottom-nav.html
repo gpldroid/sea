@@ -8,4 +8,10 @@
   <a class="app-page-nav-item{{ if eq .Params.pageKey "vessels" }} is-active{{ end }}" href="{{ "vessels/" | relLangURL }}"{{ if eq .Params.pageKey "vessels" }} aria-current="page"{{ end }}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 2 4h14l2-4-9 3-9-3ZM5 13l2-5h10l2 5M12 8V3m0 0 4 3h-4"/></svg><span>Vessels</span>
   </a>
+  <a class="app-page-nav-item{{ if eq .Params.pageKey "alerts" }} is-active{{ end }}" href="{{ "alerts/" | relLangURL }}"{{ if eq .Params.pageKey "alerts" }} aria-current="page"{{ end }}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg><span>Alerts</span>
+  </a>
+  <a class="app-page-nav-item{{ if eq .Params.pageKey "settings" }} is-active{{ end }}" href="{{ "settings/" | relLangURL }}"{{ if eq .Params.pageKey "settings" }} aria-current="page"{{ end }}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span>
+  </a>
 </nav>

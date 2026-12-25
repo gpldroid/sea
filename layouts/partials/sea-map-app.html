@@ -10,6 +10,9 @@
       <kbd>↵</kbd>
       <div class="search-results" id="search-results" role="listbox" hidden></div>
     </form>
+    <button id="install-app-nav" class="install-app-button" type="button" data-pwa-install aria-label="Install mobile app" title="Install mobile app" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Install</span>
+    </button>
     <button id="locate-me" class="locate-button" type="button" aria-label="Locate my position" title="Locate my position">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>Locate</span>
     </button>
@@ -82,13 +85,25 @@
     <a class="sea-tab" href="{{ "vessels/" | relLangURL }}"{{ if eq .Params.pageKey "vessels" }} aria-current="page"{{ end }}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 2 4h14l2-4-9 3-9-3ZM5 13l2-5h10l2 5M12 8V3m0 0 4 3h-4"/></svg><span>Vessels</span>
     </a>
+    <a class="sea-tab" href="{{ "alerts/" | relLangURL }}"{{ if eq .Params.pageKey "alerts" }} aria-current="page"{{ end }}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg><span>Alerts</span>
+    </a>
     <button class="sea-tab" id="layers-toggle" type="button" aria-expanded="false" aria-controls="layers-panel">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><span>Layers</span>
     </button>
   </nav>
   <div class="layers-panel" id="layers-panel" hidden>
+    <div class="layers-toggles">
+      <button type="button" class="layers-toggle-chip is-active" data-layer="vessels" aria-pressed="true">Vessel AIS</button>
+      <button type="button" class="layers-toggle-chip" data-layer="wind-particles" aria-pressed="false">Wind Flow</button>
+    </div>
     <label class="layers-panel__label" for="ais-vessel-filter">Filter vessels by type</label>
     <select id="ais-vessel-filter" aria-label="Filter vessels by type"><option value="all">All vessels</option><option value="cargo">Cargo ships</option><option value="tanker">Oil tankers</option><option value="fishing">Fishing vessels</option><option value="yacht">Yachts</option></select>
     <p>AIS availability depends on regional provider coverage. Digitraffic currently focuses on Finland and the Baltic Sea.</p>
+    <div class="layers-panel__links">
+      <a class="layers-panel__link" href="{{ "settings/" | relLangURL }}">Settings &amp; Units</a>
+      <a class="layers-panel__link" href="{{ "privacy/" | relLangURL }}">Privacy</a>
+    </div>
+    <button type="button" class="layers-install-btn" data-pwa-install hidden>Install SEA Mobile App</button>
   </div>
 </div>
